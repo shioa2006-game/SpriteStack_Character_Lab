@@ -20,6 +20,7 @@
   },
   "geometry": {
     "rest_dimensions_xyz": [29.0, 26.0, 57.0],
+    "lower_wall_size_xy": [22, 18],
     "anchor_model_xyz": [0, 0, 0],
     "front_xyz": [0, 1, 0],
     "floor_z": 0,
@@ -36,7 +37,7 @@
         "walk_blocking": true,
         "points_xyz": {
           "origin": [0, 0, 0],
-          "threshold": [-0.5, 8, 0],
+          "threshold": [-0.5, 10, 0],
           "approach": [0, 14, 0]
         }
       }

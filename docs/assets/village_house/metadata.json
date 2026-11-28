@@ -25,6 +25,10 @@
       26.0,
       57.0
     ],
+    "lower_wall_size_xy": [
+      22,
+      18
+    ],
     "anchor_model_xyz": [
       0,
       0,
@@ -55,7 +59,7 @@
       ],
       "threshold": [
         -0.5,
-        8,
+        10,
         0
       ],
       "approach": [

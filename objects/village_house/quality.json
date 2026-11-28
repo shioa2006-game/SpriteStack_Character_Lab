@@ -4,8 +4,8 @@
     {
       "state": "idle",
       "material": "lime",
-      "directions": ["S", "SW"],
-      "min_pixels": 4
+      "directions": ["S", "SW", "SE"],
+      "min_pixels": 600
     }
   ]
 }

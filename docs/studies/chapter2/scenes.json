@@ -13,7 +13,7 @@
       {"id":"roadside_tree","xy":[9,1],"heading":3},
       {"id":"covered_wagon","xy":[9,4.5],"heading":0},
       {"id":"wooden_crate","xy":[8,6],"heading":0},
-      {"id":"rico","xy":[1.25,3.95],"behind":[1.45,2.35],"heading":0},
+      {"id":"rico","xy":[3,3],"behind":[2,2],"heading":0},
       {"id":"gard","xy":[7.55,1.05],"behind":[0.45,5.35],"heading":0}
     ]
   },
