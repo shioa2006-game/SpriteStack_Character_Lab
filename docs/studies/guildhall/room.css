@@ -1,0 +1,7 @@
+.viewport,.stripbox { overflow:auto; margin:10px 0; border:1px solid var(--line); }
+.viewport { background:#211e29; padding:10px; }
+canvas { display:block; image-rendering:pixelated; }
+#room { margin:auto; }
+.stripbox { background:#e9e5d9; }
+#status { color:var(--muted); margin:.6rem 0 2rem; }
+.project-links { flex-wrap:wrap; }

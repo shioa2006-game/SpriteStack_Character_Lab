@@ -1,0 +1,42 @@
+{
+  "id": "guild_table",
+  "cell": 54,
+  "anchor": [27, 37],
+  "source_grid": {
+    "origin_xyz": [-10, -9, -1],
+    "limit_xyz": [10, 9, 18],
+    "voxel_size": 0.5
+  },
+  "parts": ["legs", "top", "setting"],
+  "palette": {
+    "walnut": ["3d3031", "694637", "91654b"],
+    "oak": ["594032", "94623f", "be8a56"],
+    "honey": ["704634", "ac7950", "d7a16b"],
+    "turquoise": ["284d53", "548882", "81b4a2"],
+    "vellum": ["a5895d", "d8bb84", "f3d498"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [17, 15, 16],
+    "anchor_model_xyz": [0, 0, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "front_xyz": [0, 1, 0],
+    "game_kind": "table",
+    "mount": "floor"
+  },
+  "views": {
+    "idle": {
+      "name": "set table",
+      "angles_deg": [0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "top": [0, 0, 13]
+        }
+      }
+    }
+  }
+}

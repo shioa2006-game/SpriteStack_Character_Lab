@@ -1,0 +1,17 @@
+{
+  "minimum_margin_px": 2,
+  "visible": [
+    {
+      "state": "idle",
+      "material": "iron",
+      "min_pixels": 4,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "state": "idle",
+      "material": "honey",
+      "min_pixels": 4,
+      "directions": ["S", "SW", "SE"]
+    }
+  ]
+}

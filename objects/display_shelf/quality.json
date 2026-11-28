@@ -1,0 +1,17 @@
+{
+  "minimum_margin_px": 2,
+  "visible": [
+    {
+      "state": "idle",
+      "material": "honey",
+      "min_pixels": 25,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "state": "idle",
+      "material": "gourd",
+      "min_pixels": 3,
+      "directions": ["S", "SW", "SE"]
+    }
+  ]
+}

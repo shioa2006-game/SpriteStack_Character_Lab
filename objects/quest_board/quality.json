@@ -1,0 +1,17 @@
+{
+  "minimum_margin_px": 2,
+  "visible": [
+    {
+      "state": "idle",
+      "material": "cream",
+      "min_pixels": 6,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "state": "idle",
+      "material": "vellum",
+      "min_pixels": 6,
+      "directions": ["S", "SW", "SE"]
+    }
+  ]
+}

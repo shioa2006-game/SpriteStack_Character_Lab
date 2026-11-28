@@ -21,10 +21,12 @@ const AssetCatalog = (() => {
   });
   const fixture = (id, name, ja, role, description, states) =>
     prop(id,name,ja,"mechanism",role,description,states.map(([s,label])=>objectState(s,label)),"research/chapter1/README.md");
+  const furnishing = (id, name, ja, role, description, states = [["idle","静止"]]) =>
+    prop(id,name,ja,"interior",role,description,states.map(([s,label])=>objectState(s,label)),"research/guildhall/README.md");
 
   return {
     repository: "https://github.com/shioa2006-game/SpriteStack_Character_Lab/blob/main/",
-    subtypes: { adventurer: "冒険者", npc: "NPC", humanoid: "人型", cargo: "荷物", treasure: "宝物", terrain: "地形の仕掛け", mechanism: "遺跡と渡り場" },
+    subtypes: { adventurer: "冒険者", npc: "NPC", humanoid: "人型", cargo: "荷物", treasure: "宝物", terrain: "地形の仕掛け", mechanism: "遺跡と渡り場", interior: "ギルドの内装" },
     projects: [{
       id: "guildward", name: "GUILDWARD",
       description: "ONE PROMPT WORLDSから発展した、BEYOND ONE PROMPTの第2作。",
@@ -32,6 +34,7 @@ const AssetCatalog = (() => {
       party: "party.html",
       objectPreview: "object-study.html",
       fixturePreview: "chapter1.html",
+      interiorPreview: "guildhall.html",
     }],
     assets: [
       {
@@ -184,6 +187,13 @@ const AssetCatalog = (() => {
       fixture("ruin_gate","RUIN GATE","遺跡の扉","昇降する格子門","石の案内溝に鉄格子を納めた門。格子を引き上げると中央を通れる。",[["idle","閉"],["open","開"]]),
       fixture("frost_crystal","FROST CRYSTAL","霜の水晶","霜を受けて灯る結晶","暗い石座に青い三つの結晶。凍ると稜線が淡く光る。",[["idle","消灯"],["lit","点灯"]]),
       fixture("stone_statue","STONE STATUE","石像","遺跡の守り鳥","羽を畳んだ石の梟。深い眼窩と鉤形のくちばしが参道を向く。",[["idle","直立"]]),
+      furnishing("quest_board","QUEST BOARD","依頼板","依頼を読む","色と寸法の異なる紙片を鋲で留めた、自立式の掲示板。",[["idle","掲示3枚"],["notes2","2枚"],["notes4","4枚"],["notes5","5枚"],["notes6","6枚"]]),
+      furnishing("reception_counter","RECEPTION COUNTER","受付カウンター","受付","帳面と呼び鈴を載せた二間の天板。係員の側には収納が開く。"),
+      furnishing("display_shelf","TROPHY SHELF","飾り棚","持ち帰った品の記録","段板にカボチャ、古書、石板を置いた木の飾り棚。",[["idle","収集品の例"],["empty","空棚"]]),
+      furnishing("guild_hearth","STONE HEARTH","暖炉","石組みの炉","楔石で囲った炉口の奥に薪を渡した暖炉。",[["idle","薪のみ"],["lit","火あり"]]),
+      furnishing("guild_table","GUILD TABLE","テーブル","仲間の席","杯と皿を載せた丸い天板を、外へ開く四本の脚が支える。"),
+      furnishing("smith_anvil","SMITH’S ANVIL","金床","鍛冶場","鉄帯で束ねた切り株に、角と広い打面を持つ金床を据えた。"),
+      furnishing("cider_barrel","CIDER BARREL","樽","りんご酒の貯蔵","木の胴板を二本のたがで締め、天面に栓を打った樽。"),
     ],
   };
 })();

@@ -1,0 +1,59 @@
+{
+  "game_revision": "5d6d9a75bf4f1486b9cdeb930d4c4039f3500d58",
+  "floor_bounds_xy": [
+    0.5,
+    0.5,
+    11.5,
+    9.5
+  ],
+  "entry_xy": [
+    6,
+    9.5
+  ],
+  "start_xy": [
+    6,
+    8
+  ],
+  "default_camera": "SW",
+  "heading_convention": "0 = local +Y in map +Y; 1..7 turn toward map +X in 45-degree increments. Row = (camera index - heading + 8) % 8.",
+  "items": [
+    {
+      "id": "quest_board",
+      "xy": [
+        3,
+        1.35
+      ],
+      "heading": 1
+    },
+    {
+      "id": "reception_counter",
+      "xy": [
+        9,
+        2
+      ],
+      "heading": 0,
+      "sort_offset_xy": [0.5, 0]
+    },
+    {"id":"display_shelf","xy":[6,1],"heading":0},
+    {"id":"guild_hearth","xy":[1,4],"heading":2,"state":"lit"},
+    {"id":"guild_table","xy":[5,5],"heading":0},
+    {"id":"guild_table","xy":[8,7],"heading":1},
+    {"id":"smith_anvil","xy":[9.65,6.4],"heading":1},
+    {"id":"cider_barrel","xy":[11,5],"heading":0},
+    {"id":"wooden_crate","xy":[11,3.5],"heading":0,"reference":true}
+  ],
+  "people": [
+    {
+      "id": "sena",
+      "xy": [
+        9,
+        1.22
+      ],
+      "heading": 0,
+      "role": "staff stand-in"
+    },
+    {"id":"gard","xy":[4,5],"heading":1},
+    {"id":"rico","xy":[6,8],"heading":0},
+    {"id":"tobi","xy":[7.85,8.35],"heading":2}
+  ]
+}

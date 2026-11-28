@@ -35,6 +35,7 @@ for (const p of catalog.projects) {
   if (p.party) exists(docs, p.party.split("?")[0]);
   if (p.objectPreview) exists(docs, p.objectPreview);
   if (p.fixturePreview) exists(docs, p.fixturePreview);
+  if (p.interiorPreview) exists(docs, p.interiorPreview);
   assert.ok(new URL(p.repository).protocol === "https:", p.repository);
 }
 let count = 0;

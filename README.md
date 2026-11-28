@@ -14,8 +14,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 | --- | --- |
 | [CHARACTERS](docs/characters.html) | 冒険者と人型キャラクター。画像カードを分類・プロジェクトで絞り込み、方向や再生速度を切り替えて比較 |
 | [MONSTERS](docs/monsters.html) | GOBLIN BRUTE・SKELETON GUARD。共通ビューアで公開モーションと制作記録を確認 |
-| [OBJECTS](docs/objects.html) | 木箱・宝箱・大岩・石柱と遺跡・渡り場の仕掛け6種。8方向の静止・可動状態、足場モジュール |
-| [PROJECTS](docs/projects.html) | GUILDWARDの冒険者4人とオブジェクト制作候補10種。隊列、床面、使う場所での配置比較 |
+| [OBJECTS](docs/objects.html) | 荷箱・足場、第一章の仕掛け、ギルドの内装設備。各素材の8方向と状態別シート |
+| [PROJECTS](docs/projects.html) | GUILDWARDの冒険者とオブジェクト制作候補。隊列、床面、仕掛けと[ギルドの広間](docs/guildhall.html)での配置比較 |
 
 HTMLを直接開いてもトップ・一覧・隊列は利用できます。個別ビューアはモーション別JSONを `fetch` するため、ブラウザのローカルファイル制限が適用されます。直接開いた詳細画面には素材リンク、起動コマンド、同じ素材のHTTP版へのリンクを表示します。
 

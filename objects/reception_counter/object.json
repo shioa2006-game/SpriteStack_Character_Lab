@@ -1,0 +1,49 @@
+{
+  "id": "reception_counter",
+  "cell": 84,
+  "anchor": [37, 56],
+  "source_grid": {
+    "origin_xyz": [-9, -8, -1],
+    "limit_xyz": [23, 9, 23],
+    "voxel_size": 0.5
+  },
+  "parts": ["case", "top", "desk_set"],
+  "palette": {
+    "walnut": ["3d3031", "694637", "91654b"],
+    "oak": ["594032", "94623f", "be8a56"],
+    "honey": ["704634", "ac7950", "d7a16b"],
+    "seal": ["6b3938", "9d4c44", "bf6f55"],
+    "cream": ["9f8667", "e8d9b2", "fff0c9"],
+    "vellum": ["a5895d", "d8bb84", "f3d498"],
+    "iron": ["353441", "59616a", "90999b"],
+    "brass": ["715139", "ac864a", "e3bf78"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [28, 13, 22],
+    "anchor_model_xyz": [0, 0, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "front_xyz": [0, 1, 0],
+    "game_kind": "counter",
+    "mount": "floor",
+    "origin": "floor centre of counter1; counter2 is one tile along +X"
+  },
+  "views": {
+    "idle": {
+      "name": "reception",
+      "angles_deg": [0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0],
+          [1, 0]
+        ],
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "visitor": [0, 14, 0],
+          "staff": [0, -14, 0],
+          "top": [7, 0, 20]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "base": "guild_hearth/idle",
+  "reference": "guild_hearth/lit",
+  "lab": "fire-lab.png",
+  "game": "fire-game.png",
+  "neutral": {
+    "cell": [
+      76,
+      76
+    ],
+    "anchor": [
+      38,
+      58
+    ],
+    "angles_deg": [
+      0
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -11.5,
+          -5.5,
+          0.0
+        ],
+        [
+          11.5,
+          7.0,
+          34.0
+        ]
+      ]
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns"
+  }
+}

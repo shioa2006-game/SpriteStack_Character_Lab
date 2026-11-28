@@ -1,0 +1,60 @@
+{
+  "id": "guild_hearth",
+  "cell": 76,
+  "anchor": [38, 58],
+  "source_grid": {
+    "origin_xyz": [-13, -7, -1],
+    "limit_xyz": [13, 9, 36],
+    "voxel_size": 0.5
+  },
+  "parts": ["masonry", "mantel", "fuel", "flame"],
+  "palette": {
+    "ash": ["37343b", "56515a", "817979"],
+    "char": ["282731", "403438", "684638"],
+    "stone": ["47434a", "787179", "a69b94"],
+    "lightstone": ["625956", "938880", "b6aba1"],
+    "walnut": ["3d3031", "694637", "91654b"],
+    "honey": ["704634", "ac7950", "d7a16b"],
+    "ember": ["a3482f", "e7803a", "ffc377"],
+    "goldfire": ["c8753d", "ffbb59", "ffe5a3"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [23, 12.5, 34],
+    "anchor_model_xyz": [0, 0, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "front_xyz": [0, 1, 0],
+    "game_kind": "hearth",
+    "mount": "floor, against wall"
+  },
+  "views": {
+    "idle": {
+      "name": "unlit",
+      "angles_deg": [0],
+      "include": ["masonry", "mantel", "fuel"],
+      "offset_xyz": [0, 0, 0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "fire": [0, 1.5, 5]
+        }
+      }
+    },
+    "lit": {
+      "name": "burning",
+      "angles_deg": [0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "fire": [0, 1.5, 5]
+        }
+      }
+    }
+  }
+}
