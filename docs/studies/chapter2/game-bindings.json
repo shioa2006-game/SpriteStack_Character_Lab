@@ -1,0 +1,28 @@
+{
+  "revision":"005a702fe8768a43bca7133376a7044c0cccbb4d",
+  "version":"v0.3.2",
+  "map_tiles":{
+    "m1":{"roadside_tree":[[12,1],[0,5]],"covered_wagon":[[12,11]]},
+    "m2":{"roadside_tree":[[13,6],[0,11]],"covered_wagon":[[12,12]]},
+    "m3":{"covered_wagon":[[13,12]]},
+    "m4":{"roadside_tree":[[0,13],[14,14]],"covered_wagon":[[7,14]]},
+    "m5":{"village_house":[[2,13],[12,13]],"rice_granary":[[7,12]],"roadside_tree":[[0,0],[14,1],[6,0],[0,8]],"covered_wagon":[[14,14]]},
+    "m6":{"covered_wagon":[[13,14]]},
+    "m7":{"hanging_icicle":[[6,10],[2,6],[11,7]],"hook_lever":[[11,2]],"covered_wagon":[[12,12]]},
+    "m8":{"wind_chime":[[0,7],[14,2],[4,1]],"village_windmill":[[9,7]],"village_house":[[3,11],[11,10]],"covered_wagon":[[13,12]]}
+  },
+  "bindings":{
+    "deco.tree":{"asset":"roadside_tree","state":"idle"},
+    "wagon":{"asset":"covered_wagon","state":"idle"},
+    "deco.house":{"asset":"village_house","state":"idle"},
+    "deco.granary":{"asset":"rice_granary","field":"st.raid.sacks","states":["sacks0","sacks1","sacks2","idle"],"defended_tiles_m5":[[6,12],[8,12],[7,11],[7,13]]},
+    "icicle":{"asset":"hanging_icicle","ready":"idle","event":"falling","attach_steps":3,"gone":true,"impact":{"water":"terrain i","land":"ice_pillar/broken (iceblock)","void":"remove","shatter":"remove"}},
+    "lever":{"asset":"hook_lever","field":"done || disp.leverOn","false":"idle","true":"pulled","target_m7":{"action":"lower:br","asset":"drawbridge","states":["idle","lowered"],"cell":[10,3],"hinge_tile":[11,3],"deck_steps":4}},
+    "chime":{"asset":"wind_chime","field":"rung","false":"idle","true":"ringing","held_pose":"rung","sound_event_seconds":0.6},
+    "deco.windmill":{"asset":"village_windmill","field":"runeCount(st)","states":["idle","turn","turn","full_turn"],"speed_rad_s":[0,1.9,3,4.1],"stop_rad":0.4}
+  },
+  "design_only":{
+    "snowball":{"asset":"snowball","design_examples":{"m9":[[13,4],[13,6]]},"size_states":["idle","size2","size3"],"roll_states":["roll1","roll2","roll3"],"growth_deep_snow_tiles":2,"max_size":3,"stop_at_max":"mound","water":"terrain i","void":"remove"},
+    "icepillar":{"asset":"ice_pillar","design_examples":{"m14":[[5,3],[9,3],[5,11],[9,11]]},"standing":"idle","height_steps":3,"blast_result":"broken (iceblock)"}
+  }
+}

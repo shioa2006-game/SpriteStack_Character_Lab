@@ -1,0 +1,64 @@
+{
+  "id": "hook_lever",
+  "cell": 52,
+  "anchor": [26, 36],
+  "source_grid": {
+    "origin_xyz": [-8, -6, -1],
+    "limit_xyz": [8, 6, 22],
+    "voxel_size": 0.5
+  },
+  "parts": ["plinth", "arm"],
+  "palette": {
+    "violet": ["4a485b", "77768a", "a7a3b2"],
+    "stone": ["4f535b", "84817c", "b4a897"],
+    "iron": ["353744", "56626a", "9aa9aa"],
+    "trim": ["754c38", "ba8553", "d6ae78"],
+    "beam": ["382e32", "614638", "927056"],
+    "rust": ["653943", "a34d45", "d87a61"],
+    "clay": ["613d3c", "a35f51", "cd8870"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [12.0, 9.0, 20.0],
+    "anchor_model_xyz": [0, 0, 0],
+    "front_xyz": [0, 1, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "lever",
+    "operation": "Rico's hook from a cardinal line; +Y is the authored viewing front"
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [24],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "pivot": [0, 0, 7],
+          "handle": [4.4741, 0, 17.049]
+        }
+      }
+    },
+    "pulled": {
+      "angles_deg": [-68],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "pivot": [0, 0, 7],
+          "handle": [-10.199, 0, 11.1207]
+        }
+      }
+    }
+  },
+  "rotation": {
+    "pivot_xyz": [0, 0, 7],
+    "axis_xyz": [0, 1, 0],
+    "parts": ["arm"]
+  }
+}

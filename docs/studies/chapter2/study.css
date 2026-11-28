@@ -1,0 +1,7 @@
+.scene-links,.project-links { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; margin:.8rem 0; }
+.scene-links a { padding:.35rem .8rem; border:1px solid var(--line); text-decoration:none; }
+.scene-links [aria-current="page"] { color:var(--paper); background:var(--teal); }
+.plate-scroll { overflow:auto; margin:.5rem 0 1rem; background:#263c39; border:1px solid var(--line); }
+#scene { image-rendering:pixelated; display:block; margin:auto; max-width:none; }
+#basis,#status { color:var(--muted); }
+#status { margin:.7rem 0 1.5rem; }

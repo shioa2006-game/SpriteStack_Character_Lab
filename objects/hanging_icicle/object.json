@@ -1,0 +1,60 @@
+{
+  "id": "hanging_icicle",
+  "cell": 56,
+  "anchor": [28, 44],
+  "source_grid": {
+    "origin_xyz": [-8, -8, 10],
+    "limit_xyz": [8, 4, 28],
+    "voxel_size": 0.5
+  },
+  "parts": ["lip", "teeth"],
+  "palette": {
+    "azure": ["36617e", "6697b2", "9ac7d5"],
+    "ice": ["526b88", "83abc2", "bedbe5"],
+    "snow": ["94aabd", "d0e2e6", "f6f3e6"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [14.0, 10.0, 14.5],
+    "anchor_model_xyz": [0, 0, 0],
+    "front_xyz": [0, 1, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "icicle",
+    "origin": "centre of tile below overhead ice",
+    "mount_steps": 3
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": false,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "mount": [0, 0, 24],
+          "tip": [-1.5, 0, 12],
+          "impact": [0, 0, 0]
+        }
+      }
+    },
+    "falling": {
+      "angles_deg": [0],
+      "include": ["teeth"],
+      "offset_xyz": [0, 0, 0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": false,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "mount": [0, 0, 24],
+          "tip": [-1.5, 0, 12],
+          "impact": [0, 0, 0]
+        }
+      }
+    }
+  }
+}

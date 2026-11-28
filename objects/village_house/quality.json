@@ -1,0 +1,11 @@
+{
+  "minimum_margin_px": 2,
+  "visible": [
+    {
+      "state": "idle",
+      "material": "lime",
+      "directions": ["S", "SW"],
+      "min_pixels": 4
+    }
+  ]
+}

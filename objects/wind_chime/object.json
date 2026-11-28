@@ -1,0 +1,85 @@
+{
+  "id": "wind_chime",
+  "cell": 64,
+  "anchor": [32, 48],
+  "source_grid": {
+    "origin_xyz": [-10, -5, -1],
+    "limit_xyz": [10, 5, 30],
+    "voxel_size": 0.5
+  },
+  "parts": ["stand", "pipes", "resonance"],
+  "palette": {
+    "violet": ["4a485b", "77768a", "a7a3b2"],
+    "stone": ["4f535b", "84817c", "b4a897"],
+    "beam": ["382e32", "614638", "927056"],
+    "ice": ["526b88", "83abc2", "bedbe5"],
+    "gold": ["8c6d47", "d6ad63", "ffe5a2"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [17.0, 8.0, 28.0],
+    "anchor_model_xyz": [0, 0, 0],
+    "front_xyz": [0, 1, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "chime",
+    "approach_tiles": [
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+      [0, -1]
+    ]
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [0],
+      "include": ["stand", "pipes"],
+      "offset_xyz": [0, 0, 0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "rail": [0, 1.25, 25],
+          "ring_fx": [0, 1.25, 17]
+        }
+      }
+    },
+    "rung": {
+      "angles_deg": [0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "rail": [0, 1.25, 25],
+          "ring_fx": [0, 1.25, 17]
+        }
+      }
+    },
+    "ringing": {
+      "angles_deg": [0, 9, 13, 9, 0, -9, -13, -9],
+      "durations_ms": [110, 110, 110, 110, 110, 110, 110, 110],
+      "loop": true,
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "rail": [0, 1.25, 25],
+          "ring_fx": [0, 1.25, 17]
+        }
+      }
+    }
+  },
+  "rotation": {
+    "pivot_xyz": [0, 1.25, 25],
+    "axis_xyz": [1, 0, 0],
+    "parts": ["pipes", "resonance"]
+  }
+}

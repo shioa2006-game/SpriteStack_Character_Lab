@@ -54,7 +54,8 @@ function category(key) {
     for (const project of used.filter(p => p.objectPreview)) {
       collection.insertAdjacentHTML("beforeend", `<p class="project-links"><a class="primary-link" href="${project.objectPreview}">冒険者と床面で比較</a>
         ${project.fixturePreview ? `<a class="text-link" href="${project.fixturePreview}">第一章の仕掛けを配置して比較</a>` : ""}
-        ${project.interiorPreview ? `<a class="text-link" href="${project.interiorPreview}">ギルドの広間を開く</a>` : ""}</p>`);
+        ${project.interiorPreview ? `<a class="text-link" href="${project.interiorPreview}">ギルドの広間を開く</a>` : ""}
+        ${(project.fieldPreviews || []).map(([label,url])=>`<a class="text-link" href="${url}">${label}</a>`).join(" ")}</p>`);
     }
   }
   collection.insertAdjacentHTML("beforeend", `<div class="filters"><label>分類 <select id="subtype"><option value="">すべて</option>
@@ -105,6 +106,7 @@ function projectDetail(project) {
     ${project.objectPreview ? `<a class="text-link" href="${project.objectPreview}">冒険者と床面で比較</a>` : ""}
     ${project.fixturePreview ? `<a class="text-link" href="${project.fixturePreview}">第一章の仕掛けを配置して比較</a>` : ""}
     ${project.interiorPreview ? `<a class="text-link" href="${project.interiorPreview}">ギルドの広間を開く</a>` : ""}
+    ${(project.fieldPreviews || []).map(([label,url])=>`<a class="text-link" href="${url}">${label}</a>`).join(" ")}
     <a class="text-link" href="${project.repository}">ゲームリポジトリ</a></div>` +
     groups.filter(([title, group]) => !["その他のキャラクター","制作候補"].includes(title) || group.length).map(([title, group]) =>
       `<section class="project-section"><div class="section-heading"><h2>${title}</h2><span class="tally">${group.length} 素材</span></div>

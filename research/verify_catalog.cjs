@@ -36,6 +36,7 @@ for (const p of catalog.projects) {
   if (p.objectPreview) exists(docs, p.objectPreview);
   if (p.fixturePreview) exists(docs, p.fixturePreview);
   if (p.interiorPreview) exists(docs, p.interiorPreview);
+  for (const [,url] of p.fieldPreviews || []) exists(docs, url.split("?")[0]);
   assert.ok(new URL(p.repository).protocol === "https:", p.repository);
 }
 let count = 0;

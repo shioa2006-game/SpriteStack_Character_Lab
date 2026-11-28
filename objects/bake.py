@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import sleep
 
 import numpy as np
 from PIL import Image
@@ -144,7 +145,16 @@ def bake(model, out):
         staged = Path(scratch) / "sheets"
         staged.mkdir()
         write_sheets(model, staged)
-        staged.rename(out)
+        # Windows can briefly keep an image or its parent open after encoding.
+        # Retry only the final rename. Never overwrite an existing delivery.
+        for attempt in range(6):
+            try:
+                staged.rename(out)
+                break
+            except PermissionError as error:
+                if getattr(error, "winerror", None) not in (5, 32) or out.exists() or attempt == 5:
+                    raise
+                sleep(.05 * 2**attempt)
 
 
 def write_sheets(model, out):

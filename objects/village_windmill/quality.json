@@ -1,0 +1,25 @@
+{
+  "minimum_margin_px": 2,
+  "visible": [
+    {
+      "state": "idle",
+      "material": "cloth",
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ],
+      "min_pixels": 5
+    },
+    {
+      "state": "full_turn",
+      "material": "linen",
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ],
+      "min_pixels": 5
+    }
+  ]
+}

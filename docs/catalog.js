@@ -23,10 +23,12 @@ const AssetCatalog = (() => {
     prop(id,name,ja,"mechanism",role,description,states.map(([s,label])=>objectState(s,label)),"research/chapter1/README.md");
   const furnishing = (id, name, ja, role, description, states = [["idle","静止"]]) =>
     prop(id,name,ja,"interior",role,description,states.map(([s,label])=>objectState(s,label)),"research/guildhall/README.md");
+  const field = (id, name, ja, subtype, role, description, views = [objectState("idle","静止")]) =>
+    prop(id,name,ja,subtype,role,description,views,"research/chapter2/README.md");
 
   return {
     repository: "https://github.com/shioa2006-game/SpriteStack_Character_Lab/blob/main/",
-    subtypes: { adventurer: "冒険者", npc: "NPC", humanoid: "人型", cargo: "荷物", treasure: "宝物", terrain: "地形の仕掛け", mechanism: "遺跡と渡り場", interior: "ギルドの内装" },
+    subtypes: { adventurer: "冒険者", npc: "NPC", humanoid: "人型", cargo: "荷物", treasure: "宝物", terrain: "地形の仕掛け", mechanism: "遺跡と渡り場", interior: "ギルドの内装", landmark:"屋外の建物・目印", alpine:"第二章の仕掛け" },
     projects: [{
       id: "guildward", name: "GUILDWARD",
       description: "ONE PROMPT WORLDSから発展した、BEYOND ONE PROMPTの第2作。",
@@ -35,6 +37,7 @@ const AssetCatalog = (() => {
       objectPreview: "object-study.html",
       fixturePreview: "chapter1.html",
       interiorPreview: "guildhall.html",
+      fieldPreviews: [["屋外の道と建物","outdoor-study.html?scene=road"],["第二章の雪原と仕掛け","outdoor-study.html?scene=snow"]],
     }],
     assets: [
       {
@@ -194,6 +197,18 @@ const AssetCatalog = (() => {
       furnishing("guild_table","GUILD TABLE","テーブル","仲間の席","杯と皿を載せた丸い天板を、外へ開く四本の脚が支える。"),
       furnishing("smith_anvil","SMITH’S ANVIL","金床","鍛冶場","鉄帯で束ねた切り株に、角と広い打面を持つ金床を据えた。"),
       furnishing("cider_barrel","CIDER BARREL","樽","りんご酒の貯蔵","木の胴板を二本のたがで締め、天面に栓を打った樽。"),
+      field("roadside_tree","ROADSIDE TREE","木","landmark","道端の広葉樹","根元から曲がった幹が、色の異なる葉のかたまりを支える。"),
+      field("covered_wagon","COVERED WAGON","荷馬車","landmark","帰り道の目印","帆布を張った荷台。前の轅と、後ろから見える床で向きを示す。"),
+      field("village_house","VILLAGE HOUSE","家","landmark","村の住まい","赤瓦の切妻、漆喰の壁、明かり窓と石敷きの戸口。"),
+      field("rice_granary","RICE GRANARY","米倉","landmark","米俵の防衛","高床を支える石と木の束。前の俵が残数に応じて減る。",
+        [objectState("idle","3俵"), ...[2,1,0].map(n=>objectState("sacks"+n,n+"俵"))]),
+      field("snowball","SNOWBALL","雪玉","alpine","成長する雪玉の設計試作","雪の層に青い筋が走り、転がるにつれて大きくなる。",
+        [objectState("idle","小"),objectMotion("roll1","小・転動"),objectState("size2","中"),objectMotion("roll2","中・転動"),objectState("size3","大"),objectMotion("roll3","大・転動"),objectState("mound","雪の山")]),
+      field("hanging_icicle","HANGING ICICLE","つらら","alpine","頭上から落ちる氷","薄い氷棚の下面に、長さの違う四本の氷が下がる。",[objectState("idle","吊り下げ"),objectState("falling","落下部")]),
+      field("wind_chime","WIND CHIME STONE","風鳴り石","alpine","風を受けて鳴る石の管","石の横木から四本の管が下がる。鳴動後は金色を帯びて揺れる。",[objectState("idle","未作動"),objectState("rung","作動色"),objectMotion("ringing","鳴動")]),
+      field("hook_lever","HOOK LEVER","レバー","alpine","引き鉤で橋を下ろす","鋳物の支点をまたぎ、赤い取っ手が反対側へ倒れる。",[objectState("idle","操作前"),objectState("pulled","引いた後")]),
+      field("ice_pillar","ICE PILLAR","氷の柱","alpine","3段の氷障害物の設計試作","平たい天面と割れ目のある氷柱。砕くと低い氷塊が残る。",[objectState("idle","直立"),objectState("broken","破砕後の氷塊")]),
+      field("village_windmill","VILLAGE WINDMILL","風車","alpine","風守りの里の目印","雪をかぶった塔の正面に帆を張る。鳴った石の数で回転が速くなる。",[objectState("idle","停止"),objectMotion("turn","回転"),objectMotion("full_turn","3石・回転")]),
     ],
   };
 })();

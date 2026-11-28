@@ -1,0 +1,98 @@
+{
+  "id": "rice_granary",
+  "cell": 112,
+  "anchor": [56, 88],
+  "source_grid": {
+    "origin_xyz": [-15, -13, -1],
+    "limit_xyz": [15, 13, 53],
+    "voxel_size": 0.5
+  },
+  "parts": ["store", "roof", "bale1", "bale2", "bale3"],
+  "palette": {
+    "stone": ["4f535b", "84817c", "b4a897"],
+    "beam": ["382e32", "614638", "927056"],
+    "trim": ["754c38", "ba8553", "d6ae78"],
+    "oak": ["544033", "936447", "bf8a59"],
+    "thatch": ["615039", "9c774b", "c09859"],
+    "straw": ["8f7249", "cba86a", "efd39a"],
+    "iron": ["353744", "56626a", "9aa9aa"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [28.0, 23.0, 51.0],
+    "anchor_model_xyz": [0, 0, 0],
+    "front_xyz": [0, 1, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "deco.granary"
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [0],
+      "include": ["store", "roof", "bale1", "bale2", "bale3"],
+      "offset_xyz": [0, 0, 0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "door": [-2.5, 6.5, 8.5],
+          "threshold": [-3, 8.5, 0],
+          "approach": [0, 14, 0]
+        }
+      }
+    },
+    "sacks2": {
+      "angles_deg": [0],
+      "include": ["store", "roof", "bale1", "bale2"],
+      "offset_xyz": [0, 0, 0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "door": [-2.5, 6.5, 8.5],
+          "threshold": [-3, 8.5, 0],
+          "approach": [0, 14, 0]
+        }
+      }
+    },
+    "sacks1": {
+      "angles_deg": [0],
+      "include": ["store", "roof", "bale1"],
+      "offset_xyz": [0, 0, 0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "door": [-2.5, 6.5, 8.5],
+          "threshold": [-3, 8.5, 0],
+          "approach": [0, 14, 0]
+        }
+      }
+    },
+    "sacks0": {
+      "angles_deg": [0],
+      "include": ["store", "roof"],
+      "offset_xyz": [0, 0, 0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "door": [-2.5, 6.5, 8.5],
+          "threshold": [-3, 8.5, 0],
+          "approach": [0, 14, 0]
+        }
+      }
+    }
+  }
+}

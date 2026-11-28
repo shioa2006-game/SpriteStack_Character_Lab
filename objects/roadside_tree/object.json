@@ -1,0 +1,41 @@
+{
+  "id": "roadside_tree",
+  "cell": 90,
+  "anchor": [45, 66],
+  "source_grid": {
+    "origin_xyz": [-14, -13, -1],
+    "limit_xyz": [15, 13, 41],
+    "voxel_size": 0.5
+  },
+  "parts": ["trunk", "crown"],
+  "palette": {
+    "oak": ["544033", "936447", "bf8a59"],
+    "beam": ["382e32", "614638", "927056"],
+    "pine": ["254641", "3b6650", "6d8b5b"],
+    "leaf": ["344d41", "55784e", "91a56a"],
+    "moss": ["505b3e", "869451", "b9bb72"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [27.0, 19.0, 40.0],
+    "anchor_model_xyz": [0, 0, 0],
+    "front_xyz": [0, 1, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "deco.tree"
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "root": [0, 0, 0]
+        }
+      }
+    }
+  }
+}

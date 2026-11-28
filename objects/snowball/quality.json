@@ -1,0 +1,28 @@
+{
+  "minimum_margin_px": 2,
+  "visible": [
+    {
+      "state": "idle",
+      "material": "frost",
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "state": "mound",
+      "material": "snow",
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ],
+      "min_pixels": 3
+    }
+  ],
+  "support_states": [
+    "mound"
+  ]
+}

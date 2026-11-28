@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屋外の配置研究 | SpriteStack Asset Lab</title><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="studies/chapter2/study.css">
+<script defer src="catalog.js"></script><script defer src="lab.js"></script><script defer src="studies/chapter2/preview.js"></script></head>
+<body data-page="object"><header id="lab-nav"></header><main>
+<a class="crumb" href="objects.html">OBJECTS 一覧</a>
+<div class="intro"><div><p class="folio">GUILDWARD</p><h1 id="title">屋外の配置研究</h1></div></div>
+<nav class="scene-links" aria-label="場面"><a href="?scene=road">屋外の道と建物</a><a href="?scene=snow">第二章の雪原と仕掛け</a></nav>
+<p id="basis"></p>
+<div class="filters"><label>視点 <select id="yaw"></select></label><label>倍率 <select id="zoom"><option value="2">通常 2×</option><option value="1">原寸 1×</option><option value="3">拡大 3×</option></select></label>
+<label><input id="labels" type="checkbox"> 素材名</label></div>
+<div class="plate-scroll"><canvas id="scene" width="400" height="236" aria-label="屋外配置のゲーム投影"></canvas></div>
+<div class="filters" id="road-controls" hidden><label>米俵 <select id="sacks"><option>3</option><option>2</option><option>1</option><option>0</option></select></label>
+<label>仲間の位置 <select id="side"><option value="front">戸口の横</option><option value="back">軒・枝葉の奥</option></select></label></div>
+<div class="filters" id="snow-controls" hidden>
+<label>レバーと跳ね橋 <select id="lever"><option value="idle">操作前</option><option value="pulled">引いた後</option></select></label>
+<label>鳴った石 <select id="runes"><option value="0">0 / 3</option><option value="1">1 / 3</option><option value="2">2 / 3</option><option value="3">3 / 3</option></select></label>
+<label>つらら <select id="drop"><option value="idle">吊り下げ</option><option value="water">落下 → 氷床</option><option value="land">落下 → 氷のかたまり</option><option value="gone">落下 → 消失</option></select></label>
+<label>雪玉 <select id="size"><option value="1">小</option><option value="2">中</option><option value="3">大</option><option value="mound">停止後の雪の山</option></select></label>
+<label><input id="roll" type="checkbox"> 転がす</label>
+<label>氷の柱 <select id="pillar"><option value="idle">直立</option><option value="broken">破砕後</option></select></label></div>
+<p id="status" role="status">読み込み中…</p>
+<section><h2>個別素材・8方向</h2><div id="assets" class="project-links"></div></section>
+<div class="project-links"><a href="studies/chapter2/game.png">ゲーム投影 PNG</a><a href="studies/chapter2/game.json">切り出し・アンカー</a><a href="studies/chapter2/placement.json">方向別の設置点</a><a href="studies/chapter2/scenes.json">場面の座標</a><a href="studies/chapter2/game-bindings.json">本編の配置・状態対応表</a></div>
+</main></body></html>

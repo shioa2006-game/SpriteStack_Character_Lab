@@ -1,0 +1,39 @@
+{
+  "game_revision":"005a702fe8768a43bca7133376a7044c0cccbb4d",
+  "scale":{"tile_model":14,"step_model":8,"tile_px_SW":[32,16],"direction_order":["S","SW","W","NW","N","NE","E","SE"],"heading":"zero = map +Y; positive index turns toward +X"},
+  "road":{
+    "title":"屋外の道と建物",
+    "basis":"m5の家・米倉・木・帰還用荷馬車を近づけた比較配置。戸口と畑道はLabの設計。",
+    "tiles":["ggggggggggg","ggggggrrggg","gggggddrggg","ggdggdggggg","ggddddddggg","gggggggdddg","ggffffggdgg","ggffffggdgg"],
+    "heights":["00000000000","00000000000","00000000000","00000000000","00000000000","00000000000","00000000000","00000000000"],
+    "items":[
+      {"id":"village_house","xy":[2,3],"heading":0},
+      {"id":"rice_granary","xy":[6,1],"heading":0},
+      {"id":"roadside_tree","xy":[1,6],"heading":0},
+      {"id":"roadside_tree","xy":[9,1],"heading":3},
+      {"id":"covered_wagon","xy":[9,4.5],"heading":0},
+      {"id":"wooden_crate","xy":[8,6],"heading":0},
+      {"id":"rico","xy":[1.25,3.95],"behind":[1.45,2.35],"heading":0},
+      {"id":"gard","xy":[7.55,1.05],"behind":[0.45,5.35],"heading":0}
+    ]
+  },
+  "snow":{
+    "title":"第二章の雪原と仕掛け",
+    "basis":"m7のレバーと跳ね橋、m8の風鳴り石と風車、設計段階の雪玉・氷の柱を集めた比較用の仮配置。",
+    "tiles":["nnnnnni.nnn","nnnnnni.nnn","nnnnddd.ddn","nnnnddd.ddn","wwwnnnninnd","nnnniiinndi","nninndddnni","nnindddnnnn"],
+    "heights":["1111114.444","1111124.444","1111124.444","3331124.444","00000122222","00000001111","00000000000","00000000000"],
+    "items":[
+      {"id":"village_windmill","xy":[4.2,0.35],"heading":1},
+      {"id":"hook_lever","xy":[8,2],"heading":1},
+      {"id":"drawbridge","xy":[7.5,3],"grade":32,"heading":6},
+      {"id":"wind_chime","xy":[1.15,1.7],"heading":1,"rune":1},
+      {"id":"wind_chime","xy":[9.6,3.6],"heading":1,"rune":2},
+      {"id":"wind_chime","xy":[5.05,6.85],"heading":1,"rune":3},
+      {"id":"snowball","xy":[1.8,5.65],"heading":0},
+      {"id":"hanging_icicle","xy":[1,4],"grade":0,"heading":0},
+      {"id":"ice_pillar","xy":[8.5,6.25],"heading":0},
+      {"id":"frost_crystal","xy":[10,5.8],"heading":0},
+      {"id":"rico","xy":[4.65,4.45],"heading":0}
+    ]
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "id": "village_windmill",
+  "cell": 120,
+  "anchor": [
+    60,
+    92
+  ],
+  "source_grid": {
+    "origin_xyz": [
+      -21,
+      -8,
+      -1
+    ],
+    "limit_xyz": [
+      21,
+      12,
+      57
+    ],
+    "voxel_size": 0.5
+  },
+  "parts": [
+    "tower",
+    "sails",
+    "full_linen"
+  ],
+  "palette": {
+    "stone": [
+      "4f535b",
+      "84817c",
+      "b4a897"
+    ],
+    "beam": [
+      "382e32",
+      "614638",
+      "927056"
+    ],
+    "oak": [
+      "544033",
+      "936447",
+      "bf8a59"
+    ],
+    "trim": [
+      "754c38",
+      "ba8553",
+      "d6ae78"
+    ],
+    "cloth": [
+      "97866b",
+      "d1bd93",
+      "e9d7b0"
+    ],
+    "linen": [
+      "ad9d80",
+      "e7dbc2",
+      "fff1d4"
+    ],
+    "snow": [
+      "94aabd",
+      "d0e2e6",
+      "f6f3e6"
+    ],
+    "iron": [
+      "353744",
+      "56626a",
+      "9aa9aa"
+    ],
+    "rust": [
+      "653943",
+      "a34d45",
+      "d87a61"
+    ]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [38.0, 17.5, 55.0],
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "deco.windmill",
+    "rune_speed_rad_s": [
+      0,
+      1.9,
+      3.0,
+      4.1
+    ]
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [
+        22.9183
+      ],
+      "include": [
+        "tower",
+        "sails"
+      ],
+      "offset_xyz": [
+        0,
+        0,
+        0
+      ],
+      "placement": {
+        "occupied_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "axle": [
+            0,
+            8,
+            36
+          ]
+        }
+      }
+    },
+    "turn": {
+      "angles_deg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "include": [
+        "tower",
+        "sails"
+      ],
+      "offset_xyz": [
+        0,
+        0,
+        0
+      ],
+      "placement": {
+        "occupied_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "axle": [
+            0,
+            8,
+            36
+          ]
+        }
+      },
+      "durations_ms": [
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130
+      ],
+      "loop": true
+    },
+    "full_turn": {
+      "angles_deg": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300,
+        330
+      ],
+      "include": [
+        "tower",
+        "sails",
+        "full_linen"
+      ],
+      "offset_xyz": [
+        0,
+        0,
+        0
+      ],
+      "placement": {
+        "occupied_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "axle": [
+            0,
+            8,
+            36
+          ]
+        }
+      },
+      "durations_ms": [
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130,
+        130
+      ],
+      "loop": true
+    }
+  },
+  "rotation": {
+    "pivot_xyz": [
+      0,
+      8,
+      36
+    ],
+    "axis_xyz": [
+      0,
+      1,
+      0
+    ],
+    "parts": [
+      "sails",
+      "full_linen"
+    ]
+  }
+}

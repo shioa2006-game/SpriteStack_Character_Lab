@@ -1,0 +1,164 @@
+{
+  "id": "snowball",
+  "cell": 52,
+  "anchor": [26, 36],
+  "source_grid": {
+    "origin_xyz": [-11, -11, -1],
+    "limit_xyz": [11, 11, 21],
+    "voxel_size": 0.5
+  },
+  "parts": ["core", "core_mound", "middle", "middle_mound", "outer", "outer_mound"],
+  "palette": {
+    "snow": ["94aabd", "d0e2e6", "f6f3e6"],
+    "frost": ["6a869e", "aac8d4", "e2f1eb"],
+    "ice": ["526b88", "83abc2", "bedbe5"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [19.0, 19.0, 19.0],
+    "anchor_model_xyz": [0, 0, 0],
+    "front_xyz": [0, 1, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "snowball (design)"
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [0],
+      "include": ["core", "core_mound"],
+      "offset_xyz": [0, 0, -4.5],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "spray": [0, -3, 1],
+          "center": [0, 0, 5]
+        },
+        "radius_model": 5,
+        "travel_xyz": [0, 1, 0]
+      }
+    },
+    "roll1": {
+      "angles_deg": [0, 45, 90, 135, 180, 225, 270, 315],
+      "include": ["core", "core_mound"],
+      "offset_xyz": [0, 0, -4.5],
+      "durations_ms": [100, 100, 100, 100, 100, 100, 100, 100],
+      "loop": true,
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "spray": [0, -3, 1],
+          "center": [0, 0, 5]
+        },
+        "radius_model": 5,
+        "travel_xyz": [0, 1, 0]
+      }
+    },
+    "size2": {
+      "angles_deg": [0],
+      "include": ["core", "core_mound", "middle", "middle_mound"],
+      "offset_xyz": [0, 0, -2],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "spray": [0, -3, 1],
+          "center": [0, 0, 7.5]
+        },
+        "radius_model": 7.5,
+        "travel_xyz": [0, 1, 0]
+      }
+    },
+    "roll2": {
+      "angles_deg": [0, 45, 90, 135, 180, 225, 270, 315],
+      "include": ["core", "core_mound", "middle", "middle_mound"],
+      "offset_xyz": [0, 0, -2],
+      "durations_ms": [100, 100, 100, 100, 100, 100, 100, 100],
+      "loop": true,
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "spray": [0, -3, 1],
+          "center": [0, 0, 7.5]
+        },
+        "radius_model": 7.5,
+        "travel_xyz": [0, 1, 0]
+      }
+    },
+    "size3": {
+      "angles_deg": [0],
+      "include": ["core", "core_mound", "middle", "middle_mound", "outer", "outer_mound"],
+      "offset_xyz": [0, 0, 0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "spray": [0, -3, 1],
+          "center": [0, 0, 9.5]
+        },
+        "radius_model": 9.5,
+        "travel_xyz": [0, 1, 0]
+      }
+    },
+    "roll3": {
+      "angles_deg": [0, 45, 90, 135, 180, 225, 270, 315],
+      "include": ["core", "core_mound", "middle", "middle_mound", "outer", "outer_mound"],
+      "offset_xyz": [0, 0, 0],
+      "durations_ms": [100, 100, 100, 100, 100, 100, 100, 100],
+      "loop": true,
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "spray": [0, -3, 1],
+          "center": [0, 0, 9.5]
+        },
+        "radius_model": 9.5,
+        "travel_xyz": [0, 1, 0]
+      }
+    },
+    "mound": {
+      "angles_deg": [0],
+      "include": ["core_mound", "middle_mound", "outer_mound"],
+      "offset_xyz": [0, 0, -9.5],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": false,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "spray": [0, -3, 1],
+          "top": [0, 0, 8]
+        },
+        "support_center_xyz": [0, 0, 8],
+        "support_half_extents_xy": [3, 3],
+        "game_support_steps": 1
+      }
+    }
+  },
+  "rotation": {
+    "pivot_xyz": [0, 0, 9.5],
+    "axis_xyz": [-1, 0, 0],
+    "parts": ["core", "core_mound", "middle", "middle_mound", "outer", "outer_mound"]
+  }
+}

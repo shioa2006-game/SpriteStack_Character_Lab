@@ -1,0 +1,45 @@
+{
+  "id": "village_house",
+  "cell": 124,
+  "anchor": [62, 100],
+  "source_grid": {
+    "origin_xyz": [-16, -14, -1],
+    "limit_xyz": [16, 14, 59],
+    "voxel_size": 0.5
+  },
+  "parts": ["cottage", "door", "roof"],
+  "palette": {
+    "stone": ["4f535b", "84817c", "b4a897"],
+    "beam": ["382e32", "614638", "927056"],
+    "lime": ["8d796b", "ccbc9b", "efe2bf"],
+    "oak": ["544033", "936447", "bf8a59"],
+    "trim": ["754c38", "ba8553", "d6ae78"],
+    "glass": ["856643", "dcaa64", "ffe4a1"],
+    "slate": ["433a48", "73515a", "a36a62"],
+    "clay": ["613d3c", "a35f51", "cd8870"]
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [29.0, 26.0, 57.0],
+    "anchor_model_xyz": [0, 0, 0],
+    "front_xyz": [0, 1, 0],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "deco.house"
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [0],
+      "placement": {
+        "occupied_tiles": [
+          [0, 0]
+        ],
+        "walk_blocking": true,
+        "points_xyz": {
+          "origin": [0, 0, 0],
+          "threshold": [-0.5, 8, 0],
+          "approach": [0, 14, 0]
+        }
+      }
+    }
+  }
+}
