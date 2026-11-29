@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "model_builder": "characters.nagi.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "reference_palette.json"
+  },
+  "motions": {
+    "attack": {
+      "clip": "waft.json"
+    },
+    "walk": {
+      "clip": "../../motions/walk.json"
+    },
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {
+    "off": {
+      "part": "fan",
+      "hand": "hand_L",
+      "marker": "fan_face"
+    }
+  },
+  "cells": [64],
+  "loop_visibility": [
+    {
+      "feature": "ponytail",
+      "rows": ["NW", "N", "NE"],
+      "min_px": 55
+    },
+    {
+      "feature": "pin",
+      "rows": ["S", "E", "SE"],
+      "min_px": 7
+    },
+    {
+      "feature": "right eye",
+      "rows": ["S"],
+      "min_px": 2
+    },
+    {
+      "feature": "left eye",
+      "rows": ["S"],
+      "min_px": 2
+    }
+  ],
+  "continuous": [
+    {
+      "part": "fan",
+      "through": ["hand_L"]
+    }
+  ],
+  "visibility": [
+    {
+      "label": "feather fan",
+      "part": "fan",
+      "materials": ["quill", "ivory", "shaft glint"],
+      "min_px": 100,
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
+    },
+    {
+      "label": "split coat",
+      "part": "pelvis",
+      "materials": ["yamabuki", "ochre fold", "cloud hem"],
+      "min_px": 28,
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
+    },
+    {
+      "label": "ponytail",
+      "part": "head",
+      "materials": ["tail"],
+      "min_px": 45,
+      "directions": ["W", "NW", "N", "NE", "E"]
+    },
+    {
+      "label": "wind pin",
+      "part": "head",
+      "materials": ["gold", "cloud hem"],
+      "min_px": 7,
+      "directions": ["S", "E", "SE"]
+    },
+    {
+      "label": "right hip bag",
+      "part": "pelvis",
+      "materials": ["satchel"],
+      "min_px": 3,
+      "directions": ["S", "E", "SE"]
+    }
+  ],
+  "walk": {
+    "head": {
+      "features": ["right eye", "left eye"]
+    },
+    "arm_swing": "contralateral",
+    "lowest_z_at_least": {
+      "fan_floor": 1.5
+    },
+    "visibility_min_px": {
+      "feathers": 90,
+      "coat": 18
+    },
+    "max_center_drift_px": 3
+  },
+  "attack": {
+    "feature": "feathers",
+    "phase": "wind release",
+    "visibility": [
+      {
+        "feature": "feathers",
+        "phases": ["catch air", "wind release", "follow through"],
+        "min_px": 75
+      },
+      {
+        "feature": "feathers",
+        "phases": ["catch air", "follow through"],
+        "rows": ["NW"],
+        "min_px": 160
+      }
+    ],
+    "minimum_visible_px": 80,
+    "planted_feet": true
+  },
+  "published": "../../docs/assets/nagi"
+}

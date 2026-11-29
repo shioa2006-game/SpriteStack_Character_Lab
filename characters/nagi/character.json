@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "model": {
+    "materials": "materials.npz",
+    "part_ids": "part_ids.npz",
+    "origin_xyz": [-20, -10, 0],
+    "shape_zyx": [80, 48, 80],
+    "voxel_size_xyz": [0.5, 0.5, 0.5],
+    "palette": [
+      {
+        "name": "yamabuki",
+        "group": "haori",
+        "shadow": "aa5e28",
+        "base": "eba63b",
+        "light": "ffce65"
+      },
+      {
+        "name": "ochre fold",
+        "group": "haori",
+        "shadow": "85492d",
+        "base": "c18032",
+        "light": "e5a044"
+      },
+      {
+        "name": "cloud hem",
+        "group": "brocade",
+        "shadow": "ba864a",
+        "base": "eac085",
+        "light": "ffe5ad"
+      },
+      {
+        "name": "umber",
+        "group": "trousers",
+        "shadow": "382e34",
+        "base": "55413d",
+        "light": "77594d"
+      },
+      {
+        "name": "sash",
+        "group": "silk",
+        "shadow": "503249",
+        "base": "805070",
+        "light": "a87391"
+      },
+      {
+        "name": "hide",
+        "group": "leather",
+        "shadow": "382c30",
+        "base": "614435",
+        "light": "91674b"
+      },
+      {
+        "name": "satchel",
+        "group": "bag",
+        "shadow": "54382e",
+        "base": "875839",
+        "light": "b08053"
+      },
+      {
+        "name": "linen",
+        "group": "linen",
+        "shadow": "ab907d",
+        "base": "dfc7a7",
+        "light": "f4e3c8"
+      },
+      {
+        "name": "wrap",
+        "group": "gaiters",
+        "shadow": "95888a",
+        "base": "d8c9be",
+        "light": "f4e8d8"
+      },
+      {
+        "name": "skin",
+        "group": "skin",
+        "shadow": "ba7c60",
+        "base": "e9ae8b",
+        "light": "ffcea6"
+      },
+      {
+        "name": "ink",
+        "group": "hair",
+        "shadow": "26212c",
+        "base": "39303a",
+        "light": "55434a"
+      },
+      {
+        "name": "tail",
+        "group": "ponytail",
+        "shadow": "28232e",
+        "base": "403640",
+        "light": "614e53"
+      },
+      {
+        "name": "gold",
+        "group": "gold",
+        "shadow": "926239",
+        "base": "d4a25a",
+        "light": "ffe09c"
+      },
+      {
+        "name": "cord",
+        "group": "cord",
+        "shadow": "aa793d",
+        "base": "dfb36e",
+        "light": "f7d9a3"
+      },
+      {
+        "name": "walnut",
+        "group": "handle",
+        "shadow": "3e2e32",
+        "base": "624136",
+        "light": "91674c"
+      },
+      {
+        "name": "quill",
+        "group": "plume",
+        "shadow": "97838a",
+        "base": "beaca8",
+        "light": "decdc4"
+      },
+      {
+        "name": "ivory",
+        "group": "plume",
+        "shadow": "b5a8a8",
+        "base": "ebded1",
+        "light": "fff5e9"
+      },
+      {
+        "name": "shaft glint",
+        "group": "plume",
+        "shadow": "c5b6ad",
+        "base": "eee0cc",
+        "light": "fff7e8"
+      },
+      {
+        "name": "right eye",
+        "group": "eyes",
+        "shadow": "35282c",
+        "base": "493138",
+        "light": "674536"
+      },
+      {
+        "name": "left eye",
+        "group": "eyes",
+        "shadow": "35282c",
+        "base": "493138",
+        "light": "674536"
+      }
+    ]
+  },
+  "rig": {
+    "parts": [
+      "head",
+      "chest",
+      "pelvis",
+      "thigh_R",
+      "shin_R",
+      "boot_R",
+      "upper_R",
+      "fore_R",
+      "hand_R",
+      "thigh_L",
+      "shin_L",
+      "boot_L",
+      "upper_L",
+      "fore_L",
+      "hand_L",
+      "fan"
+    ],
+    "rest": {
+      "pelvis": [0, 0, 12.4],
+      "chest": [0, 0, 16.1],
+      "neck": [0, 0.1, 19.8],
+      "head": [0, 0.28, 23.4],
+      "shoulder_R": [-3.05, -0.12, 18.95],
+      "elbow_R": [-6.2, -0.25, 15.9],
+      "hand_R": [-3.65, 2, 13.45],
+      "hip_R": [-1.57, 0, 12.2],
+      "knee_R": [-1.9, 1.14, 7.45],
+      "ankle_R": [-2.05, 0.48, 1.9],
+      "toe_R": [-2.05, 2.23, 0],
+      "shoulder_L": [3.05, -0.12, 18.95],
+      "elbow_L": [4.8, -0.92, 14.9],
+      "hand_L": [6.8, 2.65, 16.3],
+      "hip_L": [1.57, 0, 12.2],
+      "knee_L": [1.93, 1.15, 7.4],
+      "ankle_L": [2.06, -0.5, 1.9],
+      "toe_L": [2.06, 1.25, 0],
+      "fan_face": [9.3, 1.74, 29.4]
+    },
+    "attachments": {
+      "fan": {
+        "hand": "hand_L",
+        "marker": "fan_face"
+      }
+    }
+  },
+  "view": {
+    "directions": {
+      "S": 0,
+      "SW": -45,
+      "W": -90,
+      "NW": -135,
+      "N": -180,
+      "NE": -225,
+      "E": -270,
+      "SE": -315
+    },
+    "camera": {
+      "pitch_deg": 24,
+      "pixels_per_unit": 1.5,
+      "base_pivot": [32, 57]
+    },
+    "neutral_cell": 64,
+    "render_cell": 64,
+    "neutral_rays": [46, -32, -0.18],
+    "posed_rays": [46, -32, -0.18],
+    "outline_rgb": [37, 29, 41]
+  },
+  "posed_volume": {
+    "origin_xyz": [-24, -16, -3],
+    "limit_xyz": [24, 18, 43],
+    "voxel_size": 0.5
+  },
+  "walk": {
+    "clip": "../../motions/walk.json",
+    "stance_note": "Advance the root by suggested_forward_per_frame_model_units each frame.",
+    "cell": 64,
+    "fps": 10,
+    "tuning": {
+      "hip_yaw_scale": 0.24,
+      "head_lateral_scale": 0.25,
+      "head_forward_offset": 0.12,
+      "head_bob_scale": 0.3,
+      "stance_start_y": 2.394,
+      "knee_pole": [1.12, 8, -0.15],
+      "arm_swing_scale": {
+        "R": -1.35,
+        "L": 0.34
+      },
+      "hand_outward": 0.12,
+      "hand_lift_scale": 0.18,
+      "hand_lift": {
+        "R": 0.18,
+        "L": 0.05
+      },
+      "wrist_pitch_scale": {
+        "R": 1,
+        "L": 0.36
+      },
+      "wrist_yaw_scale": 0.12,
+      "elbow_pole": [4, -2.7, -4.5],
+      "stride_scale": 0.84,
+      "swing_lift_scale": 0.83,
+      "root_bob_scale": 2.8,
+      "root_level_offset": -0.18,
+      "root_sway_scale": 0.7,
+      "twist_scale": 0.7,
+      "torso_lean": 1.5
+    },
+    "head": {
+      "follow": [1, 1, 1],
+      "snap": 1.5,
+      "bob": 0.42
+    },
+    "secondary": [
+      {
+        "name": "two coat tails",
+        "kind": "skirt",
+        "part": "pelvis",
+        "materials": [
+          "yamabuki",
+          "ochre fold",
+          "cloud hem"
+        ],
+        "top_z": 12.3,
+        "hem_z": 6,
+        "follow": 0.59,
+        "side_width": 1.4
+      },
+      {
+        "name": "ponytail ends",
+        "kind": "pendulum",
+        "part": "head",
+        "driver": "chest",
+        "materials": [
+          "tail"
+        ],
+        "pivot": [-0.5, -2.8, 26.3],
+        "tip": [-3.6, -6.2, 18],
+        "lag_frames": 1,
+        "follow": [1.5, 1.1, 1.6],
+        "max_deg": 12
+      },
+      {
+        "name": "pin tassel",
+        "kind": "pendulum",
+        "part": "head",
+        "driver": "chest",
+        "materials": [
+          "cord"
+        ],
+        "pivot": [-3.05, 0.45, 24.7],
+        "tip": [-4.75, -2.7, 20.2],
+        "lag_frames": 0.85,
+        "follow": [1.35, 1.1, 1.5],
+        "max_deg": 10
+      }
+    ]
+  },
+  "breathe": {
+    "clip": "../../motions/breathe.json",
+    "cell": 64,
+    "lift_scale": 0.82,
+    "lean_scale": 1.20,
+    "secondary": [
+      {
+        "name": "ponytail ends",
+        "kind": "pendulum",
+        "part": "head",
+        "driver": "chest",
+        "materials": [
+          "tail"
+        ],
+        "pivot": [-0.5, -2.8, 26.3],
+        "tip": [-3.6, -6.2, 18],
+        "lag_frames": 1,
+        "follow": [1.5, 1.1, 1.6],
+        "max_deg": 12
+      },
+      {
+        "name": "pin tassel",
+        "kind": "pendulum",
+        "part": "head",
+        "driver": "chest",
+        "materials": [
+          "cord"
+        ],
+        "pivot": [-3.05, 0.45, 24.7],
+        "tip": [-4.75, -2.7, 20.2],
+        "lag_frames": 0.85,
+        "follow": [1.35, 1.1, 1.5],
+        "max_deg": 10
+      }
+    ]
+  },
+  "attack": {
+    "posed_volume": {
+      "origin_xyz": [-30, -26, -3],
+      "limit_xyz": [34, 32, 46],
+      "voxel_size": 0.5
+    },
+    "clip": "waft.json",
+    "cell": 80,
+    "follow_cloth": true,
+    "tuning": {
+      "hip_yaw_scale": 0.52,
+      "head_snap": 0.5,
+      "head_follow": [0.8, 0.55, 1],
+      "head_yaw_scale": 0,
+      "head_lean_scale": 0,
+      "step_side": "L",
+      "knee_pole": [1.2, 8, -0.2],
+      "main_hand_side": "L",
+      "weapon_axis": [0.3420201433, 0.9396926208, 0],
+      "support_yaw_offset": 0,
+      "support_hand_lift": 0,
+      "support_wrist_yaw_scale": 0.22,
+      "support_wrist_pitch": 0,
+      "support_elbow_pole": [-4, -4, -1]
+    }
+  },
+  "measurements": {
+    "lowest_z": {
+      "fan_floor": [13, 15]
+    },
+    "visibility": {
+      "feathers": {
+        "part": "fan",
+        "materials": [16, 17, 18]
+      },
+      "coat": {
+        "part": "pelvis",
+        "materials": [1, 2, 3]
+      },
+      "ponytail": {
+        "part": "head",
+        "materials": [12]
+      },
+      "pin": {
+        "part": "head",
+        "materials": [13, 3]
+      },
+      "bag": {
+        "part": "pelvis",
+        "materials": [7]
+      },
+      "left eye": {
+        "part": "head",
+        "materials": [20]
+      },
+      "right eye": {
+        "part": "head",
+        "materials": [19]
+      }
+    }
+  }
+}

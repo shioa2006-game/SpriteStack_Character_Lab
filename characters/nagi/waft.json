@@ -1,0 +1,117 @@
+{
+  "fps": 10,
+  "poses": [
+    "ready",
+    "draw aside",
+    "wind up",
+    "catch air",
+    "drive",
+    "wind release",
+    "follow through",
+    "return outside",
+    "ready"
+  ],
+  "durations_ms": [80, 90, 100, 170, 60, 60, 100, 130, 70],
+  "events": [
+    {
+      "name": "waft",
+      "frame": 5,
+      "marker": "fan_face"
+    }
+  ],
+  "keys": [
+    {},
+    {
+      "root": [-0.05, -0.25, -0.42],
+      "yaw": -9,
+      "lean": -2,
+      "front_step": 0,
+      "front_lift": 0,
+      "front_outward": 0,
+      "hand_L": [7.6, 0.8, 16.6],
+      "elbow_pole_L": [4, -3, -2.2],
+      "aim": [0.6, 0.79, 0.04],
+      "wrist_roll": 17,
+      "support_delta": [0.1, 0.6, 0.7]
+    },
+    {
+      "root": [0.18, -0.6, -0.68],
+      "yaw": -20,
+      "lean": -4,
+      "front_step": 0,
+      "front_lift": 0,
+      "front_outward": 0,
+      "hand_L": [7.9, -2.8, 18.1],
+      "elbow_pole_L": [4, -3, -2.2],
+      "aim": [0.88, 0.38, 0.16],
+      "wrist_roll": 33,
+      "support_delta": [0.65, 1.15, 1.6]
+    },
+    {
+      "root": [0.4, -0.8, -1.05],
+      "yaw": -33,
+      "lean": -7,
+      "front_step": 0,
+      "front_lift": 0,
+      "front_outward": 0,
+      "hand_L": [7.35, -4.75, 20.25],
+      "elbow_pole_L": [4, -3, -2.2],
+      "aim": [0.95, -0.25, -0.18],
+      "wrist_roll": 61,
+      "support_delta": [0.85, 1.65, 2.05]
+    },
+    {
+      "root": [0.28, 0.1, -0.95],
+      "yaw": -14,
+      "lean": 0,
+      "front_step": 0,
+      "front_lift": 0,
+      "front_outward": 0,
+      "hand_L": [7.1, -0.05, 18.65],
+      "elbow_pole_L": [4, -3, -2.2],
+      "aim": [0.35, 0.9, 0.24],
+      "wrist_roll": 36,
+      "support_delta": [0.55, 1.3, 1.5]
+    },
+    {
+      "root": [0, 0.85, -1.15],
+      "yaw": 22,
+      "lean": 9,
+      "front_step": 0,
+      "front_lift": 0,
+      "front_outward": 0,
+      "hand_L": [5.45, 7, 17.5],
+      "elbow_pole_L": [4, -3, -2.2],
+      "aim": [0, 1, 0],
+      "wrist_roll": 14,
+      "support_delta": [-0.5, -0.8, 0.8]
+    },
+    {
+      "root": [-0.18, 1.05, -1.12],
+      "yaw": 29,
+      "lean": 11,
+      "front_step": 0,
+      "front_lift": 0,
+      "front_outward": 0,
+      "hand_L": [3.55, 8, 17.05],
+      "elbow_pole_L": [4, -3, -2.2],
+      "aim": [-0.53, 0.84, -0.05],
+      "wrist_roll": -19,
+      "support_delta": [-0.85, -1.05, 0.58]
+    },
+    {
+      "root": [-0.12, 0.3, -0.58],
+      "yaw": 9,
+      "lean": 4,
+      "front_step": 0,
+      "front_lift": 0,
+      "front_outward": 0,
+      "hand_L": [6.7, 4.65, 16.4],
+      "elbow_pole_L": [4, -3, -2.2],
+      "aim": [0.04, 0.99, 0.1],
+      "wrist_roll": 4,
+      "support_delta": [-0.35, -0.1, 0.55]
+    },
+    {}
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "materials": {
+    "yamabuki": {
+      "source": "coat",
+      "method": "adjusted",
+      "note": "暖色の影で前身頃の折り返しを分ける。"
+    },
+    "ochre fold": {
+      "source": "coat",
+      "method": "adjusted",
+      "note": "背面の深いひだ。"
+    },
+    "cloud hem": {
+      "source": "scarf",
+      "method": "adjusted",
+      "note": "裾の淡い雲形を一列にまとめる。"
+    },
+    "umber": {
+      "source": "pants",
+      "method": "adjusted",
+      "note": "前開きの中で左右の脚を分ける。"
+    },
+    "sash": {
+      "source": "sash",
+      "method": "adjusted",
+      "note": "帯と短い垂れを山吹から分ける。"
+    },
+    "hide": {
+      "source": "leather",
+      "method": "adjusted",
+      "note": "腕当てとブーツ。"
+    },
+    "satchel": {
+      "source": "bag",
+      "method": "adjusted",
+      "note": "鞄の蓋と丸い厚み。"
+    },
+    "linen": {
+      "source": "scarf",
+      "method": "adjusted",
+      "note": "首巻きに温かい生成りを残す。"
+    },
+    "wrap": {
+      "source": "wrap",
+      "method": "adjusted",
+      "note": "脚絆は首巻きより白くする。"
+    },
+    "skin": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "顔と素肌の肩。"
+    },
+    "ink": {
+      "source": "hair",
+      "method": "adjusted",
+      "note": "黒髪にわずかに紫味の反射。"
+    },
+    "tail": {
+      "source": "hair",
+      "method": "adjusted",
+      "note": "髪の塊を後頭部から区別する。"
+    },
+    "gold": {
+      "source": "gold",
+      "method": "adjusted",
+      "note": "金具とかんざしの芯。"
+    },
+    "cord": {
+      "source": "gold",
+      "method": "adjusted",
+      "note": "金の組紐と縄。"
+    },
+    "walnut": {
+      "source": "handle",
+      "method": "adjusted",
+      "note": "雪と羽根に対して暗い軸。"
+    },
+    "quill": {
+      "source": "feather",
+      "method": "adjusted",
+      "note": "羽の段差に暖かい陰をつける。"
+    },
+    "ivory": {
+      "source": "feather",
+      "method": "adjusted",
+      "note": "表の羽弁は雪より温かい白。"
+    },
+    "shaft glint": {
+      "source": "feather",
+      "method": "adjusted",
+      "note": "羽軸に光の筋を残す。"
+    },
+    "right eye": {
+      "source": "hair",
+      "method": "adjusted",
+      "note": "右目の暗部を計測する。"
+    },
+    "left eye": {
+      "source": "hair",
+      "method": "adjusted",
+      "note": "左目を同色で個別計測する。"
+    }
+  }
+}

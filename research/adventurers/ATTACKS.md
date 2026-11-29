@@ -1,6 +1,6 @@
 # 冒険者の一行　8方向の攻撃
 
-[隊列プレビュー](../../docs/party.html)で「攻撃を1回再生」を押すと、同じ床面で4人のテンポを比較できる。「攻撃を繰り返す」は表示中の全員が復帰してから次の攻撃を開始する。「攻撃コマ」を動かすと一時停止し、同じ局面のまま方向を変えられる。各人物は[通常ギャラリー](../../docs/index.html)の選択欄にもある。
+「攻撃を1回再生」で同じ床面に立つ5人のテンポを比較できる。「攻撃を繰り返す」は表示中の全員が復帰してから次の攻撃を開始する。「攻撃コマ」を動かすと一時停止し、同じ局面のまま方向を変えられる。[隊列プレビュー](../../docs/party.html) · [個別ギャラリー](../../docs/characters.html)
 
 | キャラクター | クリップ | セル／足元アンカー | 総時間 | 発動（開始から） | 公開アセット |
 | --- | --- | --- | ---: | --- | --- |
@@ -8,6 +8,7 @@
 | リコ | [射撃](../../characters/rico/bow-shot.json) | 80×80／(40, 65) | 590 ms | 360 ms・離弦 | [PNG](../../docs/assets/rico/attack.png) · [GIF](../../docs/assets/rico/attack.gif) · [JSON](../../docs/assets/rico/attack.json) |
 | セナ | [氷魔法](../../characters/sena/frost-cast.json) | 100×100／(50, 75) | 1,000 ms | 580 ms・放出 | [PNG](../../docs/assets/sena/attack.png) · [GIF](../../docs/assets/sena/attack.gif) · [JSON](../../docs/assets/sena/attack.json) |
 | トビ | [発破玉の投擲](../../characters/tobi/bomb-throw.json) | 104×104／(52, 77) | 920 ms | 470 ms・離手 | [PNG](../../docs/assets/tobi/attack.png) · [GIF](../../docs/assets/tobi/attack.gif) · [JSON](../../docs/assets/tobi/attack.json) |
+| ナギ | [あおぐ](../../characters/nagi/waft.json) | 80×80／(40, 65) | 860 ms | 500 ms・扇面から前方へ送風 | [PNG](../../docs/assets/nagi/attack.png) · [GIF](../../docs/assets/nagi/attack.gif) · [JSON](../../docs/assets/nagi/attack.json) |
 
 ## ポーズと装備
 

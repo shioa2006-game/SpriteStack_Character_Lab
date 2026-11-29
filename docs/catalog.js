@@ -93,6 +93,15 @@ const AssetCatalog = (() => {
         ],
       },
       {
+        id: "nagi", name: "NAGI", displayName: "ナギ", role: "風守り",
+        type: "character", subtype: "adventurer", projects: ["guildward"],
+        description: "北の峠にある風守りの里の少女。山吹の長羽織をまとい、左手の白い羽うちわで前方へ風を送る。",
+        status: "published", directory: "assets/nagi/", thumbnail: "idle.png", directions: compass,
+        views: [{ ...still, gif: "idle.gif" }, breathe, walkGif, { ...partyAttack, label: "あおぐ" }],
+        partyPreview: "preview.js", source: "characters/nagi/build_model.py",
+        records: [["造形・あおぐ・雪原での検証", "research/adventurers/nagi/README.md"]],
+      },
+      {
         id: "maren", name: "MAREN", displayName: "マレン", role: "青髪の剣士",
         type: "character", subtype: "humanoid", projects: [],
         description: "長い青髪に丸盾と長剣。頭上で溜め、踏み込みながら低く振り抜く。", status: "published",

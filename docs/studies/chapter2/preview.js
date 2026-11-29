@@ -25,7 +25,14 @@
       link.textContent=asset.displayName;el("assets").append(link);
     } else {
       const [image,meta]=await Promise.all([Lab.loadImage(asset.directory+"idle.png"),json(asset.directory+"metadata.json")]);
-      character[id]={image,...meta.neutral};
+      character[id]={idle:{image,...meta.neutral},camera:meta.camera};
+      if (snow && id==="nagi") {
+        const view=asset.views.find(v=>v.id==="attack");
+        const [sheet,metadata]=await Promise.all([Lab.loadImage(asset.directory+view.sheet),json(asset.directory+view.metadata)]);
+        character[id].attack={image:sheet,...metadata.animations.attack};
+        const link=document.createElement("a");
+        link.href=Lab.assetUrl(asset);link.textContent="風守りナギ";el("assets").append(link);
+      }
     }
   }
   await Promise.all(["studies/chapter2/","studies/chapter1/","studies/objects01/"].map(async dir=>{
@@ -37,6 +44,25 @@
   const bg=terrain.getContext("2d"), palette=snow ? "#34495b" : "#263c39";
   canvas.parentElement.style.background=palette;
   let c,s,cam,fallStart=0,rollStart=0,windAngle=.4,lastTime=performance.now(),request=0,terrainKey="";
+  const attack=character.nagi?.attack;
+  const release=attack?.events.find(e=>e.name==="waft");
+  const sender=layout.items.find(o=>o.id==="nagi");
+  const target=layout.items.find(o=>o.id==="wind_chime" && o.rune===1);
+  let waftStart=null, flightMs=0, reach=0;
+  if (snow) {
+    // Distance from the moving face to the stone along the ability's world heading.
+    const worldDir=dirs[(8-sender.heading)%8];
+    const [dx,dy]=release.direction_by_row[worldDir];
+    reach=((target.xy[0]-sender.xy[0])*dx+(target.xy[1]-sender.xy[1])*dy)*layouts.scale.tile_model
+      - release.position_model_xyz[1];
+    flightMs=reach/140*1000;
+  }
+  const millDelay=160;
+  const clipEnd=attack?.durations_ms.reduce((a,b)=>a+b,0);
+  function attackFrame(elapsed) {
+    let boundary=0;
+    return attack.durations_ms.findIndex(duration=>(boundary+=duration)>elapsed);
+  }
   const depth=(x,y)=>-x*s+y*c;
   function project(x,y,z=0) {
     return [Math.round(200+Math.SQRT2*16*((x-5)*c+(y-3.5)*s)),
@@ -123,8 +149,10 @@
   }
   function crop(id,state,dir,frame,px,py) {
     if(character[id]) {
-      const {image,cell:[w,h],anchor:[ax,ay]}=character[id];
-      return {image,rect:[dirs.indexOf(dir)*w,0,w,h],x:px-ax,y:py-ay};
+      const clip=character[id][state], {image,cell:[w,h],anchor:[ax,ay]}=clip;
+      const row=(clip.rows || clip.directions).indexOf(dir);
+      const rect=clip.rows ? [frame*w,row*h,w,h] : [row*w,0,w,h];
+      return {image,rect,x:px-ax,y:py-ay};
     }
     const sheet=sheets[id+"/"+state], rows=sheet.rows[dir];
     const {rect,offset}=rows[frame%rows.length];
@@ -136,7 +164,7 @@
   }
   const silhouettes=new Map();
   function outline(actor) {
-    const key=actor.id+actor.dir;
+    const key=[actor.id,actor.dir,actor.state,actor.frame].join("/");
     if(!silhouettes.has(key)) {
       const {image,rect}=actor.sprite, [, , w,h]=rect;
       const layer=document.createElement("canvas");layer.width=w;layer.height=h;
@@ -161,15 +189,42 @@
     maskCtx.drawImage(sprite.image,...sprite.rect,0,0,w,h);
     ctx.drawImage(mask,x,y);
   }
+  function drawGust(actor,fraction) {
+    // Use the same camera and yaw as the character sheet so the first pixel is
+    // anchored to the feather face even for rear views and the padded attack sheet.
+    const {pitch_deg,pixels_per_unit:k}=character.nagi.camera;
+    const pitch=pitch_deg*Math.PI/180, theta=-dirs.indexOf(actor.dir)*Math.PI/4;
+    const [x,y,z]=release.position_model_xyz;
+    const ox=actor.px+k*(x*Math.cos(theta)+y*Math.sin(theta));
+    const oy=actor.py+k*((y*Math.cos(theta)-x*Math.sin(theta))*Math.sin(pitch)-z*Math.cos(pitch));
+    const [dx,dy,dz]=release.direction_by_row[actor.dir];
+    const vx=k*dx, vy=k*(dy*Math.sin(pitch)-dz*Math.cos(pitch));
+    const length=Math.hypot(vx,vy), nx=-vy/length, ny=vx/length;
+    for (const lane of [-1,0,1]) {
+      for(let i=0;i<9;i++) {
+        const t=Math.max(0,fraction-i*.025);
+        const spread=lane*(1+2.8*Math.sin(t*Math.PI));
+        ctx.fillStyle=i<3?"#f8fbec":"#79a6a9";
+        ctx.fillRect(Math.round(ox+vx*reach*t+nx*spread),Math.round(oy+vy*reach*t+ny*spread),2,1);
+      }
+    }
+  }
   function render(time) {
     request=0; cam=dirs.indexOf(el("yaw").value);
     c=Math.cos(-cam*Math.PI/4);s=Math.sin(-cam*Math.PI/4);
     canvas.style.width=canvas.width*Number(el("zoom").value)+"px";
+    const elapsed=waftStart===null ? null : Math.max(0,time-waftStart);
+    const flight=elapsed===null ? -1 : (elapsed-release.time_ms)/flightMs;
+    const rang=elapsed!==null && flight>=1;
+    const millTime=release ? release.time_ms+flightMs+millDelay : 0;
+    const millReady=elapsed===null || elapsed>=millTime;
+    if(rang) el("runes").value="1";
     const runes=Number(el("runes").value), drop=el("drop").value, size=el("size").value;
     const progress=Math.min(1,Math.max(0,(time-fallStart)/285));
     const falling=snow && drop!=="idle" && progress<1;
-    const turning=snow && runes>0, rolling=snow && el("roll").checked && size!=="mound";
-    windAngle=turning ? windAngle+Math.max(0,time-lastTime)/1000*(.8+1.1*runes) : .4;
+    const turning=snow && runes>0 && millReady, rolling=snow && el("roll").checked && size!=="mound";
+    const previousTurn=elapsed===null ? lastTime : Math.max(lastTime,waftStart+millTime);
+    windAngle=turning ? windAngle+Math.max(0,time-previousTurn)/1000*(.8+1.1*runes) : .4;
     lastTime=time;
     paintTerrain(snow && drop==="land" ? "land" : falling?"idle":drop);
     ctx.drawImage(terrain,0,0);
@@ -178,10 +233,13 @@
       let id=obj.id,state="idle",frame=0, dz=0;
       let [x,y]=obj.behind && el("side").value==="back" ? obj.behind : obj.xy;
       let z=obj.grade ?? ground(x,y);
+      if(id==="nagi" && elapsed!==null && elapsed<clipEnd) {state="attack";frame=attackFrame(elapsed);}
       if(id==="rice_granary" && el("sacks").value!=="3") state="sacks"+el("sacks").value;
       if(id==="hook_lever") state=el("lever").value;
       if(id==="drawbridge" && el("lever").value==="pulled") state="lowered";
-      if(id==="wind_chime" && obj.rune<=runes) {state="ringing";frame=Math.floor(time/110);}
+      if(id==="wind_chime" && obj.rune<=runes) {
+        state="ringing";frame=Math.floor(Math.max(0,rang ? elapsed-release.time_ms-flightMs : time)/110);
+      }
       if(id==="village_windmill" && turning) {
         state=runes===3?"full_turn":"turn";frame=Math.round(windAngle/(Math.PI/6));
       }
@@ -200,7 +258,7 @@
         else continue;
       }
       const dir=dirs[(cam-obj.heading+8)%8], [px,py]=project(x,y,z+dz);
-      entities.push({id,dir,px,py,depth:depth(x,y),sprite:crop(id,state,dir,frame,px,py),x,y,z});
+      entities.push({id,dir,state,frame,px,py,depth:depth(x,y),sprite:crop(id,state,dir,frame,px,py),x,y,z});
     }
     entities.sort((a,b)=>a.depth-b.depth);
     for(const e of entities) {
@@ -212,22 +270,29 @@
       if(character[e.id]) actors.push(e);
       else reveal(e.sprite,actors);
     }
+    if(flight>=0 && flight<1 && el("gust").checked) drawGust(entities.find(e=>e.id==="nagi"),flight);
     if(el("labels").checked) for(const e of entities.filter(e=>!character[e.id])) {
       ctx.font="10px sans-serif";ctx.textAlign="center";
       const label=names[e.id],w=ctx.measureText(label).width+5;
       ctx.fillStyle="#273735";ctx.fillRect(e.px-w/2,e.py+1,w,13);
       ctx.fillStyle="#ffefd8";ctx.fillText(label,e.px,e.py+11);
     }
-    el("status").textContent="GUILDWARD 32×16 px ／ "+dirs[cam]+" ／ "+el("zoom").value+"×";
-    if(turning || rolling || falling) request=requestAnimationFrame(render);
+    const phase=elapsed===null ? "" : flight<0 ? "構え・溜め" : !rang ? "風の発動" : !millReady ? "風鳴り石が反応" : "風車が回転";
+    const status=["GUILDWARD 32×16 px",dirs[cam],el("zoom").value+"×",phase].filter(Boolean).join(" ／ ");
+    if(el("status").textContent!==status) el("status").textContent=status;
+    if(turning || rolling || falling || elapsed!==null && (elapsed<clipEnd || !millReady)) request=requestAnimationFrame(render);
   }
   function refresh(event) {
     if(request) cancelAnimationFrame(request);
     const now=performance.now();
     if(event?.target===el("drop")) fallStart=now;
+    if(event?.target===el("runes")) waftStart=null;
     if(event?.target===el("roll") || event?.target===el("size")) rollStart=now;
     lastTime=now;render(now);
   }
   document.querySelectorAll("select,input").forEach(control=>control.addEventListener("change",refresh));
+  if(snow) el("waft").addEventListener("click",()=>{
+    el("runes").value="0";waftStart=performance.now();refresh();
+  });
   refresh();
 })().catch(error=>{document.getElementById("status").textContent="読み込みエラー · "+error.message;console.error(error);});

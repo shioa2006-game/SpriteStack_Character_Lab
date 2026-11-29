@@ -25,7 +25,7 @@ HTMLを直接開いてもトップ・一覧・隊列は利用できます。個�
 
 | 場所 | 内容 |
 | --- | --- |
-| `characters/<id>/` | 既存11体のモデル生成コード、材質・部位、リグ、専用クリップ、品質条件 |
+| `characters/<id>/` | 人型モデルの生成コード、材質・部位、リグ、専用クリップ、品質条件 |
 | [monsters/](monsters/README.md)・[objects/](objects/README.md) | 新規モンスター・オブジェクトの生成ソースの置き場と制作方針 |
 | `spritestack/`・`motions/` | 共通の描画・ベイク、人型のリグと歩行クリップ |
 | `research/`・`experiments/` | 制作ガイド、比較資料、再生成と検証の手順、研究用パッケージ |
@@ -50,7 +50,7 @@ HTMLを直接開いてもトップ・一覧・隊列は利用できます。個�
 
 木箱の寸法研究では、高さ14・8・6の荷箱を踏み台、2段積み、石橋と比較できます。ギャラリーの木箱には高さ8を採用しました。[原寸の寸法比較](docs/object-study.html?scene=scale) · [GUILDWARD用寸法ガイド](research/GUILDWARD_ASSET_SCALE_GUIDE.md)
 
-ガルドの重打撃、リコの弓射撃、セナの氷魔法、発破師トビの投擲を、同じ石畳で8方向から比較できます。単発再生は攻撃終了後に待機へ戻ります。待機4コマ・歩行6コマの共通セルは64×64、足元アンカーは (32, 57)。攻撃は人物ごとのセル・アンカー・コマ時間を使います。[4人の隊列・個別プレビュー](docs/party.html) · [生成手順と攻撃の検証記録](research/adventurers/ATTACKS.md)
+ガルドの重打撃、リコの弓射撃、セナの氷魔法、トビの投擲、ナギの「あおぐ」を、同じ石畳で8方向から比較できます。単発再生は攻撃終了後に待機へ戻ります。待機4コマ・歩行6コマの共通セルは64×64、足元アンカーは (32, 57)。攻撃は人物ごとのセル・アンカー・コマ時間を使います。[5人の隊列・個別プレビュー](docs/party.html) · [生成手順と攻撃の検証記録](research/adventurers/ATTACKS.md)
 
 | キャラクター | 待機 | 歩行 | 攻撃 | ゲーム用シートとメタデータ |
 | --- | --- | --- | --- | --- |
@@ -58,6 +58,9 @@ HTMLを直接開いてもトップ・一覧・隊列は利用できます。個�
 | リコ | [GIF](docs/assets/rico/breathe.gif) | [GIF](docs/assets/rico/walk.gif) | [射撃](docs/assets/rico/attack.gif) | [rico](docs/assets/rico/) |
 | セナ | [GIF](docs/assets/sena/breathe.gif) | [GIF](docs/assets/sena/walk.gif) | [氷魔法](docs/assets/sena/attack.gif) | [sena](docs/assets/sena/) |
 | トビ | [GIF](docs/assets/tobi/breathe.gif) | [GIF](docs/assets/tobi/walk.gif) | [発破玉の投擲](docs/assets/tobi/attack.gif) | [tobi](docs/assets/tobi/) |
+| ナギ | [GIF](docs/assets/nagi/breathe.gif) | [GIF](docs/assets/nagi/walk.gif) | [あおぐ](docs/assets/nagi/attack.gif) | [nagi](docs/assets/nagi/) |
+
+風守りナギは左手の羽うちわを横へ引き、扇面を返して前へ風を送ります。雪原で「ナギで最初の風鳴り石をあおぐ」を押すと、風が届いた石が鳴り、続いて風車が回り始めます。「風を表示」で演出を切り替えられます。[ナギの個別ギャラリー](docs/viewer.html?id=nagi) · [雪原](docs/outdoor-study.html?scene=snow) · [再生成と検証](research/adventurers/nagi/README.md)
 
 トビは右手の発破玉を6コマ目で放ち、腰袋から次の玉を取り出します。保持・離手・再装備を同じ立体部位で表現しています。[トビの造形と投擲の検証](research/adventurers/tobi/README.md)
 

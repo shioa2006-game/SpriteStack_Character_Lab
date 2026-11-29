@@ -1,0 +1,116 @@
+{
+  "source_sha256": "ba00c50ade5a0cfdb017af7c8d69cce8986a21c2bfba340f27dc38b8417b19e4",
+  "percentile_bands": {
+    "shadow": [
+      10,
+      30
+    ],
+    "base": [
+      45,
+      70
+    ],
+    "light": [
+      80,
+      95
+    ]
+  },
+  "materials": {
+    "coat": {
+      "shadow": "e29b51",
+      "base": "f4ae59",
+      "light": "f6bc6a",
+      "pixels": 1015
+    },
+    "hair": {
+      "shadow": "484247",
+      "base": "605559",
+      "light": "7d6c6d",
+      "pixels": 576
+    },
+    "gold": {
+      "shadow": "80665f",
+      "base": "be8e6a",
+      "light": "d9a77c",
+      "pixels": 241
+    },
+    "scarf": {
+      "shadow": "aa8b85",
+      "base": "d7ab92",
+      "light": "f8d1b1",
+      "pixels": 379
+    },
+    "sash": {
+      "shadow": "564346",
+      "base": "825c66",
+      "light": "9b6a77",
+      "pixels": 425
+    },
+    "leather": {
+      "shadow": "675656",
+      "base": "8e6e5f",
+      "light": "debcaa",
+      "pixels": 256
+    },
+    "bag": {
+      "shadow": "69524a",
+      "base": "9b7361",
+      "light": "d2a284",
+      "pixels": 445
+    },
+    "pants": {
+      "shadow": "483f42",
+      "base": "725857",
+      "light": "8d6a65",
+      "pixels": 939
+    },
+    "wrap": {
+      "shadow": "dabeb3",
+      "base": "f4d9cc",
+      "light": "f8dfd2",
+      "pixels": 388
+    },
+    "skin": {
+      "shadow": "98766e",
+      "base": "c49b87",
+      "light": "fdccaf",
+      "pixels": 560
+    },
+    "handle": {
+      "shadow": "604b46",
+      "base": "946846",
+      "light": "c7956e",
+      "pixels": 224
+    },
+    "feather": {
+      "shadow": "e5cac0",
+      "base": "f2dbd2",
+      "light": "fbeade",
+      "pixels": 810
+    }
+  },
+  "family_area_share": {
+    "coat": 0.0868,
+    "hair": 0.0432,
+    "gold": 0.083,
+    "scarf": 0.1287,
+    "sash": 0.0334,
+    "leather": 0.07,
+    "bag": 0.0574,
+    "pants": 0.1,
+    "wrap": 0.117,
+    "skin": 0.1058,
+    "handle": 0.0519,
+    "feather": 0.1228
+  },
+  "figure_pixels": 243250,
+  "height_fraction_above_sole": {
+    "sole": 0.0,
+    "hair_top": 1.0,
+    "skull_top": 0.9728,
+    "chin": 0.8525,
+    "shoulder": 0.8189,
+    "waist": 0.6688,
+    "knee": 0.2665
+  },
+  "heads_tall": 8.09
+}

@@ -26,14 +26,15 @@
       {"id":"village_windmill","xy":[4.2,0.35],"heading":1},
       {"id":"hook_lever","xy":[8,2],"heading":1},
       {"id":"drawbridge","xy":[7.5,3],"grade":32,"heading":6},
-      {"id":"wind_chime","xy":[1.15,1.7],"heading":1,"rune":1},
+      {"id":"wind_chime","xy":[2.3,3],"heading":1,"rune":1},
       {"id":"wind_chime","xy":[9.6,3.6],"heading":1,"rune":2},
       {"id":"wind_chime","xy":[5.05,6.85],"heading":1,"rune":3},
-      {"id":"snowball","xy":[1.8,5.65],"heading":0},
+      {"id":"snowball","xy":[0.65,5.95],"heading":0},
       {"id":"hanging_icicle","xy":[1,4],"grade":0,"heading":0},
       {"id":"ice_pillar","xy":[8.5,6.25],"heading":0},
       {"id":"frost_crystal","xy":[10,5.8],"heading":0},
-      {"id":"rico","xy":[4.65,4.45],"heading":0}
+      {"id":"rico","xy":[4.65,4.45],"heading":0},
+      {"id":"nagi","xy":[3.03,6.45],"heading":4}
     ]
   }
 }
