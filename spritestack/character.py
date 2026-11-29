@@ -52,8 +52,7 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check_motion_lengths(motions):
-    walk = motions["walk"]
+def check_walk_lengths(walk):
     cycle = len(walk["poses"])
     if cycle < 1 or any(len(walk[key]) != cycle for key in (
             "root_bob", "root_sway", "twist", "right_arm_swing")):
@@ -67,6 +66,10 @@ def check_motion_lengths(motions):
                 "swing_forward", "swing_lift", "swing_pitch")):
             raise ValueError("walk swing arrays must match the number of non-stance frames")
 
+
+def check_motion_lengths(motions):
+    if "walk" in motions:
+        check_walk_lengths(motions["walk"])
     if any(clip["fps"] <= 0 for clip in motions.values()):
         raise ValueError("fps must be positive")
     if "breathe" in motions:
@@ -136,7 +139,7 @@ def load_character(path: Path):
     directions = view["directions"]
     if len(directions) != 8 or len(set(directions.values())) != 8:
         raise ValueError("view.directions must define eight distinct yaw angles")
-    modes = ["walk", *(mode for mode in ("breathe", "attack") if mode in config)]
+    modes = [mode for mode in ("walk", "breathe", "attack") if mode in config]
     cells = [view["neutral_cell"], *(config[mode]["cell"] for mode in modes if mode != "attack")]
     render_cell = view["render_cell"]
     attack_cell = config.get("attack", {}).get("cell", render_cell)
@@ -149,7 +152,7 @@ def load_character(path: Path):
         raise ValueError("camera pixels_per_unit must be positive")
 
     motions = {mode: read_json(folder / config[mode]["clip"]) for mode in modes}
-    if config["walk"].get("fps", motions["walk"]["fps"]) <= 0:
+    if "walk" in modes and config["walk"].get("fps", motions["walk"]["fps"]) <= 0:
         raise ValueError("walk.fps must be positive")
     check_motion_lengths(motions)
     return Character(config, model, part_ids, parts, palette, shade_groups,

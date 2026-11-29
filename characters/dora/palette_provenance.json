@@ -1,0 +1,69 @@
+{
+  "materials": {
+    "copper": {
+      "source": "copper",
+      "method": "adjusted",
+      "note": "Swept copper crown."
+    },
+    "glint": {
+      "source": "copper",
+      "method": "adjusted",
+      "note": "Back-combed ridges."
+    },
+    "coat": {
+      "source": "jacket",
+      "method": "adjusted",
+      "note": "Dark fitted leather and split tails."
+    },
+    "binding": {
+      "source": "jacket",
+      "method": "adjusted",
+      "note": "Turned lapels, seams and boots."
+    },
+    "red": {
+      "source": "sash",
+      "method": "adjusted",
+      "note": "Broad madder sash and hanging end."
+    },
+    "linen": {
+      "source": "linen",
+      "method": "adjusted",
+      "note": "Open collar and turned-back cuffs."
+    },
+    "boot": {
+      "source": "jacket",
+      "method": "adjusted",
+      "note": "Tall boots and gloves."
+    },
+    "skin": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "Uplifted face and uncovered fingers."
+    },
+    "patch": {
+      "source": "patch",
+      "method": "adjusted",
+      "note": "Single black eyepatch and strap."
+    },
+    "eye": {
+      "source": "patch",
+      "method": "adjusted",
+      "note": "Visible left iris and brow."
+    },
+    "ledger": {
+      "source": "book",
+      "method": "adjusted",
+      "note": "Old russet leather book boards."
+    },
+    "gold": {
+      "source": "gold",
+      "method": "adjusted",
+      "note": "Corners, clasps and earrings."
+    },
+    "pages": {
+      "source": "linen",
+      "method": "adjusted",
+      "note": "Bound block between the leather covers."
+    }
+  }
+}

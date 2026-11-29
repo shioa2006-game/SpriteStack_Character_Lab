@@ -1,0 +1,72 @@
+{
+  "source_sha256": "5d76fe014800380f2c0f0f14013846ea8681b978bf95dd1e6b94f7e7423ff10b",
+  "percentile_bands": {
+    "shadow": [10, 30],
+    "base": [45, 70],
+    "light": [80, 95]
+  },
+  "materials": {
+    "skin": {
+      "shadow": "d99876",
+      "base": "ecac86",
+      "light": "f3b690",
+      "pixels": 1525
+    },
+    "beard": {
+      "shadow": "4c4343",
+      "base": "645655",
+      "light": "796461",
+      "pixels": 1830
+    },
+    "apron": {
+      "shadow": "926858",
+      "base": "bb7e60",
+      "light": "da9264",
+      "pixels": 3673
+    },
+    "hide": {
+      "shadow": "68514a",
+      "base": "816460",
+      "light": "cba18d",
+      "pixels": 942
+    },
+    "linen": {
+      "shadow": "cd9172",
+      "base": "e4b29c",
+      "light": "f1d1be",
+      "pixels": 1844
+    },
+    "iron": {
+      "shadow": "866e6c",
+      "base": "947b77",
+      "light": "ba9c8f",
+      "pixels": 1082
+    },
+    "brass": {
+      "shadow": "71503f",
+      "base": "aa7753",
+      "light": "e1b387",
+      "pixels": 584
+    }
+  },
+  "family_area_share": {
+    "skin": 0.0694,
+    "beard": 0.2446,
+    "apron": 0.184,
+    "hide": 0.1307,
+    "linen": 0.149,
+    "iron": 0.1424,
+    "brass": 0.0798
+  },
+  "figure_pixels": 445398,
+  "height_fraction_above_sole": {
+    "sole": 0.0,
+    "hair_top": 1.0,
+    "skull_top": 1.0,
+    "chin": 0.8736,
+    "shoulder": 0.8352,
+    "waist": 0.5977,
+    "knee": 0.2529
+  },
+  "heads_tall": 7.91
+}

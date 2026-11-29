@@ -18,6 +18,7 @@ def check(url, browser_path, out):
             page.locator('a[href="guildhall.html"]').click()
             page.wait_for_function("document.querySelector('#status').textContent.includes('32×16')")
         scene = page.locator("#room")
+        page.uncheck("#breathing")
         assert page.input_value("#yaw") == "SW" and page.input_value("#zoom") == "2"
         assert not page.is_checked("#labels") and scene.bounding_box()["width"] == 2*420
         scene.screenshot(path=out/"entrance.png")

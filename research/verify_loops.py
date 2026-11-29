@@ -56,7 +56,8 @@ def verify(manifest, out, published):
                 margins.append(min(left, top, cell-right, height-bottom))
         require(min(margins) >= 1, f"{mode}: clipped")
         samples = qa["visibility_px_full_solo"][mode]
-        checks = [dict(feature=k, min_px=v, rows=rows) for k,v in rules["walk"]["visibility_min_px"].items()]
+        checks = [dict(feature=k, min_px=v, rows=rows) for k,v in
+                  rules.get("walk", {}).get("visibility_min_px", {}).items()]
         for check in checks + rules.get("loop_visibility", []):
             counts = [samples[f"{d}_{f+1}"][check["feature"]][0] for d in check["rows"] for f in range(count)]
             require(min(counts) >= check["min_px"], f"{mode}: {check['feature']} visibility {min(counts)}")
@@ -89,7 +90,7 @@ def verify(manifest, out, published):
                 require(abs(np.linalg.norm(offsets[0])-np.linalg.norm(offsets[1])) < 1e-6
                         and face_contacts(ids == character.parts[part], ids == character.parts[hand]) > 0,
                         f"breathe {i+1}: {part} grip")
-            for label, floor in rules["walk"]["lowest_z_at_least"].items():
+            for label, floor in rules.get("loop_ground", rules.get("walk", {}).get("lowest_z_at_least", {})).items():
                 require(qa["vol_ground"][f"breathe_{i:02}"][label] >= floor, f"breathe {i+1}: {label}")
     print("breathe: feet fixed, hands in contact, gear clear of floor")
 

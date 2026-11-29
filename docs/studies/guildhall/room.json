@@ -43,15 +43,9 @@
     {"id":"wooden_crate","xy":[11,3.5],"heading":0,"reference":true}
   ],
   "people": [
-    {
-      "id": "sena",
-      "xy": [
-        9,
-        1.22
-      ],
-      "heading": 0,
-      "role": "staff stand-in"
-    },
+    {"id":"mimoza","xy":[8.76,0.90],"heading":1,"motion":"breathe"},
+    {"id":"dora","xy":[6.55,4.00],"heading":1,"motion":"breathe"},
+    {"id":"tonbo","xy":[8.75,4.62],"heading":1,"motion":"breathe"},
     {"id":"gard","xy":[4,5],"heading":1},
     {"id":"rico","xy":[6,8],"heading":0},
     {"id":"tobi","xy":[7.85,8.35],"heading":2}

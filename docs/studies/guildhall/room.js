@@ -24,11 +24,12 @@
   const name = id => record(id)?.displayName || id;
   options(inspect, furniture.map(id=>[id,name(id)]));
   const sprites = {};
-  for (const id of new Set(layout.people.map(i=>i.id))) {
+  await Promise.all(layout.people.map(async ({id, motion}) => {
     const loc = "assets/"+id+"/";
-    const [sheet,meta] = await Promise.all([Lab.loadImage(loc+"idle.png"), json(loc+"metadata.json")]);
-    sprites[id] = {sheet, ...meta.neutral};
-  }
+    const view = record(id).views.find(v=>v.id===(motion || "idle"));
+    const [sheet,meta] = await Promise.all([Lab.loadImage(loc+view.sheet), json(loc+view.metadata)]);
+    sprites[id] = {sheet, frame:0, ...(motion ? meta.animations[motion] : meta.neutral)};
+  }));
   const chosen = Object.fromEntries(layout.items.map(item=>[item.id,item.state || "idle"]));
   let a, c, s;
   // Map units are cells; 32x16 diamond at SW, vertical distances in model units.
@@ -142,7 +143,9 @@
     const [px,py]=project(...item.xy), id=item.id;
     if(sprites[id]) {
       const sp=sprites[id], [w,h]=sp.cell;
-      ctx.drawImage(sp.sheet,dirs.indexOf(dir)*w,0,w,h,px-sp.anchor[0],py-sp.anchor[1],w,h);
+      const column = sp.rows ? sp.frame : sp.directions.indexOf(dir);
+      const row = sp.rows ? sp.rows.indexOf(dir) : 0;
+      ctx.drawImage(sp.sheet,column*w,row*h,w,h,px-sp.anchor[0],py-sp.anchor[1],w,h);
     } else {
       const lit=id==="guild_hearth" && chosen[id]==="lit";
       const table=item.reference ? references : atlas;
@@ -170,7 +173,7 @@
       g.fillStyle="#344642"; g.font="10px monospace"; g.textAlign="center"; g.fillText(dirs[i],x,h+11);
     });
   }
-  function draw() {
+  function drawRoom() {
     const i=dirs.indexOf(yaw.value);
     a=-i*Math.PI/4; c=Math.cos(a); s=Math.sin(a);
     room.style.width=room.width*Number(zoom.value)+"px";
@@ -192,6 +195,9 @@
         ctx.fillStyle="#fff2d9";ctx.fillText(name(item.id),x,y+11);
       }
     }
+  }
+  function draw() {
+    drawRoom();
     strip();
     byId("status").textContent="GUILDWARD 32×16 px ／ "+yaw.value+" ／ "+zoom.value+"×";
   }
@@ -204,5 +210,28 @@
   inspect.onchange=selectItem;
   state.onchange=()=>{chosen[inspect.value]=state.value;draw();};
   for(const control of [yaw,zoom,byId("labels"),byId("fresh")]) control.onchange=draw;
+  const animated = Object.values(sprites).filter(sp=>sp.rows);
+  const breathing = byId("breathing");
+  let timer;
+  function play() {
+    clearTimeout(timer);
+    const start = performance.now();
+    function next() {
+      const elapsed = performance.now()-start;
+      let delay = Infinity;
+      for (const sp of animated) {
+        const index = Math.floor(elapsed*sp.fps/1000);
+        sp.frame = breathing.checked ? index%sp.columns : 0;
+        delay = Math.min(delay,(index+1)*1000/sp.fps-elapsed);
+      }
+      drawRoom();
+      if (breathing.checked && !document.hidden && animated.length)
+        timer = setTimeout(next,Math.max(1,Math.ceil(delay)));
+    }
+    next();
+  }
+  breathing.onchange=play;
+  document.addEventListener("visibilitychange",play);
   selectItem();
+  play();
 })().catch(err=>{document.getElementById("status").textContent="読み込みエラー · "+err.message;console.error(err);});

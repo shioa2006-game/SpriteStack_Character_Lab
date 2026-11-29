@@ -1,0 +1,88 @@
+{
+  "source_sha256": "5d76fe014800380f2c0f0f14013846ea8681b978bf95dd1e6b94f7e7423ff10b",
+  "percentile_bands": {
+    "shadow": [
+      10,
+      30
+    ],
+    "base": [
+      45,
+      70
+    ],
+    "light": [
+      80,
+      95
+    ]
+  },
+  "materials": {
+    "copper": {
+      "shadow": "754741",
+      "base": "b3644f",
+      "light": "d47f61",
+      "pixels": 1464
+    },
+    "jacket": {
+      "shadow": "71534d",
+      "base": "8d685d",
+      "light": "ba8c7a",
+      "pixels": 1707
+    },
+    "sash": {
+      "shadow": "56393b",
+      "base": "95504d",
+      "light": "b65e55",
+      "pixels": 2003
+    },
+    "book": {
+      "shadow": "6c4f47",
+      "base": "bb8059",
+      "light": "dda06b",
+      "pixels": 1604
+    },
+    "gold": {
+      "shadow": "78594a",
+      "base": "bd835b",
+      "light": "e4b684",
+      "pixels": 445
+    },
+    "patch": {
+      "shadow": "483b36",
+      "base": "58453f",
+      "light": "82644e",
+      "pixels": 200
+    },
+    "linen": {
+      "shadow": "9c7662",
+      "base": "e3b597",
+      "light": "f5d1b6",
+      "pixels": 968
+    },
+    "skin": {
+      "shadow": "e5a484",
+      "base": "f7bd9a",
+      "light": "f9c2a2",
+      "pixels": 1027
+    }
+  },
+  "family_area_share": {
+    "copper": 0.0416,
+    "jacket": 0.2348,
+    "sash": 0.068,
+    "book": 0.1147,
+    "gold": 0.0823,
+    "patch": 0.2644,
+    "linen": 0.1358,
+    "skin": 0.0585
+  },
+  "figure_pixels": 364250,
+  "height_fraction_above_sole": {
+    "sole": 0.0,
+    "hair_top": 1.0,
+    "skull_top": 0.9797,
+    "chin": 0.8571,
+    "shoulder": 0.8221,
+    "waist": 0.6433,
+    "knee": 0.2728
+  },
+  "heads_tall": 7.99
+}

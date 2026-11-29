@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "model_builder": "characters.tonbo.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "reference_palette.json"
+  },
+  "motions": {
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {
+    "main": {
+      "part": "hammer",
+      "hand": "hand_R",
+      "marker": "hammer_face"
+    },
+    "off": {
+      "part": "ring",
+      "hand": "hand_L",
+      "marker": "ring_crown"
+    }
+  },
+  "cells": [64],
+  "visibility": [
+    {
+      "label": "ring",
+      "part": "ring",
+      "materials": ["iron", "edge"],
+      "min_px": 16,
+      "directions": ["S", "SW", "SE", "N"]
+    },
+    {
+      "label": "hammer",
+      "part": "hammer",
+      "materials": ["iron", "edge"],
+      "min_px": 17,
+      "directions": ["S", "SE", "E", "N"]
+    },
+    {
+      "label": "beard tie",
+      "part": "head",
+      "materials": ["brass"],
+      "min_px": 1,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "bib",
+      "part": "chest",
+      "materials": ["apron", "welt"],
+      "min_px": 35,
+      "directions": ["S", "SW", "SE"]
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "ring",
+      "rows": ["S", "SW", "SE", "N"],
+      "min_px": 16
+    },
+    {
+      "feature": "hammer",
+      "rows": ["S", "SE", "E", "N"],
+      "min_px": 17
+    },
+    {
+      "feature": "beard tie",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 1
+    },
+    {
+      "feature": "bib",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 35
+    }
+  ],
+  "loop_ground": {
+    "hammer floor": 3
+  },
+  "published": "../../docs/assets/tonbo"
+}

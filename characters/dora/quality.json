@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "model_builder": "characters.dora.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "reference_palette.json"
+  },
+  "motions": {
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {
+    "off": {
+      "part": "ledger",
+      "hand": "hand_L",
+      "marker": "corner"
+    }
+  },
+  "cells": [64],
+  "visibility": [
+    {
+      "label": "patch",
+      "part": "head",
+      "materials": ["patch"],
+      "min_px": 9,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "ledger",
+      "part": "ledger",
+      "materials": ["ledger", "gold", "pages"],
+      "min_px": 46,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "sash",
+      "part": "pelvis",
+      "materials": ["red"],
+      "min_px": 25,
+      "directions": ["S", "SW", "N", "SE"]
+    },
+    {
+      "label": "eye",
+      "part": "head",
+      "materials": ["eye"],
+      "min_px": 1,
+      "directions": ["S", "SW"]
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "patch",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 9
+    },
+    {
+      "feature": "ledger",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 46
+    },
+    {
+      "feature": "sash",
+      "rows": ["S", "SW", "N", "SE"],
+      "min_px": 25
+    },
+    {
+      "feature": "eye",
+      "rows": ["S", "SW"],
+      "min_px": 1
+    }
+  ],
+  "loop_ground": {
+    "ledger floor": 13
+  },
+  "published": "../../docs/assets/dora"
+}

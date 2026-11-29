@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "model": {
+    "materials": "materials.npz",
+    "part_ids": "part_ids.npz",
+    "origin_xyz": [-16, -7, 0],
+    "shape_zyx": [72, 40, 64],
+    "voxel_size_xyz": [0.5, 0.5, 0.5],
+    "palette": [
+      {
+        "name": "honey",
+        "group": "hair",
+        "shadow": "95633c",
+        "base": "d59b57",
+        "light": "f7cd83"
+      },
+      {
+        "name": "straw",
+        "group": "hair",
+        "shadow": "b07a47",
+        "base": "e4b675",
+        "light": "ffdfa0"
+      },
+      {
+        "name": "leaf",
+        "group": "dress",
+        "shadow": "57633c",
+        "base": "90a05d",
+        "light": "bdc881"
+      },
+      {
+        "name": "hem",
+        "group": "dress",
+        "shadow": "8a8e51",
+        "base": "bcc480",
+        "light": "d7d79b"
+      },
+      {
+        "name": "cream",
+        "group": "apron",
+        "shadow": "b9a489",
+        "base": "e8d5ae",
+        "light": "f9eacb"
+      },
+      {
+        "name": "seam",
+        "group": "apron",
+        "shadow": "9b7753",
+        "base": "c3a074",
+        "light": "e7c899"
+      },
+      {
+        "name": "pine",
+        "group": "silk",
+        "shadow": "273f39",
+        "base": "42644a",
+        "light": "698363"
+      },
+      {
+        "name": "parchment",
+        "group": "paper",
+        "shadow": "c09b66",
+        "base": "f1cf95",
+        "light": "ffe8b6"
+      },
+      {
+        "name": "ink",
+        "group": "ink",
+        "shadow": "725039",
+        "base": "98694a",
+        "light": "b98d61"
+      },
+      {
+        "name": "skin",
+        "group": "skin",
+        "shadow": "c68967",
+        "base": "f2be98",
+        "light": "ffdbb6"
+      },
+      {
+        "name": "eye",
+        "group": "eye",
+        "shadow": "213c38",
+        "base": "365747",
+        "light": "547662"
+      },
+      {
+        "name": "wire",
+        "group": "rim",
+        "shadow": "615042",
+        "base": "81644a",
+        "light": "b49769"
+      },
+      {
+        "name": "petal",
+        "group": "flower",
+        "shadow": "c1b19b",
+        "base": "f1e5cc",
+        "light": "fff6dd"
+      },
+      {
+        "name": "shoe",
+        "group": "leather",
+        "shadow": "49332e",
+        "base": "73513d",
+        "light": "9d7957"
+      },
+      {
+        "name": "smile",
+        "group": "mouth",
+        "shadow": "804c41",
+        "base": "b96d56",
+        "light": "d99374"
+      }
+    ]
+  },
+  "rig": {
+    "parts": ["head", "chest", "pelvis", "thigh_R", "shin_R", "boot_R", "upper_R", "fore_R", "hand_R", "thigh_L", "shin_L", "boot_L", "upper_L", "fore_L", "hand_L", "sheet", "bundle"],
+    "rest": {
+      "pelvis": [0, 0, 12.8],
+      "chest": [0, 0, 17.2],
+      "neck": [0, 0.25, 20.9],
+      "head": [0, 0.15, 24.2],
+      "hip_R": [-1.45, 0, 12.4],
+      "knee_R": [-1.55, 0.35, 7.2],
+      "ankle_R": [-1.65, 0.1, 1.75],
+      "hip_L": [1.45, 0, 12.4],
+      "knee_L": [1.45, 0.75, 7.2],
+      "ankle_L": [1.7, 1, 1.75],
+      "shoulder_R": [-2.9, -0.1, 19.6],
+      "elbow_R": [-4.75, 1.85, 17.0],
+      "hand_R": [-6.35, 5.1, 19.15],
+      "shoulder_L": [2.9, -0.1, 19.6],
+      "elbow_L": [4.1, 0.6, 15.6],
+      "hand_L": [4.65, 3, 16.95],
+      "toe_L": [1.7, 1.85, 0],
+      "toe_R": [-1.65, 0.95, 0],
+      "paper_corner": [-9.5, 8.2, 18.25],
+      "bundle_top": [4.4, 2.8, 21.1]
+    },
+    "attachments": {
+      "sheet": {
+        "hand": "hand_R",
+        "marker": "paper_corner"
+      },
+      "bundle": {
+        "hand": "hand_L",
+        "marker": "bundle_top"
+      }
+    }
+  },
+  "posed_volume": {
+    "origin_xyz": [-18, -9, -2],
+    "limit_xyz": [18, 15, 36],
+    "voxel_size": 0.5
+  },
+  "view": {
+    "directions": {
+      "S": 0,
+      "SW": -45,
+      "W": -90,
+      "NW": -135,
+      "N": -180,
+      "NE": -225,
+      "E": -270,
+      "SE": -315
+    },
+    "camera": {
+      "pitch_deg": 24,
+      "pixels_per_unit": 1.5,
+      "base_pivot": [32, 57]
+    },
+    "neutral_cell": 64,
+    "render_cell": 64,
+    "neutral_rays": [46, -32, -0.18],
+    "posed_rays": [46, -32, -0.18],
+    "outline_rgb": [37, 29, 41]
+  },
+  "breathe": {
+    "clip": "../../motions/breathe.json",
+    "cell": 64,
+    "lift_scale": 0.88,
+    "lean_scale": 2.15,
+    "wrist": {
+      "R": {
+        "axis": [1, 0, 0],
+        "degrees_per_lift": 4
+      }
+    },
+    "head_follow": 0.15
+  },
+  "measurements": {
+    "lowest_z": {
+      "paper floor": [8]
+    },
+    "visibility": {
+      "glasses": {
+        "part": "head",
+        "materials": [12]
+      },
+      "eyes": {
+        "part": "head",
+        "materials": [11]
+      },
+      "offered page": {
+        "part": "sheet",
+        "materials": [8, 9]
+      },
+      "bundle": {
+        "part": "bundle",
+        "materials": [8, 9]
+      },
+      "bow": {
+        "part": "head",
+        "materials": [7, 13]
+      }
+    }
+  }
+}

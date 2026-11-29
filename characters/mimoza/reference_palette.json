@@ -1,0 +1,88 @@
+{
+  "source_sha256": "5d76fe014800380f2c0f0f14013846ea8681b978bf95dd1e6b94f7e7423ff10b",
+  "percentile_bands": {
+    "shadow": [
+      10,
+      30
+    ],
+    "base": [
+      45,
+      70
+    ],
+    "light": [
+      80,
+      95
+    ]
+  },
+  "materials": {
+    "hair": {
+      "shadow": "c28a5e",
+      "base": "e6ae7c",
+      "light": "f5c799",
+      "pixels": 2206
+    },
+    "dress": {
+      "shadow": "988762",
+      "base": "b7a172",
+      "light": "dabc8e",
+      "pixels": 1736
+    },
+    "linen": {
+      "shadow": "c19c8a",
+      "base": "f6d5bf",
+      "light": "fadfcc",
+      "pixels": 2466
+    },
+    "ribbon": {
+      "shadow": "262a28",
+      "base": "3c3e37",
+      "light": "6b6a5a",
+      "pixels": 326
+    },
+    "paper": {
+      "shadow": "e9c6ab",
+      "base": "f4d7bf",
+      "light": "fbe8d4",
+      "pixels": 1789
+    },
+    "skin": {
+      "shadow": "fbd0b8",
+      "base": "fdd9c4",
+      "light": "fdddc8",
+      "pixels": 767
+    },
+    "leather": {
+      "shadow": "614c48",
+      "base": "836357",
+      "light": "a67d61",
+      "pixels": 953
+    },
+    "flower": {
+      "shadow": "c59669",
+      "base": "edcca8",
+      "light": "f8e5cd",
+      "pixels": 418
+    }
+  },
+  "family_area_share": {
+    "hair": 0.0606,
+    "dress": 0.1869,
+    "linen": 0.1874,
+    "ribbon": 0.1223,
+    "paper": 0.178,
+    "skin": 0.0771,
+    "leather": 0.1302,
+    "flower": 0.0576
+  },
+  "figure_pixels": 283996,
+  "height_fraction_above_sole": {
+    "sole": 0.0,
+    "hair_top": 1.0,
+    "skull_top": 0.9875,
+    "chin": 0.8523,
+    "shoulder": 0.814,
+    "waist": 0.6596,
+    "knee": 0.3231
+  },
+  "heads_tall": 7.3
+}

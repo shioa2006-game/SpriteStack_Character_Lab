@@ -15,7 +15,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 | [CHARACTERS](docs/characters.html) | 冒険者と人型キャラクター。画像カードを分類・プロジェクトで絞り込み、方向や再生速度を切り替えて比較 |
 | [MONSTERS](docs/monsters.html) | GOBLIN BRUTE・SKELETON GUARD。共通ビューアで公開モーションと制作記録を確認 |
 | [OBJECTS](docs/objects.html) | 荷箱・足場、第一章の仕掛け、ギルドの内装設備。各素材の8方向と状態別シート |
-| [PROJECTS](docs/projects.html) | GUILDWARDの冒険者とオブジェクト制作候補。隊列、床面、仕掛けと[ギルドの広間](docs/guildhall.html)での配置比較 |
+| [PROJECTS](docs/projects.html) | GUILDWARDの冒険者、NPC、オブジェクト制作候補。[ギルドの広間](docs/guildhall.html)では受付ミモザ、ギルドマスターのドーラ、鍛冶屋トンボの待機を同時に再生 |
 
 [屋外の道と建物](docs/outdoor-study.html?scene=road)では戸口と仲間、[第二章の雪原と仕掛け](docs/outdoor-study.html?scene=snow)では橋の切り替えと風車の回転を比較できます。[10種の原型・寸法・再生成](research/chapter2/README.md)
 

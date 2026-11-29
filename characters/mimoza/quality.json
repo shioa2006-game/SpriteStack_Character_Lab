@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "model_builder": "characters.mimoza.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "reference_palette.json"
+  },
+  "motions": {
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {
+    "main": {
+      "part": "sheet",
+      "hand": "hand_R",
+      "marker": "paper_corner"
+    },
+    "off": {
+      "part": "bundle",
+      "hand": "hand_L",
+      "marker": "bundle_top"
+    }
+  },
+  "cells": [64],
+  "visibility": [
+    {
+      "label": "glasses",
+      "part": "head",
+      "materials": ["wire"],
+      "min_px": 18,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": ["eye"],
+      "min_px": 4,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "offered page",
+      "part": "sheet",
+      "materials": ["parchment", "ink"],
+      "min_px": 7,
+      "directions": ["S", "SW", "W", "SE"]
+    },
+    {
+      "label": "bundle",
+      "part": "bundle",
+      "materials": ["parchment", "ink"],
+      "min_px": 12,
+      "directions": ["S", "SW", "W"]
+    },
+    {
+      "label": "bow",
+      "part": "head",
+      "materials": ["pine", "petal"],
+      "min_px": 3,
+      "directions": ["N", "E", "SE"]
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "glasses",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 18
+    },
+    {
+      "feature": "eyes",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 4
+    },
+    {
+      "feature": "offered page",
+      "rows": ["S", "SW", "W", "SE"],
+      "min_px": 7
+    },
+    {
+      "feature": "bundle",
+      "rows": ["S", "SW", "W"],
+      "min_px": 12
+    },
+    {
+      "feature": "bow",
+      "rows": ["N", "E", "SE"],
+      "min_px": 3
+    }
+  ],
+  "loop_ground": {
+    "paper floor": 12
+  },
+  "published": "../../docs/assets/mimoza"
+}

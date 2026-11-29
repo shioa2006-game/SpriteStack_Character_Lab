@@ -1,0 +1,79 @@
+{
+  "materials": {
+    "honey": {
+      "source": "hair",
+      "method": "adjusted",
+      "note": "Amber crown and round bob."
+    },
+    "straw": {
+      "source": "hair",
+      "method": "adjusted",
+      "note": "Raised curling locks on the honey bob."
+    },
+    "leaf": {
+      "source": "dress",
+      "method": "adjusted",
+      "note": "Leaf-green stays visible under the apron."
+    },
+    "hem": {
+      "source": "dress",
+      "method": "adjusted",
+      "note": "Woven border around the flared hem."
+    },
+    "cream": {
+      "source": "linen",
+      "method": "adjusted",
+      "note": "Natural linen on the apron and cuffs."
+    },
+    "seam": {
+      "source": "linen",
+      "method": "adjusted",
+      "note": "Pocket and warm woven edge."
+    },
+    "pine": {
+      "source": "ribbon",
+      "method": "adjusted",
+      "note": "Waist tie and temple bow."
+    },
+    "parchment": {
+      "source": "paper",
+      "method": "adjusted",
+      "note": "Warm thin sheet offset from the cooler apron."
+    },
+    "ink": {
+      "source": "paper",
+      "method": "adjusted",
+      "note": "Border, ruled lines and page edges."
+    },
+    "skin": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "Warm cheeks above the collar."
+    },
+    "eye": {
+      "source": "ribbon",
+      "method": "adjusted",
+      "note": "Green eyes within open lenses."
+    },
+    "wire": {
+      "source": "leather",
+      "method": "adjusted",
+      "note": "Thin bronze spectacle frames."
+    },
+    "petal": {
+      "source": "flower",
+      "method": "adjusted",
+      "note": "Ivory petals at the right temple."
+    },
+    "shoe": {
+      "source": "leather",
+      "method": "adjusted",
+      "note": "Buckled low shoes."
+    },
+    "smile": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "An open upturned smile."
+    }
+  }
+}

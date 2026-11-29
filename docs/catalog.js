@@ -10,6 +10,12 @@ const AssetCatalog = (() => {
   const walkGif = { ...walk, gif: "walk.gif" };
   const attack = { id: "attack", label: "攻撃", sheet: "attack.png", metadata: "attack.json", gif: "attack.gif", previewLoop: true };
   const partyAttack = { ...attack, next: "breathe" };
+  const guildStaff = (id, displayName, role, description) => ({
+    id, name: id.toUpperCase(), displayName, role, description, type: "character", subtype: "npc",
+    projects: ["guildward"], status: "published", directory: "assets/" + id + "/",
+    thumbnail: "idle.png", directions: compass, views: [{ ...still, gif: "idle.gif" }, breathe],
+    source: "characters/" + id + "/build_model.py", records: [["造形・待機・広間での検証", "research/guildhall/staff/README.md"]],
+  });
   const objectState = (id, label) => ({ id, label, state: true, sheet: id + ".png",
     metadata: id === "idle" ? "metadata.json" : id + ".json", gif: id + ".gif" });
   const objectMotion = (id, label, next) => ({ id, label, next, sheet: id + ".png", metadata: id + ".json", gif: id + ".gif" });
@@ -101,6 +107,9 @@ const AssetCatalog = (() => {
         partyPreview: "preview.js", source: "characters/nagi/build_model.py",
         records: [["造形・あおぐ・雪原での検証", "research/adventurers/nagi/README.md"]],
       },
+      guildStaff("mimoza", "ミモザ", "ギルドの受付", "蜂蜜色のボブに丸眼鏡。左腕に依頼票を抱え、右手で一枚を差し出す。"),
+      guildStaff("dora", "ドーラ", "ギルドマスター", "赤銅の短髪と右目の眼帯。左脇に厚い依頼帳を抱え、右手を腰に当てて報告を待つ。"),
+      guildStaff("tonbo", "トンボ", "ギルドの鍛冶屋", "束ねた黒ひげに革前掛け。右手の角槌を下げたまま、左手の輪金具を光にかざす。"),
       {
         id: "maren", name: "MAREN", displayName: "マレン", role: "青髪の剣士",
         type: "character", subtype: "humanoid", projects: [],

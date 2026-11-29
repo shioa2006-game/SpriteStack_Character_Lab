@@ -162,10 +162,11 @@ class Biped:
     def __init__(self, character):
         self.config = character.config
         self.motions = character.motions
-        self.walk_clip = walk_clip(character.motions["walk"], self.config["walk"]["tuning"])
-        if "fps" in self.config["walk"]:
-            self.walk_clip["fps"] = self.config["walk"]["fps"]
-        self.head = head_settings(self.config["walk"])
+        walk = self.config.get("walk", {})
+        self.walk_clip = walk_clip(character.motions["walk"], walk["tuning"]) if walk else None
+        if "fps" in walk:
+            self.walk_clip["fps"] = walk["fps"]
+        self.head = head_settings(walk)
         self.head_rhythm = head_rhythm(self.walk_clip, self.head["lag_frames"]) if self.head else None
         self.parts = character.parts
         self.rest = {name: vec(point) for name, point in self.config["rig"]["rest"].items()}
@@ -199,6 +200,15 @@ class Biped:
             for name in ("chest", "neck", "head", "shoulder_R", "elbow_R", "hand_R",
                          "shoulder_L", "elbow_L", "hand_L"):
                 joints[name] = transform(upper, self.rest[name])
+            if "head_follow" in self.config[mode]:
+                gain = self.config[mode]["head_follow"]
+                head = about(rotate([1, 0, 0], lean * gain), pivot, pivot + vec([0, 0, lift * gain]))
+                transforms["head"] = head
+                joints["head"] = transform(head, self.rest["head"])
+            for side, wrist in self.config[mode].get("wrist", {}).items():
+                hand = "hand_" + side
+                turn = rotate(wrist["axis"], key["lift"] * wrist["degrees_per_lift"])
+                transforms[hand] = about(upper[0] @ turn, self.rest[hand], joints[hand])
         elif mode == "attack":
             key = self.motions[mode]["keys"][index]
             if key:

@@ -1,0 +1,64 @@
+{
+  "materials": {
+    "skin": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "Shaved scalp and rolled-up forearms."
+    },
+    "beard": {
+      "source": "beard",
+      "method": "adjusted",
+      "note": "Full black forked beard and moustache."
+    },
+    "lock": {
+      "source": "beard",
+      "method": "adjusted",
+      "note": "Grouped curling locks."
+    },
+    "apron": {
+      "source": "apron",
+      "method": "adjusted",
+      "note": "Broad honey leather bib and lap."
+    },
+    "welt": {
+      "source": "apron",
+      "method": "adjusted",
+      "note": "Stitched apron edging and pocket."
+    },
+    "hide": {
+      "source": "hide",
+      "method": "adjusted",
+      "note": "Leather belt, wristbands and boots."
+    },
+    "linen": {
+      "source": "linen",
+      "method": "adjusted",
+      "note": "Large rolled shirt cuffs."
+    },
+    "iron": {
+      "source": "iron",
+      "method": "adjusted",
+      "note": "Forged hammer head and raised fitting."
+    },
+    "edge": {
+      "source": "iron",
+      "method": "adjusted",
+      "note": "Polished edges of the inspection ring."
+    },
+    "brass": {
+      "source": "brass",
+      "method": "adjusted",
+      "note": "Beard ferrule, tacks and belt buckle."
+    },
+    "pants": {
+      "source": "hide",
+      "method": "adjusted",
+      "note": "Work trousers between the apron and boots."
+    },
+    "eye": {
+      "source": "beard",
+      "method": "adjusted",
+      "note": "Gaze toward the raised ring."
+    }
+  }
+}
