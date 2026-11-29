@@ -23,9 +23,23 @@
     {
       "label": "brim",
       "part": "head",
-      "materials": ["straw", "weave"],
+      "materials": ["straw", "weave", "underbrim"],
       "min_px": 20,
       "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
+    },
+    {
+      "label": "brim underside",
+      "part": "head",
+      "materials": ["underbrim"],
+      "min_px": 18,
+      "directions": ["W", "E"]
+    },
+    {
+      "label": "cheek",
+      "part": "head",
+      "materials": ["cheek"],
+      "min_px": 5,
+      "directions": ["W", "E"]
     },
     {
       "label": "green shirt",
@@ -46,6 +60,18 @@
       "feature": "brim",
       "rows": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
       "min_px": 20,
+      "stable_mask": true
+    },
+    {
+      "feature": "brim underside",
+      "rows": ["W", "E"],
+      "min_px": 18,
+      "stable_mask": true
+    },
+    {
+      "feature": "cheek",
+      "rows": ["W", "E"],
+      "min_px": 5,
       "stable_mask": true
     },
     {

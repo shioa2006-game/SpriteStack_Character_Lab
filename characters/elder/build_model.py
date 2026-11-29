@@ -16,10 +16,12 @@ def build(config):
     v.paint(shawl & (v.z < 16.21+.22*v.x+.25*v.y),"border","chest")
     for side in ("R","L"):
         sleeve(v, side, "robe", "shawl", 1.36, 1.03, .72)
-    h = face(v, (2.98,2.57,3.21), 7, 1.34, 1.12, elderly=True)
+    h = face(v, (2.98,2.57,3.21), 8, 1.24, 1.12)
     h.paint((h.material == h.colors["hair"]) & (h.z < -1.12), "skin", "head")
     # The centre part and gathering at the nape are visible above the shawl.
     for sign in (-1,1):
+        # Keep the soft cheek crease outside and below the dark iris.
+        bar(h, (sign*2.04,2.41,-.12), (sign*2.36,2.16,-.38), .29, "crease", "head")
         bar(h,(sign*.60,.32,3.03),(sign*2.63,.54,1.79),.75,"silver","head")
         bar(h,(sign*2.71,.60,1.63),(sign*2.92,.06,-.67),.58,"silver","head")
     ell(h,(0,-2.34,.35),(2.14,1.24,1.42),"hair","head")

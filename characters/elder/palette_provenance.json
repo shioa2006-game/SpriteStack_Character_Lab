@@ -47,6 +47,10 @@
     "ferrule": {
       "method": "adjusted",
       "source": "b"
+    },
+    "crease": {
+      "method": "adjusted",
+      "source": "s"
     }
   }
 }

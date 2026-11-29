@@ -47,6 +47,14 @@
     "trousers": {
       "method": "adjusted",
       "source": "v"
+    },
+    "underbrim": {
+      "method": "adjusted",
+      "source": "$"
+    },
+    "cheek": {
+      "method": "adjusted",
+      "source": "s"
     }
   }
 }

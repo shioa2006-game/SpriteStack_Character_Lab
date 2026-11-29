@@ -59,9 +59,9 @@
       {
         "name": "weave",
         "group": "hat",
-        "shadow": "8c6340",
-        "base": "b88c56",
-        "light": "deb67b"
+        "shadow": "996f41",
+        "base": "b68a51",
+        "light": "cba468"
       },
       {
         "name": "hatband",
@@ -90,6 +90,20 @@
         "shadow": "353f53",
         "base": "4f6579",
         "light": "728395"
+      },
+      {
+        "name": "underbrim",
+        "group": "hat",
+        "shadow": "906333",
+        "base": "a97639",
+        "light": "bb8b4a"
+      },
+      {
+        "name": "cheek",
+        "group": "skin",
+        "shadow": "c28d73",
+        "base": "e2aa8b",
+        "light": "f4c8a6"
       }
     ]
   },
@@ -160,7 +174,15 @@
       },
       "brim": {
         "part": "head",
-        "materials": [7, 8]
+        "materials": [7, 8, 13]
+      },
+      "brim underside": {
+        "part": "head",
+        "materials": [13]
+      },
+      "cheek": {
+        "part": "head",
+        "materials": [14]
       },
       "green shirt": {
         "part": "chest",

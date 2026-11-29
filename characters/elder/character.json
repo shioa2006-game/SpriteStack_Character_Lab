@@ -90,6 +90,13 @@
         "shadow": "493b37",
         "base": "6a5343",
         "light": "927657"
+      },
+      {
+        "name": "crease",
+        "group": "skin",
+        "shadow": "b78370",
+        "base": "cf9a81",
+        "light": "e1af94"
       }
     ]
   },

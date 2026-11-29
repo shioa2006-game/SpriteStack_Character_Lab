@@ -20,12 +20,18 @@ def build(config):
     for sign in (-1,1):
         bar(v, (sign*1.78,.98,20.67), (sign*.36,2.11,19.10), .52, "trim", "chest")
     h = face(v, (3.08,2.55,3.16), 8, 1.28, .85)
+    cheek = (abs(h.x) > 1.55) & (h.y > .35) & (h.z < .45) & (h.z > -1.65)
+    h.paint(cheek & (h.material == h.colors["skin"]), "cheek", "head")
     # The brim rises at the front to uncover the eyes; the back shades the nape.
     radial = np.hypot(h.x/6.75, h.y/5.58)
     mid = 2.73 + .60*np.clip(h.y/5.58,-1,1) - .60*radial**2
-    brim = (radial < 1) & (abs(h.z-mid) < .39)
+    # The side edges turn up just enough to expose the shadow above the cheek.
+    mid += .65 * (h.x/6.75)**4
+    brim = (radial < 1) & (abs(h.z-mid) < .43)
     h.paint(brim, "straw", "head")
-    h.paint(brim & (radial > .91), "weave", "head")
+    h.paint(brim & (radial > .80), "weave", "head")
+    lip = .34 * np.clip((radial-.70)/.14, 0, 1)
+    h.paint(brim & (h.z < mid+lip), "underbrim", "head")
     crown = h.oval((0,-.10,2.81), (3.43,2.97,2.50), 2.6) & (h.z>2.02)
     h.paint(crown, "straw", "head")
     h.paint(crown & (h.z < 3.44), "hatband", "head")
