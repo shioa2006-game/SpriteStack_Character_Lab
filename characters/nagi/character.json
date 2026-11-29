@@ -360,7 +360,7 @@
       "head_follow": [0.8, 0.55, 1],
       "head_yaw_scale": 0,
       "head_lean_scale": 0,
-      "step_side": "L",
+      "step_side": "R",
       "knee_pole": [1.2, 8, -0.2],
       "main_hand_side": "L",
       "weapon_axis": [0.3420201433, 0.9396926208, 0],

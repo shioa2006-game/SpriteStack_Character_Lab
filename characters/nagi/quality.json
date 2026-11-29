@@ -105,6 +105,7 @@
   },
   "attack": {
     "feature": "feathers",
+    "path_materials": [1, 13, 14, 15, 16, 17, 18],
     "phase": "wind release",
     "visibility": [
       {

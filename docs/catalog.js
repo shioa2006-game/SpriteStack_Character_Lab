@@ -97,7 +97,7 @@ const AssetCatalog = (() => {
         type: "character", subtype: "adventurer", projects: ["guildward"],
         description: "北の峠にある風守りの里の少女。山吹の長羽織をまとい、左手の白い羽うちわで前方へ風を送る。",
         status: "published", directory: "assets/nagi/", thumbnail: "idle.png", directions: compass,
-        views: [{ ...still, gif: "idle.gif" }, breathe, walkGif, { ...partyAttack, label: "あおぐ" }],
+        views: [{ ...still, gif: "idle.gif" }, breathe, walkGif, { ...partyAttack, label: "あおぐ", comparison: "waft-west-comparison.gif" }],
         partyPreview: "preview.js", source: "characters/nagi/build_model.py",
         records: [["造形・あおぐ・雪原での検証", "research/adventurers/nagi/README.md"]],
       },

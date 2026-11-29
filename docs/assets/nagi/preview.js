@@ -117,8 +117,8 @@ window.spriteStackLayouts[new URL(".", document.currentScript.src).href] = {
         170,
         60,
         60,
-        100,
-        130,
+        120,
+        110,
         70
       ],
       "phase_names": [
