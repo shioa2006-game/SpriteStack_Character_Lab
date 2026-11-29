@@ -1,0 +1,23 @@
+{
+  "cell": [88, 88],
+  "anchor": [44, 69],
+  "minimum_margin_px": 4,
+  "minimum_extra_silhouette_px": 36,
+  "front_directions": ["S", "SW", "SE"],
+  "front_tusk_pixels_each": 14,
+  "front_eye_pixels": 2,
+  "rear_diagonal_ice_pixels": 90,
+  "minimum_aim_drop": 4,
+  "minimum_aim_widening": 3,
+  "minimum_dizzy_nose_excursion": 5,
+  "minimum_swipe_tusk_excursion": 8,
+  "protected_materials": ["ivory", "hoof", "nose", "nostril"],
+  "feet": ["fore_L_sole", "fore_R_sole", "hind_L_sole", "hind_R_sole"],
+  "matching_endpoints": [
+    ["breathe", 0, "idle", 0], ["attack", 0, "idle", 0], ["attack", -1, "idle", 0],
+    ["aim", 0, "idle", 0], ["aim", -1, "launch", 0],
+    ["brake", 0, "sprint", 0], ["brake", -1, "idle", 0],
+    ["collide", 0, "sprint", 0], ["collide", -1, "dizzy", 0],
+    ["recover", 0, "dizzy", 0], ["recover", -1, "idle", 0]
+  ]
+}

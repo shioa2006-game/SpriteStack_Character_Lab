@@ -68,7 +68,7 @@ def export(neutral, animated, out):
         (out / f"{mode}.json").write_text(json.dumps({"animations": {mode: layout}}, indent=2)+"\n",
                                            encoding="utf-8")
         keys = ("rows", "columns", "cell", "anchor", "fps", "suggested_forward_per_frame_model_units",
-                "durations_ms", "phase_names")
+                "durations_ms", "phase_names", "floor_advance_after_frame")
         playback = {k: layout[k] for k in keys if k in layout}
         if "contact" in layout:
             playback["stance"] = layout["contact"]["inclusive_stance_cyclic"]

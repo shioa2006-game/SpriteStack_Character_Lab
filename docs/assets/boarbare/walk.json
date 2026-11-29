@@ -1,0 +1,62 @@
+{
+  "animations": {
+    "walk": {
+      "loop": true,
+      "fps": 7,
+      "contact": {
+        "index_base": 0,
+        "cycle_frames": 6,
+        "inclusive_stance_cyclic": {
+          "L": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "R": [
+            3,
+            4,
+            5,
+            0
+          ]
+        },
+        "sole_markers": {
+          "L": "fore_L_sole",
+          "R": "fore_R_sole"
+        },
+        "diagonal_pairs": {
+          "L": [
+            "fore_L_sole",
+            "hind_R_sole"
+          ],
+          "R": [
+            "fore_R_sole",
+            "hind_L_sole"
+          ]
+        }
+      },
+      "suggested_forward_per_frame_model_units": 1.25,
+      "cell": [
+        88,
+        88
+      ],
+      "anchor": [
+        44,
+        69
+      ],
+      "columns": 6,
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "rgba_sha256": "cf65bbb4bef98de774bf4fc2d590bb71795508c7f299550c07623b3171af8de1",
+      "duration_ms": 857
+    }
+  }
+}

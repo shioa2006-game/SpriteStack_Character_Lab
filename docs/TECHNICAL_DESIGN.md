@@ -14,6 +14,7 @@
 | `candidateProjects` | 検証済みアセットの制作候補先。プロジェクト詳細の「制作候補」と絞り込みに使用。採用時に同じIDを `projects` へ移す |
 | `directory, thumbnail, directions` | docs基準の公開ディレクトリ（末尾に `/`）、その中の表紙PNG、公開方向の配列。表紙はこの順の横一列のシートを使い、SWがあればその列を切り出す。単独画像なら `thumbnailSingle: true` |
 | `views` | 表示順の状態・動作。各項目に `id, label, sheet, metadata`。単一姿勢は `state: true`。確認用の `gif`・`comparison`、比較解像度の `variants`、単発終了後の遷移先 `next` は任意 |
+| `appearance` | 同じ動作中に外見を切り替える素材に選択欄の `label` と基本外見名 `standard` を指定する。各ビューの `variants` に同じ順で別外見のファイルを置き、セル・アンカー・方向・時計・イベントを一致させる。ビューアは外見の変更時にコマと再生状態を保ち、次の動作にも選択を引き継ぐ。[雪喰い大猪の例](../research/boar/README.md) |
 | `source, records` | リポジトリ基準のモデル生成ファイルと、複数の `[リンク名, 制作・検証記録パス]`。HTTPからはGitHubの該当ファイルへ、直接HTMLからはローカルのファイルへリンク |
 | `partyPreview` | 現行の隊列に対応する冒険者のみ、書き出した `preview.js` を指定 |
 

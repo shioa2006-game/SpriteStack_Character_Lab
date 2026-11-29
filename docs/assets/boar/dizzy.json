@@ -1,0 +1,37 @@
+{
+  "animations": {
+    "dizzy": {
+      "loop": true,
+      "durations_ms": [
+        155,
+        145,
+        165,
+        135,
+        145,
+        175,
+        150
+      ],
+      "cell": [
+        88,
+        88
+      ],
+      "anchor": [
+        44,
+        69
+      ],
+      "columns": 7,
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "rgba_sha256": "76b0dfcb3aab27bd9fd85cf268d048ba01361e7884fde80a13df1853e9582e4d",
+      "duration_ms": 1070
+    }
+  }
+}

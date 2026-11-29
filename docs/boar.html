@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雪喰い大猪の突進 | SpriteStack Asset Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="gallery.css">
+  <style>
+    .snow-study {max-width:52rem}
+    .snow-panels {display:flex;flex-wrap:wrap;gap:2px;margin:1rem 0}
+    .snow-panels canvas {width:220px;height:144px;image-rendering:pixelated}
+    .snow-controls {display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin:1rem 0}
+    .snow-controls select,.snow-controls button {font:inherit;padding:.3rem .55rem}
+  </style>
+  <script defer src="catalog.js"></script><script defer src="lab.js"></script>
+  <script defer src="assets/boar/preview.js"></script><script defer src="assets/boarbare/preview.js"></script>
+  <script defer src="boar.js"></script>
+</head>
+<body data-page="project">
+  <header id="lab-nav"></header>
+  <main class="snow-study">
+    <a class="crumb" href="projects.html?id=guildward">GUILDWARD</a>
+    <div class="intro"><h1>雪喰い大猪の突進</h1><a href="viewer.html?id=boar&amp;scale=1">個別動作を開く</a></div>
+    <label>雪原での比較 <select id="scene">
+      <option value="compare">ガルド・雪狼と静止比較</option><option value="walk">床上を歩く</option>
+      <option value="aim">突進予告を保持</option><option value="brake">予告 → 突進 → 通常停止</option>
+      <option value="collision">予告 → 突進 → 衝突 → 目回し → 復帰</option>
+      <option value="swipe">牙払いと突進</option>
+    </select></label>
+    <div class="snow-panels"><canvas id="board" width="220" height="144" aria-label="先頭の外見"></canvas><canvas id="other" width="220" height="144" aria-label="同じ動作でもう一方の外見"></canvas></div>
+    <div class="snow-controls">
+      <label>先頭の外見 <select id="coat"><option value="boar">霜あり</option><option value="boarbare">霜なし</option></select></label>
+      <label>向き <select id="direction"></select></label>
+      <label><input id="mask" type="checkbox"> 単色の輪郭</label>
+    </div>
+    <div class="snow-controls"><button id="pause">一時停止</button><button id="back">前のコマ</button><button id="next">次のコマ</button></div>
+    <p role="alert" id="error"></p>
+  </main>
+</body>
+</html>

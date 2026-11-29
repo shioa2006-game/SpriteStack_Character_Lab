@@ -1,0 +1,144 @@
+{
+  "cell": 88,
+  "source_grid": {
+    "origin_xyz": [
+      -27,
+      -30,
+      -8
+    ],
+    "limit_xyz": [
+      27,
+      36,
+      38
+    ],
+    "voxel_size": 0.5
+  },
+  "parts": [
+    "rump",
+    "shoulders",
+    "mane",
+    "tail",
+    "fore_R",
+    "fore_L",
+    "hind_R",
+    "hind_L",
+    "skull",
+    "snout",
+    "eyes",
+    "tusk_R",
+    "tusk_L",
+    "brow_ice",
+    "shoulder_ice",
+    "flank_ice"
+  ],
+  "palette": {
+    "umber": [
+      "443035",
+      "694335",
+      "8c5740"
+    ],
+    "chestnut": [
+      "674033",
+      "985d40",
+      "bb8051"
+    ],
+    "bristle": [
+      "503738",
+      "744737",
+      "a26540"
+    ],
+    "gold_fur": [
+      "79513c",
+      "ab7957",
+      "c89367"
+    ],
+    "mane": [
+      "352a30",
+      "523a38",
+      "80533d"
+    ],
+    "ear": [
+      "663d41",
+      "975c53",
+      "bf8671"
+    ],
+    "nose": [
+      "754b4a",
+      "ae7165",
+      "d69784"
+    ],
+    "nostril": [
+      "302930",
+      "422e31",
+      "52383a"
+    ],
+    "amber": [
+      "b74d2d",
+      "e9893c",
+      "ffc367"
+    ],
+    "hoof": [
+      "3c3640",
+      "584e52",
+      "82726a"
+    ],
+    "ivory": [
+      "a37e66",
+      "e2c398",
+      "fff0c7"
+    ],
+    "ice_edge": [
+      "364b6a",
+      "546e94",
+      "7e97bd"
+    ],
+    "glacier": [
+      "526d92",
+      "839ecc",
+      "b6cbed"
+    ],
+    "frost": [
+      "7290b6",
+      "acc7e9",
+      "e3efff"
+    ],
+    "ridge": [
+      "90acd1",
+      "cde2f6",
+      "effaff"
+    ]
+  },
+  "rig": {
+    "head": [
+      0,
+      9.6,
+      13.5
+    ],
+    "fore_socket": [
+      4.8,
+      5.7,
+      12.2
+    ],
+    "hind_socket": [
+      4,
+      -7.1,
+      11.7
+    ],
+    "fore_sole": [
+      5.45,
+      7,
+      0
+    ],
+    "hind_sole": [
+      4.8,
+      -8.6,
+      0
+    ],
+    "walk_step": 1.25,
+    "sprint_step": 2.8
+  },
+  "appearances": {
+    "boarbare": "bristles",
+    "boar": "frost"
+  }
+}

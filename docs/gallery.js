@@ -67,7 +67,8 @@ async function openViewer() {
     const times = layout.durations_ms || Array.from({ length: frames }, () => view.state ? 0 : 1000 / layout.fps);
     const starts = [0];
     for (const ms of times) starts.push(starts[starts.length - 1] + ms);
-    return { view, files, layout, directions, frames, starts, duration: starts[frames] };
+    const readyImage = asset.appearance ? await Lab.loadImage(asset.directory + files.sheet) : null;
+    return { view, files, layout, directions, frames, starts, duration: starts[frames], readyImage };
   }
 
   const clips = await Promise.all(asset.views.map(async view => {
@@ -157,10 +158,12 @@ async function openViewer() {
   function buttons(items, selected, attribute) {
     return items.map(([id, label]) => `<button type="button" data-${attribute}="${id}" aria-pressed="${id === selected}">${label}</button>`).join("");
   }
-  async function select(id, variant = 0, once = false) {
+  let appearanceIndex = 0;
+  async function select(id, variant = appearanceIndex, once = false) {
     const request = ++ticket;
     run(false);
     active = variants.get(id)[variant];
+    if (asset.appearance) appearanceIndex = variant;
     image = null;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     get("frame").textContent = "";
@@ -172,8 +175,10 @@ async function openViewer() {
     get("views").innerHTML = buttons(asset.views.map(v => [v.id, v.label]), id, "motion");
     get("directions").innerHTML = buttons(directions.map(d => [d,d]), facing, "direction");
     get("variant-row").hidden = !view.variants?.length;
+    get("variant-label").textContent = asset.appearance?.label || "セル解像度";
     get("variant").innerHTML = variants.get(id).map(({files, layout}, index) =>
-      `<option value="${index}">${layout.cell.join("×")} · ${index ? files.label : "標準"}</option>`).join("");
+      `<option value="${index}">${asset.appearance ? (index ? files.label : asset.appearance.standard)
+        : layout.cell.join("×") + " · " + (index ? files.label : "標準")}</option>`).join("");
     get("variant").value = variant;
     get("speed").disabled = active.frames === 1;
     get("transport").hidden = active.frames === 1;
@@ -183,7 +188,7 @@ async function openViewer() {
     get("replay").setAttribute("aria-pressed", String(!previewLoop));
     get("files").innerHTML = `<strong>${view.label}素材</strong>` + fileLinks(active.files);
     try {
-      const loaded = await Lab.loadImage(asset.directory + active.files.sheet);
+      const loaded = active.readyImage || await Lab.loadImage(asset.directory + active.files.sheet);
       if (ticket !== request) return;
       image = loaded;
       resize();
@@ -198,7 +203,16 @@ async function openViewer() {
   get("views").addEventListener("click", event => {
     if (event.target.dataset.motion) select(event.target.dataset.motion);
   });
-  get("variant").addEventListener("change", event => select(active.view.id, Number(event.target.value)));
+  get("variant").addEventListener("change", event => {
+    const index = Number(event.target.value);
+    if (!asset.appearance) return select(active.view.id, index);
+    // Both coats share a clock, facing and frame. This also preserves pause / hold.
+    appearanceIndex = index;
+    active = variants.get(active.view.id)[index];
+    image = active.readyImage;
+    get("files").innerHTML = `<strong>${active.view.label}素材</strong>` + fileLinks(active.files);
+    draw();
+  });
   get("directions").addEventListener("click", event => {
     if (!event.target.dataset.direction) return;
     facing = event.target.dataset.direction;

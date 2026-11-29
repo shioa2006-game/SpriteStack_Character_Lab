@@ -81,10 +81,20 @@ for (const a of catalog.assets) {
   const available = new Set();
   for (const view of a.views) {
     if (view.next) check(ids(a.views).includes(view.next), view.id + " next");
+    let baseLayout;
+    if (a.appearance) {
+      check(a.appearance.label && a.appearance.standard && view.variants?.length, "外見の選択肢");
+      assert.deepEqual(view.variants.map(v=>v.label), a.views[0].variants.map(v=>v.label), view.id + " 外見順");
+    }
     for (const files of [view, ...(view.variants || [])]) {
       const metadata = JSON.parse(fs.readFileSync(exists(dir, files.metadata), "utf8"));
       const layout = view.state ? metadata.neutral : metadata.animations[view.id];
       check(layout, files.metadata + " layout");
+      if (a.appearance) {
+        const {rgba_sha256, ...contract} = layout;
+        if (files === view) baseLayout = contract;
+        else assert.deepEqual(contract, baseLayout, files.metadata + " 外見間の床位置・時計・イベント");
+      }
       const order = view.state ? layout.directions : layout.rows;
       unique(order, files.metadata);
       if (a.type === "object") {
@@ -104,6 +114,11 @@ for (const a of catalog.assets) {
           : layout.fps > 0, files.metadata + " 再生時間");
       }
       if (preview && files === view) {
+        if (layout.floor_advance_after_frame) {
+          check(layout.floor_advance_after_frame.length === columns &&
+            layout.floor_advance_after_frame.every(Number.isFinite), view.id + " 床上の移動量");
+          assert.deepEqual(preview.clips[view.id].floor_advance_after_frame, layout.floor_advance_after_frame);
+        }
         if (view.id === "idle") assert.deepEqual(preview.camera, metadata.camera, a.id + " camera");
         if (["breathe", "walk", "attack"].includes(view.id)) {
           const clip = preview.clips[view.id];

@@ -1,0 +1,34 @@
+{
+  "version": 3,
+  "camera": {
+    "pitch_deg": 24,
+    "pixels_per_unit": 1.5,
+    "base_pivot": [
+      32,
+      57
+    ]
+  },
+  "animations": {},
+  "neutral": {
+    "cell": [
+      88,
+      88
+    ],
+    "anchor": [
+      44,
+      69
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "rgba_sha256": "e4ad37d22d6048063ddd2462433c2ee4947dca3cfa4930b38001af888a68ef42"
+  }
+}

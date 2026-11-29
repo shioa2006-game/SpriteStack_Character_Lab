@@ -1,0 +1,37 @@
+{
+  "animations": {
+    "recover": {
+      "loop": false,
+      "durations_ms": [
+        100,
+        90,
+        80,
+        85,
+        130,
+        140
+      ],
+      "next": "breathe",
+      "cell": [
+        88,
+        88
+      ],
+      "anchor": [
+        44,
+        69
+      ],
+      "columns": 6,
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "rgba_sha256": "fd20ec62f344f593ac06ae06caaee3bfa4797bf5364e8b6b4d176aae3bcebc34",
+      "duration_ms": 625
+    }
+  }
+}

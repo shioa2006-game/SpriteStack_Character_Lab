@@ -1,0 +1,45 @@
+{
+  "animations": {
+    "brake": {
+      "loop": false,
+      "durations_ms": [
+        85,
+        90,
+        105,
+        130,
+        120,
+        100
+      ],
+      "next": "breathe",
+      "floor_advance_after_frame": [
+        2.8,
+        1.55,
+        0.65,
+        0,
+        0,
+        0
+      ],
+      "cell": [
+        88,
+        88
+      ],
+      "anchor": [
+        44,
+        69
+      ],
+      "columns": 6,
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "rgba_sha256": "47e41e9f32e10390051029cf469f06dda0c54bc670611272b10312cf8389b053",
+      "duration_ms": 630
+    }
+  }
+}

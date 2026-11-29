@@ -1,0 +1,29 @@
+{
+  "animations": {
+    "breathe": {
+      "loop": true,
+      "fps": 3,
+      "cell": [
+        88,
+        88
+      ],
+      "anchor": [
+        44,
+        69
+      ],
+      "columns": 4,
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "rgba_sha256": "a36d07e7471161d36e6ccaca417f2d7d420089ffc075cd8bd1afedc08836929b",
+      "duration_ms": 1333
+    }
+  }
+}
