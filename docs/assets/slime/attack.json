@@ -1,0 +1,47 @@
+{
+  "animations": {
+    "attack": {
+      "cell": [
+        80,
+        80
+      ],
+      "anchor": [
+        40,
+        65
+      ],
+      "rgba_sha256": "bc6704b6811d252a056d8e65d7f342b2325ab2a5b18838482328047f300cdfea",
+      "durations_ms": [
+        80,
+        135,
+        95,
+        55,
+        90,
+        100,
+        115,
+        85
+      ],
+      "phase_names": [
+        "rest",
+        "compress",
+        "coil",
+        "spring",
+        "ram",
+        "recoil",
+        "settle",
+        "rest"
+      ],
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 8,
+      "loop": false
+    }
+  }
+}

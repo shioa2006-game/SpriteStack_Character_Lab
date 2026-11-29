@@ -1,0 +1,39 @@
+{
+  "parts": [
+    "gel",
+    "eyes"
+  ],
+  "palette": {
+    "jade": [
+      "27786e",
+      "45a891",
+      "77c6a0"
+    ],
+    "rim": [
+      "459581",
+      "83cfa9",
+      "b0e4b7"
+    ],
+    "edge": [
+      "68b6a0",
+      "b9e7bd",
+      "dbf2ce"
+    ],
+    "shine": [
+      "acd9b7",
+      "ddf4cf",
+      "f6ffe1"
+    ],
+    "eye": [
+      "103c40",
+      "15484a",
+      "214e48"
+    ]
+  },
+  "source_grid": {
+    "origin_xyz": [-15, -16, -2],
+    "limit_xyz": [15, 27, 15],
+    "voxel_size": 0.5
+  },
+  "neutral": [0, 0, 0, 0, 0]
+}

@@ -20,6 +20,7 @@ const rescue = Object.hasOwn(rescueScenes, scene);
 const encounter = project?.encounters?.find(entry => entry.id === scene);
 let relief;
 let snowFloor;
+let packHeadings;
 const roster = encounter ? [...new Set(encounter.members)].map(id=>Lab.members(project).find(a=>a.id===id)) :
   project ? Lab.members(project).filter(a => a.partyPreview &&
   (rescue ? a.rescueScene === scene : a.subtype === "adventurer")) : [];
@@ -60,6 +61,14 @@ if (encounter) {
   field.setAttribute("aria-label",encounter.title);
   zoom.value = "1";
   travel.checked = true;
+  if (encounter.showStill) {
+    const button = document.createElement("button");
+    button.dataset.motion = "idle";
+    button.textContent = "静止";
+    button.setAttribute("aria-pressed","false");
+    document.querySelector('[data-motion="breathe"]').before(button);
+    document.querySelector('[data-motion="walk"]').textContent = "移動";
+  }
   if (encounter.floors) {
     const label = document.createElement("label");
     snowFloor = document.createElement("input");
@@ -67,6 +76,14 @@ if (encounter) {
     snowFloor.checked = new URLSearchParams(location.search).get("floor") === "snow";
     snowFloor.onchange = () => { lastDraw = ""; draw(); };
     label.append(snowFloor, " 雪面を表示");
+    travel.closest(".transport").prepend(label);
+  }
+  if (encounter.turns) {
+    const label = document.createElement("label");
+    packHeadings = document.createElement("input");
+    packHeadings.type = "checkbox";
+    packHeadings.onchange = () => { lastDraw = ""; draw(); };
+    label.append(packHeadings, " 各個体の向きをずらす");
     travel.closest(".transport").prepend(label);
   }
   if (scene === "pass") {
@@ -114,11 +131,18 @@ async function readActor(asset, index) {
   const actor = {id, name: asset.displayName, camera: rest.camera, turn: scene === "quarry" ? 2*index : 0,
     clips: Object.fromEntries(clips), mode: "breathe", start: 0, startFrame: 0, stopAt: null,
     step: 0, groundX: 0, groundY: 0};
+  if (encounter?.showStill) {
+    const sheet = await Lab.loadImage(folder+asset.thumbnail);
+    const pad = (sheet.height - actor.clips.breathe.cell[0])/2;
+    actor.clips.idle = {sheet, rows:asset.directions, columns:1, fps:1, cell:[sheet.height,sheet.height],
+      anchor:actor.clips.breathe.anchor.map(v=>v+pad)};
+  }
   return actor;
 }
 
 function facing(actor) {
-  return directions[(directions.indexOf(dir) + (member === "all" ? actor.turn : 0) + 8) % 8];
+  const turn = (packHeadings && !packHeadings.checked) ? 0 : actor.turn;
+  return directions[(directions.indexOf(dir) + (member === "all" ? turn : 0) + 8) % 8];
 }
 
 // Place a sole's local offset on the same projected floor as the sprite.
@@ -185,7 +209,7 @@ function changeMotion(value, restart = false) {
 function updateState() {
   lastDraw = "";
   const who = member === "all" ? actors.length+"人の隊列" : actors.find(a => a.id === member)?.name;
-  state.textContent = [who, dir, {walk: "歩行", breathe: "待機", attack: "攻撃"}[motion]].filter(Boolean).join("  /  ");
+  state.textContent = [who, dir, {idle:"静止", walk: encounter?.showStill ? "移動" : "歩行", breathe: "待機", attack: "攻撃"}[motion]].filter(Boolean).join("  /  ");
 }
 
 document.addEventListener("click", event => {
@@ -287,15 +311,22 @@ for (let y=0; y<96; y+=12) {
 }
 const pattern = ctx.createPattern(paving, "repeat");
 let snowPattern;
-if (scene === "snowfield" || snowFloor) {
+if (scene === "snowfield" || snowFloor || encounter?.terrain) {
   const snow = paving.cloneNode();
   const surface = snow.getContext("2d");
-  surface.fillStyle="#d4dfe0";
+  const ice = encounter?.terrain === "ice";
+  surface.fillStyle=ice ? "#a3cbd6" : "#d4dfe0";
   surface.fillRect(0,0,192,96);
   for (let i=0;i<65;i++) {
     const x=Math.floor(random()*192), y=Math.floor(random()*96);
-    surface.fillStyle=i%2 ? "#c6d8dc" : "#e7eded";
+    surface.fillStyle=ice ? (i%2 ? "#97bece" : "#c1dfe2") : (i%2 ? "#c6d8dc" : "#e7eded");
     surface.fillRect(x,y,2+Math.floor(random()*8),1);
+  }
+  if (ice) {
+    surface.strokeStyle="#bcdce2";
+    surface.beginPath();
+    surface.moveTo(0,64); surface.lineTo(31,52); surface.lineTo(48,54); surface.lineTo(63,46);
+    surface.moveTo(31,52); surface.lineTo(38,45); surface.stroke();
   }
   snowPattern = ctx.createPattern(snow, "repeat");
 }
@@ -306,7 +337,7 @@ if (scene === "granary") {
 function ground(w, h, dx, dy) {
   ctx.save();
   ctx.translate(-dx, -dy);
-  ctx.fillStyle = scene === "snowfield" || snowFloor?.checked ? snowPattern : pattern;
+  ctx.fillStyle = scene === "snowfield" || snowFloor?.checked || encounter?.terrain ? snowPattern : pattern;
   ctx.fillRect(dx, dy, w+1, h+1);
   ctx.restore();
   if (relief?.checked) {
@@ -341,7 +372,8 @@ function paintActor(actor, column, x, y) {
   ctx.fillStyle = "#52634f55";
   ctx.fillRect(x-9, y-1, 18, 3);
   ctx.fillRect(x-6, y+2, 12, 1);
-  ctx.drawImage(clip.sheet, column*w, row*h, w, h, x-ax, y-ay, w, h);
+  const still = actor.mode === "idle";
+  ctx.drawImage(clip.sheet, (still ? row : column)*w, (still ? 0 : row)*h, w, h, x-ax, y-ay, w, h);
 }
 
 function paintTarget(actor, x, y, units) {
@@ -425,10 +457,10 @@ function draw() {
   ctx.imageSmoothingEnabled = false;
   ground(w,h,camX,camY);
   const edge = Math.min(44, w/4);
-  const spacing = Math.min(scene==="granary" ? 29 : 87, (w-2*edge)/Math.max(1, shown.length-1));
+  const spacing = Math.min(encounter?.spacing ?? (scene==="granary" ? 29 : 87), (w-2*edge)/Math.max(1, shown.length-1));
   const placed = shown.map((actor,i) => {
     const x = w/2 + (i-(shown.length-1)/2)*spacing + positions[i][0]-camX;
-    const lane = scene==="granary" && member==="all" ? (i%2)*6 : 0;
+    const lane = member==="all" ? (encounter?.lanes?.[i] ?? (scene==="granary" ? (i%2)*6 : 0)) : 0;
     const elevation = relief?.checked ? Math.min(14,Math.max(0,
       (x-w/2+camX-1.5*(lane+positions[i][1])-20)/3)) : 0;
     const y = Math.min(h-3, h/2+25) + lane + positions[i][1]-camY-elevation;
@@ -454,7 +486,7 @@ function tick(now) {
 }
 document.addEventListener("visibilitychange", () => { previous = null; });
 Promise.all(roster.map(readActor)).then(result => {
-  actors = encounter ? encounter.members.map(id=>({...result.find(a=>a.id===id)})) : result;
+  actors = encounter ? encounter.members.map((id,i)=>({...result.find(a=>a.id===id),turn:encounter.turns?.[i] ?? 0})) : result;
   if (!actors.length) {
     state.textContent = "隊列に対応した冒険者は未登録です。";
     return;

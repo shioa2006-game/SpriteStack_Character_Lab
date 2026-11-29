@@ -109,8 +109,8 @@ for (const a of catalog.assets) {
           for (const key of ["cell", "anchor", "rows", "columns", "fps", "durations_ms", "phase_names", "suggested_forward_per_frame_model_units"]) {
             assert.deepEqual(clip[key], layout[key], a.id + " " + view.id + " " + key);
           }
-          if (view.id === "walk" && layout.locomotion === "airborne") {
-            check(layout.suggested_forward_per_frame_model_units > 0 && !layout.contact && !clip.stance, "飛行の床面移動");
+          if (view.id === "walk" && ["airborne","crawl"].includes(layout.locomotion)) {
+            check(layout.suggested_forward_per_frame_model_units > 0 && !layout.contact && !clip.stance, "浮遊・這行の床面移動");
           } else if (view.id === "walk") {
             assert.deepEqual(clip.stance, layout.contact.inclusive_stance_cyclic, a.id + " stance");
             if (a.rescueScene || encounterActors.has(a.id)) {

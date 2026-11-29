@@ -1,0 +1,30 @@
+{
+  "animations": {
+    "walk": {
+      "cell": [
+        68,
+        68
+      ],
+      "anchor": [
+        34,
+        59
+      ],
+      "rgba_sha256": "c8bb5bf723586243dab1c3981b9c45bc572904140de2ea8af8994ebfa340b7fd",
+      "fps": 6,
+      "locomotion": "crawl",
+      "suggested_forward_per_frame_model_units": 1.05,
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 6,
+      "loop": true
+    }
+  }
+}

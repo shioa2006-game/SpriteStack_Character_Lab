@@ -1,0 +1,8 @@
+{
+  "front_material": "eye",
+  "front_min": 10,
+  "wave_peak_frames": [1, 3, 5],
+  "min_ram_to_crawl_ratio": 3,
+  "margin": 1,
+  "ground": true
+}

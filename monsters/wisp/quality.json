@@ -1,0 +1,9 @@
+{
+  "front_material": "light",
+  "front_min": 3,
+  "margin": 1,
+  "min_clearance": 4,
+  "tail_min": 24,
+  "min_trailing_distance": 8,
+  "max_release_center_offset": 2
+}

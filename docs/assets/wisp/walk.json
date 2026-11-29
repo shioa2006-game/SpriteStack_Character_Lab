@@ -1,0 +1,30 @@
+{
+  "animations": {
+    "walk": {
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        57
+      ],
+      "rgba_sha256": "aa4e1de4545e3eb2567f953b0c3076c72c3281efb9ba2003f2d114b06551c744",
+      "fps": 7,
+      "locomotion": "airborne",
+      "suggested_forward_per_frame_model_units": 1.85,
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 6,
+      "loop": true
+    }
+  }
+}

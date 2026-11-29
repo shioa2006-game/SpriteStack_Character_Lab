@@ -1,0 +1,47 @@
+{
+  "animations": {
+    "attack": {
+      "cell": [
+        80,
+        80
+      ],
+      "anchor": [
+        40,
+        65
+      ],
+      "rgba_sha256": "fb8b6fc1e4b06e7de9802b1439f8884f3abb554f0bf3d9f012848ae9df4dbac9",
+      "durations_ms": [
+        75,
+        105,
+        95,
+        55,
+        75,
+        80,
+        115,
+        75
+      ],
+      "phase_names": [
+        "watch",
+        "brace",
+        "load",
+        "spring",
+        "bite",
+        "land",
+        "settle",
+        "watch"
+      ],
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 8,
+      "loop": false
+    }
+  }
+}

@@ -10,11 +10,12 @@ const AssetCatalog = (() => {
   const walkGif = { ...walk, gif: "walk.gif" };
   const attack = { id: "attack", label: "攻撃", sheet: "attack.png", metadata: "attack.json", gif: "attack.gif", previewLoop: true };
   const partyAttack = { ...attack, next: "breathe" };
-  const fieldMonster = (id, displayName, role, description, subtype = "humanoid", study = "guildward_monsters") => ({
+  const fieldMonster = (id, displayName, role, description, subtype = "humanoid", study = "guildward_monsters", motions) => ({
     id, name: id.toUpperCase(), displayName, role, description, type: "monster", subtype,
     projects: ["guildward"], status: "published", directory: "assets/"+id+"/", thumbnail: "idle.png",
     directions: compass, views: [{...still, gif:"idle.gif"},
-      ...(subtype === "flying" ? [{...breathe,label:"滞空"},{...walkGif,label:"飛行"},{...partyAttack,label:"急襲"}] :
+      ...(motions ? [breathe,walkGif,partyAttack].map((v,i)=>({...v,label:motions[i]})) :
+        subtype === "flying" ? [{...breathe,label:"滞空"},{...walkGif,label:"飛行"},{...partyAttack,label:"急襲"}] :
         [breathe, walkGif, partyAttack])],
     partyPreview: "preview.js", source: "monsters/"+id+"/build_model.py",
     records: [["原寸比較・動作・再生成", "research/"+study+"/README.md"]],
@@ -48,7 +49,7 @@ const AssetCatalog = (() => {
 
   return {
     repository: "https://github.com/shioa2006-game/SpriteStack_Character_Lab/blob/main/",
-    subtypes: { adventurer: "冒険者", npc: "NPC", humanoid: "人型", construct: "構造体", flying: "飛行", cargo: "荷物", treasure: "宝物", terrain: "地形の仕掛け", mechanism: "遺跡と渡り場", interior: "ギルドの内装", landmark:"屋外の建物・目印", alpine:"第二章の仕掛け" },
+    subtypes: { adventurer: "冒険者", npc: "NPC", humanoid: "人型", construct: "構造体", flying: "飛行", ooze:"粘体", spirit:"精霊", beast:"獣", cargo: "荷物", treasure: "宝物", terrain: "地形の仕掛け", mechanism: "遺跡と渡り場", interior: "ギルドの内装", landmark:"屋外の建物・目印", alpine:"第二章の仕掛け" },
     projects: [{
       id: "guildward", name: "GUILDWARD",
       description: "ONE PROMPT WORLDSから発展した、BEYOND ONE PROMPTの第2作。",
@@ -60,6 +61,8 @@ const AssetCatalog = (() => {
       fieldPreviews: [["屋外の道と建物","outdoor-study.html?scene=road"],["第二章の雪原と仕掛け","outdoor-study.html?scene=snow"]],
       rescuePreviews: [["ボロとダンの歩行","party.html?scene=quarry"],["ゴヘイとミツの歩行","party.html?scene=lake"],["ロウとキヌの歩行","party.html?scene=wolves"]],
       encounters: [
+        {id:"frozen-lake", title:"氷の湖の粘体と水霊", members:["slime","wisp"], direction:"SE", terrain:"ice", showStill:true},
+        {id:"wolf-pack", title:"雪面を走る雪狼の群れ", members:["wolf","wolf","wolf"], direction:"NW", terrain:"snow", showStill:true, spacing:24, lanes:[-3,4,0], turns:[-1,0,1]},
         {id:"quarry-enemies", title:"石切り場の岩人形と洞コウモリ", members:["gard","golem","bat"], direction:"SW", targetCellUnits:14},
         {id:"golem-pair", title:"石床・雪面の岩人形2種", members:["golem","icegolem"], direction:"SE", floors:["stone","snow"]},
         {id:"pass", title:"石床の小鬼と骨の射手", members:["gard","goblin","archer"], direction:"SW"},
@@ -210,6 +213,9 @@ const AssetCatalog = (() => {
       fieldMonster("golem","岩人形","石切り場の重打撃","肩岩に埋まった琥珀色の目。短い脚で踏ん張り、低い右拳を振り出す。","construct","quarry_monsters"),
       fieldMonster("icegolem","氷の岩人形","雪国の重打撃","青緑の稜と深い青の継ぎ目を持つ氷の体。同じ重い足取りで進む。","construct","quarry_monsters"),
       fieldMonster("bat","洞コウモリ","石切り場の飛行敵","黒紫の胴と大きな耳。赤紫の翼を畳んで急降下し、翼を開いて滞空に戻る。","flying","quarry_monsters"),
+      fieldMonster("slime","粘体","氷の湖の地上敵","翡翠色の裾が地面に広がる。縁を順に寄せて這い、縮んだ胴で体当たりする。","ooze","lake_monsters",["待機","這行","体当たり"]),
+      fieldMonster("wisp","水霊","氷の湖の遠距離敵","白い双眼が光る青い水の精。浮いた水流を巻き取り、正面へ水を放つ。","spirit","lake_monsters",["滞空","浮遊移動","放水"]),
+      fieldMonster("wolf","雪狼","雪原の群れ","白い首毛と青灰色の背を持つ狼。対角の足で雪を蹴り、低い鼻先を伸ばして噛みつく。","beast","lake_monsters",["待機","速歩","噛みつき"]),
       {
         id: "goblin_brute", name: "GOBLIN BRUTE", displayName: "ゴブリン戦士", role: "鉄帯の棍棒",
         type: "monster", subtype: "humanoid", projects: [],

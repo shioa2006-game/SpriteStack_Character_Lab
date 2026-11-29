@@ -1,0 +1,46 @@
+{
+  "parts": [
+    "core",
+    "tail",
+    "crest",
+    "eyes"
+  ],
+  "palette": {
+    "water": [
+      "14537f",
+      "257fad",
+      "46a8ca"
+    ],
+    "stream": [
+      "1b709a",
+      "48acc6",
+      "82d5df"
+    ],
+    "crest": [
+      "287fa9",
+      "51b6cf",
+      "a1e6ee"
+    ],
+    "glaze": [
+      "6dc9da",
+      "99e0e6",
+      "caf1ed"
+    ],
+    "light": [
+      "e5fff3",
+      "f1fff8",
+      "fafff0"
+    ]
+  },
+  "source_grid": {
+    "origin_xyz": [-9, -23, 1],
+    "limit_xyz": [10, 19, 39],
+    "voxel_size": 0.5
+  },
+  "neutral": [0, 0, 0, 0, 0, 0],
+  "altitude": {
+    "body_center_z": 19.25,
+    "included_in_pixels": true,
+    "anchor": "floor directly below neutral core"
+  }
+}

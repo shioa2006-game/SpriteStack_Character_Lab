@@ -1,0 +1,83 @@
+{
+  "parts": [
+    "loin",
+    "chest",
+    "brush",
+    "head",
+    "eyes",
+    "jaw",
+    "fore_R",
+    "fore_L",
+    "hind_R",
+    "hind_L"
+  ],
+  "palette": {
+    "ruff": [
+      "a0a5b8",
+      "d9d9d9",
+      "f6f2e4"
+    ],
+    "leg": [
+      "9096ab",
+      "babcc9",
+      "deddd8"
+    ],
+    "flank": [
+      "83899f",
+      "adaebc",
+      "d7d4d1"
+    ],
+    "saddle": [
+      "505c78",
+      "78859f",
+      "9ba6b8"
+    ],
+    "sock": [
+      "637189",
+      "8895a9",
+      "a9b2c1"
+    ],
+    "paw": [
+      "4e5c76",
+      "7d879b",
+      "9ca6b6"
+    ],
+    "tail": [
+      "8792a9",
+      "b9c0cc",
+      "e2e1de"
+    ],
+    "mask": [
+      "67758e",
+      "969fb2",
+      "b5bcc8"
+    ],
+    "ear": [
+      "4e5974",
+      "7c879c",
+      "a0a9b7"
+    ],
+    "inner": [
+      "927e86",
+      "bda6a7",
+      "d5babb"
+    ],
+    "nose": [
+      "232635",
+      "323542",
+      "43444e"
+    ],
+    "amber": [
+      "9d621f",
+      "e8a344",
+      "ffcb63"
+    ]
+  },
+  "source_grid": {
+    "origin_xyz": [-9, -24, -2],
+    "limit_xyz": [9, 30, 29],
+    "voxel_size": 0.5
+  },
+  "neutral": [0, 0, 0, 0, 0, 0, -1],
+  "stride": 1.85
+}
