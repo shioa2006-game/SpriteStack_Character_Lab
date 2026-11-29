@@ -1,0 +1,56 @@
+{
+  "animations": {
+    "right": {
+      "loop": false,
+      "next": "breathe",
+      "durations_ms": [
+        95,
+        130,
+        160,
+        150,
+        110,
+        85,
+        80,
+        75,
+        90,
+        100,
+        140,
+        95
+      ],
+      "phase_names": [
+        "exposed",
+        "reach",
+        "brace_cheek",
+        "counterrock",
+        "heave",
+        "pivot",
+        "catch_rim",
+        "reach_floor",
+        "plant",
+        "settle_weight",
+        "steady",
+        "guard"
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        73
+      ],
+      "rgba_sha256": "2890bdf12818926d2de6c9a5b14d3169e4f7c237370e895e4e6e09b3af739883",
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 12
+    }
+  }
+}

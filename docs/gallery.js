@@ -30,6 +30,7 @@ async function openViewer() {
   };
   const link = (label, url) => `<a href="${url}">${label}</a>`;
   get("records").innerHTML = "<strong>制作資料</strong>" +
+    (asset.boardPreview ? link(...asset.boardPreview) : "") +
     link("モデル生成ソース", Lab.sourceUrl(asset.source)) +
     asset.records.map(([label, path]) => link(label, Lab.sourceUrl(path))).join("") +
     AssetCatalog.projects.filter(p => Lab.related(asset, p.id)).map(p =>

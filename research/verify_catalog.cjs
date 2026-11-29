@@ -68,6 +68,7 @@ for (const a of catalog.assets) {
   if (a.type === "object") check(a.directions.join() === "S,SW,W,NW,N,NE,E,SE", "剛体の標準8方向");
   unique(ids(a.views), a.id + " views");
   exists(root, a.source);
+  if (a.boardPreview) exists(docs,a.boardPreview[1].split("?")[0]);
   for (const [, record] of a.records) exists(root, record);
   const [coverWidth] = dimensions(exists(dir, a.thumbnail));
   check(a.thumbnailSingle || coverWidth % a.directions.length === 0, "サムネイルの方向数");

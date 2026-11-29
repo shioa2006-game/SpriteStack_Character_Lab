@@ -1,0 +1,112 @@
+{
+  "animations": {
+    "attack": {
+      "loop": false,
+      "next": "breathe",
+      "durations_ms": [
+        80,
+        120,
+        125,
+        150,
+        140,
+        55,
+        105,
+        150,
+        110,
+        85
+      ],
+      "phase_names": [
+        "guard",
+        "brace",
+        "raise",
+        "rear",
+        "hold",
+        "drop",
+        "slam",
+        "settle",
+        "recover",
+        "guard"
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        73
+      ],
+      "rgba_sha256": "61b6e8c6692ec5d853858102697c54ad0cf0806d339adb276cd60048c524ed90",
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 10,
+      "events": [
+        {
+          "name": "slam_impact",
+          "frame": 6,
+          "marker": "impact",
+          "time_ms": 670,
+          "position_model_xyz": [
+            0.0,
+            14.249999999999996,
+            0.0
+          ],
+          "direction_model_xyz": [
+            0,
+            0,
+            -1
+          ],
+          "direction_by_row": {
+            "S": [
+              0,
+              0,
+              -1
+            ],
+            "SW": [
+              0,
+              0,
+              -1
+            ],
+            "W": [
+              0,
+              0,
+              -1
+            ],
+            "NW": [
+              0,
+              0,
+              -1
+            ],
+            "N": [
+              0,
+              0,
+              -1
+            ],
+            "NE": [
+              0,
+              0,
+              -1
+            ],
+            "E": [
+              0,
+              0,
+              -1
+            ],
+            "SE": [
+              0,
+              0,
+              -1
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

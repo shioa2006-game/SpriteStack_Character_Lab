@@ -1,0 +1,54 @@
+{
+  "animations": {
+    "flip": {
+      "loop": false,
+      "next": "struggle",
+      "durations_ms": [
+        85,
+        105,
+        125,
+        105,
+        85,
+        70,
+        65,
+        80,
+        105,
+        115,
+        100
+      ],
+      "phase_names": [
+        "brace",
+        "rock",
+        "tip",
+        "leave_feet",
+        "catch_rim",
+        "pivot",
+        "over_center",
+        "land_back",
+        "rebound",
+        "settle",
+        "exposed"
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        73
+      ],
+      "rgba_sha256": "9214e42738cb9f4fad629152712659c8f1da29072f304b3f9fc2b71a8c2dcdbc",
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 11
+    }
+  }
+}

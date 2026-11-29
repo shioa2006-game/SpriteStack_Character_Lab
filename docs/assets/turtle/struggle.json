@@ -1,0 +1,28 @@
+{
+  "animations": {
+    "struggle": {
+      "loop": true,
+      "fps": 5,
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        73
+      ],
+      "rgba_sha256": "8c7358efe56d37818419508c37d2472c1da00385d12a5387e00a9f821f1c9724",
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 6
+    }
+  }
+}

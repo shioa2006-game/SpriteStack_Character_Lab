@@ -1,0 +1,355 @@
+{
+  "breathe": {
+    "loop": true,
+    "fps": 3,
+    "keys": [
+      {},
+      {
+        "breath": 0.6,
+        "reach": 0.38
+      },
+      {
+        "breath": 0.14,
+        "reach": 0.1
+      },
+      {
+        "breath": -0.42,
+        "reach": -0.22
+      }
+    ]
+  },
+  "walk": {
+    "loop": true,
+    "fps": 6,
+    "suggested_forward_per_frame_model_units": 1.15,
+    "contact": {
+      "index_base": 0,
+      "cycle_frames": 6,
+      "inclusive_stance_cyclic": {
+        "L": [0, 1, 2, 3],
+        "R": [3, 4, 5, 0]
+      },
+      "sole_markers": {
+        "L": "fore_L_sole",
+        "R": "fore_R_sole"
+      },
+      "diagonal_pairs": {
+        "L": [
+          "fore_L_sole",
+          "hind_R_sole"
+        ],
+        "R": [
+          "fore_R_sole",
+          "hind_L_sole"
+        ]
+      }
+    },
+    "keys": [
+      {
+        "gait": 0,
+        "rock": -0.6,
+        "breath": 0
+      },
+      {
+        "gait": 1,
+        "rock": -2.6,
+        "breath": 0.14
+      },
+      {
+        "gait": 2,
+        "rock": -1.75,
+        "breath": 0.18
+      },
+      {
+        "gait": 3,
+        "rock": 0.6,
+        "breath": 0
+      },
+      {
+        "gait": 4,
+        "rock": 2.6,
+        "breath": 0.14
+      },
+      {
+        "gait": 5,
+        "rock": 1.75,
+        "breath": 0.18
+      }
+    ]
+  },
+  "attack": {
+    "loop": false,
+    "next": "breathe",
+    "durations_ms": [80, 120, 125, 150, 140, 55, 105, 150, 110, 85],
+    "phase_names": [
+      "guard",
+      "brace",
+      "raise",
+      "rear",
+      "hold",
+      "drop",
+      "slam",
+      "settle",
+      "recover",
+      "guard"
+    ],
+    "event": {
+      "name": "slam_impact",
+      "frame": 6,
+      "marker": "impact"
+    },
+    "keys": [
+      {},
+      {
+        "pitch": 3,
+        "reach": -0.5,
+        "lift": 0.4
+      },
+      {
+        "pitch": 15,
+        "lift": 6.3,
+        "step": -0.9,
+        "reach": -1.1,
+        "toe_pitch": 12
+      },
+      {
+        "pitch": 29,
+        "lift": 13.1,
+        "step": -2.4,
+        "reach": -1.2,
+        "toe_pitch": 24
+      },
+      {
+        "pitch": 32,
+        "lift": 14.8,
+        "step": -2.65,
+        "reach": -1.4,
+        "toe_pitch": 28
+      },
+      {
+        "pitch": 19,
+        "lift": 8.5,
+        "step": 1.8,
+        "reach": 1.2,
+        "toe_pitch": 8
+      },
+      {
+        "pitch": -4,
+        "advance": 1.5,
+        "lift": 0,
+        "step": 3.15,
+        "reach": 1.9
+      },
+      {
+        "pitch": -6,
+        "advance": 1.1,
+        "step": 3.15,
+        "reach": 0.9
+      },
+      {
+        "pitch": -1,
+        "lift": 1.5,
+        "step": 1.2,
+        "reach": 0.2
+      },
+      {}
+    ]
+  },
+  "flip": {
+    "loop": false,
+    "next": "struggle",
+    "durations_ms": [85, 105, 125, 105, 85, 70, 65, 80, 105, 115, 100],
+    "phase_names": [
+      "brace",
+      "rock",
+      "tip",
+      "leave_feet",
+      "catch_rim",
+      "pivot",
+      "over_center",
+      "land_back",
+      "rebound",
+      "settle",
+      "exposed"
+    ],
+    "keys": [
+      {},
+      {
+        "roll": 7,
+        "shift": -0.3
+      },
+      {
+        "roll": 26,
+        "shift": -1.5
+      },
+      {
+        "roll": 50,
+        "shift": -3.6,
+        "expose": 0.08
+      },
+      {
+        "roll": 72,
+        "shift": -4.35,
+        "expose": 0.2
+      },
+      {
+        "roll": 91,
+        "shift": 0.24,
+        "expose": 0.36
+      },
+      {
+        "roll": 109,
+        "shift": 4.6,
+        "expose": 0.56
+      },
+      {
+        "roll": 151,
+        "shift": 2.4,
+        "expose": 0.85
+      },
+      {
+        "roll": 185,
+        "shift": 0.4,
+        "expose": 1,
+        "kick": 0.32
+      },
+      {
+        "roll": 172,
+        "expose": 1,
+        "kick": -0.13
+      },
+      {
+        "roll": 177,
+        "expose": 1
+      }
+    ]
+  },
+  "struggle": {
+    "loop": true,
+    "fps": 5,
+    "keys": [
+      {
+        "roll": 177,
+        "expose": 1
+      },
+      {
+        "roll": 173,
+        "expose": 1,
+        "kick": 0.9,
+        "strain": 0.25,
+        "reach": 0.4
+      },
+      {
+        "roll": 171,
+        "expose": 1,
+        "kick": 0.55,
+        "strain": 0.55,
+        "reach": 0.8
+      },
+      {
+        "roll": 177,
+        "expose": 1,
+        "kick": -0.11,
+        "strain": 0.15
+      },
+      {
+        "roll": 183,
+        "expose": 1,
+        "kick": -1,
+        "strain": -0.18,
+        "reach": 0.15
+      },
+      {
+        "roll": 181,
+        "expose": 1,
+        "kick": -0.58,
+        "strain": -0.24,
+        "reach": -0.3
+      }
+    ]
+  },
+  "right": {
+    "loop": false,
+    "next": "breathe",
+    "durations_ms": [95, 130, 160, 150, 110, 85, 80, 75, 90, 100, 140, 95],
+    "phase_names": [
+      "exposed",
+      "reach",
+      "brace_cheek",
+      "counterrock",
+      "heave",
+      "pivot",
+      "catch_rim",
+      "reach_floor",
+      "plant",
+      "settle_weight",
+      "steady",
+      "guard"
+    ],
+    "keys": [
+      {
+        "roll": 177,
+        "expose": 1
+      },
+      {
+        "roll": 181,
+        "expose": 1,
+        "kick": 0.58,
+        "strain": 0.72,
+        "reach": 1.15
+      },
+      {
+        "roll": 189,
+        "expose": 1,
+        "kick": 1.05,
+        "strain": 1.4,
+        "reach": 2
+      },
+      {
+        "roll": 197,
+        "expose": 1,
+        "kick": 1.38,
+        "strain": 1.6,
+        "reach": 2.4
+      },
+      {
+        "roll": 153,
+        "shift": 2.1,
+        "expose": 0.88,
+        "kick": 0.48,
+        "strain": 0.7,
+        "reach": 0.8
+      },
+      {
+        "roll": 109,
+        "shift": 4.6,
+        "expose": 0.57
+      },
+      {
+        "roll": 85,
+        "shift": -1.23,
+        "expose": 0.36
+      },
+      {
+        "roll": 62,
+        "shift": -3.9,
+        "expose": 0.16,
+        "kick": -0.6
+      },
+      {
+        "roll": 32,
+        "shift": -2,
+        "expose": 0.04
+      },
+      {
+        "roll": 9,
+        "shift": -0.8
+      },
+      {
+        "rock": -2,
+        "breath": -0.3
+      },
+      {}
+    ]
+  }
+}

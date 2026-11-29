@@ -1,0 +1,121 @@
+{
+  "cell": 96,
+  "source_grid": {
+    "origin_xyz": [-29, -29, -24],
+    "limit_xyz": [29, 30, 32],
+    "voxel_size": 0.5
+  },
+  "parts": [
+    "tail",
+    "neck",
+    "head",
+    "fore_R",
+    "fore_L",
+    "hind_R",
+    "hind_L",
+    "carapace",
+    "plastron"
+  ],
+  "palette": {
+    "joint": [
+      "443b39",
+      "584c43",
+      "746350"
+    ],
+    "hide": [
+      "685642",
+      "8d7758",
+      "b29a70"
+    ],
+    "scale": [
+      "77614a",
+      "a28a65",
+      "c0a981"
+    ],
+    "pad": [
+      "634d3d",
+      "8c7052",
+      "ab8c65"
+    ],
+    "claw": [
+      "876b57",
+      "d0ae8d",
+      "f1d1a4"
+    ],
+    "beak": [
+      "855f42",
+      "bc8e5e",
+      "edbe87"
+    ],
+    "eye": [
+      "bd6026",
+      "f29239",
+      "ffb352"
+    ],
+    "pupil": [
+      "372d29",
+      "46332c",
+      "564032"
+    ],
+    "cleft": [
+      "453d40",
+      "5b5050",
+      "746667"
+    ],
+    "shale": [
+      "665a5b",
+      "8b7d79",
+      "b5a297"
+    ],
+    "granite": [
+      "75645f",
+      "9e8880",
+      "c2aa97"
+    ],
+    "basalt": [
+      "5e545a",
+      "817479",
+      "a69796"
+    ],
+    "chip": [
+      "94796a",
+      "baa08c",
+      "d4bca0"
+    ],
+    "fracture": ["836653","be9168","e6bd8c"],
+    "hinge": [
+      "865f44",
+      "af8056",
+      "c99b68"
+    ],
+    "sand": [
+      "ba8b58",
+      "e1b47b",
+      "f3d499"
+    ],
+    "honey": [
+      "ad7c51",
+      "d9a86e",
+      "ebc58c"
+    ]
+  },
+  "rig": {
+    "shell_radii": [14.2, 15, 12.1],
+    "front_notch": [-3.8, 13.7, 2],
+    "neck_root": [0, 9.9, -1.1],
+    "fore_socket": [8.3, 7.6, -2.2],
+    "hind_socket": [8, -7.5, -2.2],
+    "fore_sole": [12.55, 11.1, -9],
+    "hind_sole": [11.8, -9.7, -9],
+    "tail_root": [0, -11.8, -1.9],
+    "head_center": [0, 16.3, -1.15],
+    "stride": 1.15
+  },
+  "states": {
+    "idle": {},
+    "overturned": {
+      "roll": 177,
+      "expose": 1
+    }
+  }
+}

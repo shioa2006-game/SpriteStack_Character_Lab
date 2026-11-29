@@ -10,6 +10,7 @@ const AssetCatalog = (() => {
   const walkGif = { ...walk, gif: "walk.gif" };
   const attack = { id: "attack", label: "攻撃", sheet: "attack.png", metadata: "attack.json", gif: "attack.gif", previewLoop: true };
   const partyAttack = { ...attack, next: "breathe" };
+  const turtleBoard = ["岩喰い大亀の転覆", "turtle.html"];
   const fieldMonster = (id, displayName, role, description, subtype = "humanoid", study = "guildward_monsters", motions) => ({
     id, name: id.toUpperCase(), displayName, role, description, type: "monster", subtype,
     projects: ["guildward"], status: "published", directory: "assets/"+id+"/", thumbnail: "idle.png",
@@ -58,7 +59,7 @@ const AssetCatalog = (() => {
       objectPreview: "object-study.html",
       fixturePreview: "chapter1.html",
       interiorPreview: "guildhall.html",
-      fieldPreviews: [["屋外の道と建物","outdoor-study.html?scene=road"],["第二章の雪原と仕掛け","outdoor-study.html?scene=snow"]],
+      fieldPreviews: [["屋外の道と建物","outdoor-study.html?scene=road"],["第二章の雪原と仕掛け","outdoor-study.html?scene=snow"],turtleBoard],
       rescuePreviews: [["ボロとダンの歩行","party.html?scene=quarry"],["ゴヘイとミツの歩行","party.html?scene=lake"],["ロウとキヌの歩行","party.html?scene=wolves"]],
       encounters: [
         {id:"frozen-lake", title:"氷の湖の粘体と水霊", members:["slime","wisp"], direction:"SE", terrain:"ice", showStill:true},
@@ -216,6 +217,14 @@ const AssetCatalog = (() => {
       fieldMonster("slime","粘体","氷の湖の地上敵","翡翠色の裾が地面に広がる。縁を順に寄せて這い、縮んだ胴で体当たりする。","ooze","lake_monsters",["待機","這行","体当たり"]),
       fieldMonster("wisp","水霊","氷の湖の遠距離敵","白い双眼が光る青い水の精。浮いた水流を巻き取り、正面へ水を放つ。","spirit","lake_monsters",["滞空","浮遊移動","放水"]),
       fieldMonster("wolf","雪狼","雪原の群れ","白い首毛と青灰色の背を持つ狼。対角の足で雪を蹴り、低い鼻先を伸ばして噛みつく。","beast","lake_monsters",["待機","速歩","噛みつき"]),
+      {
+        ...fieldMonster("turtle","岩喰い大亀","第1章・第6話のボス","岩板がかみ合う背甲と砂色の腹甲。横転すると首をひねってもがき、頬と片側の脚で体を起こす。","beast","turtle"),
+        boardPreview:turtleBoard,
+        views:[{...still,gif:"idle.gif"},breathe,walkGif,{...partyAttack,label:"叩きつけ"},
+          {...objectMotion("flip","転覆","struggle"),previewLoop:true},objectState("overturned","転覆静止"),
+          {id:"struggle",label:"もがき",sheet:"struggle.png",metadata:"struggle.json",gif:"struggle.gif"},
+          {...objectMotion("right","起き上がり","breathe"),previewLoop:true}],
+      },
       {
         id: "goblin_brute", name: "GOBLIN BRUTE", displayName: "ゴブリン戦士", role: "鉄帯の棍棒",
         type: "monster", subtype: "humanoid", projects: [],

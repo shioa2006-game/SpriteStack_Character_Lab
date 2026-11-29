@@ -1,0 +1,18 @@
+{
+  "legs": ["fore_R","fore_L","hind_R","hind_L"],
+  "minimum_margin_px": 2,
+  "upright_shell_pixels": 900,
+  "upright_front_eye_pixels": 3,
+  "exposed_plastron_pixels": 240,
+  "exposed_sand_pixels": 150,
+  "exposed_foot_clearance": 8,
+  "rear_diagonal_visible_legs": 3,
+  "visible_leg_pixels": 5,
+  "attack_front_clearance": 10,
+  "impact_minimum_forward": 14,
+  "max_rim_pivot_drift": 0.35,
+  "endpoints": {
+    "breathe": ["idle", null], "attack": ["idle", "idle"],
+    "flip": ["idle", "overturned"], "struggle": ["overturned", null], "right": ["overturned", "idle"]
+  }
+}
