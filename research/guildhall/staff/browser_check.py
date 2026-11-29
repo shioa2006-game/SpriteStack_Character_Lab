@@ -49,7 +49,7 @@ PLAYBACK = """async ({id, mode, directions}) => {
 }"""
 
 
-def check(url, executable, out, room_only):
+def check(url, executable, out, room_only, residents=False):
     out.mkdir(parents=True, exist_ok=True)
     errors = []
     with sync_playwright() as pw:
@@ -58,10 +58,13 @@ def check(url, executable, out, room_only):
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
         page.goto(url+"/guildhall.html")
+        if residents:
+            page.locator("#residents").click()
         page.wait_for_function("document.querySelector('#status').textContent.includes('32×16')")
         assert not page.is_checked("#labels") and page.is_checked("#breathing")
         scene = page.locator("#room")
         page.uncheck("#breathing")
+        page.select_option("#zoom", "2")
         def capture_room(filename):
             scene.scroll_into_view_if_needed()
             # Chromium rounds a fractional CSS origin to device pixels. Avoid a
@@ -100,10 +103,11 @@ def check(url, executable, out, room_only):
         pictures[0].save(out/"guildhall-loop.png", save_all=True, append_images=pictures[1:],
                          duration=[333, 334, 333, 333], loop=0)
         if not room_only:
-            for name in STAFF:
+            from research.guildhall.residents.build import RESIDENTS
+            for name in (RESIDENTS if residents else STAFF):
                 page.goto(url+"/projects.html?id=guildward")
                 section = page.locator(".project-section").filter(has=page.get_by_role("heading", name="NPC", exact=True))
-                assert section.locator(".asset-card").count() == 3
+                assert section.locator(f'a.asset-card[href="viewer.html?id={name}"]').count() == 1
                 section.locator(f'a.asset-card[href="viewer.html?id={name}"]').click()
                 page.wait_for_function("document.querySelector('#frame').textContent==='1 / 1'")
                 page.select_option("#scale","1")
@@ -125,5 +129,6 @@ if __name__ == "__main__":
     parser.add_argument("--browser",required=True)
     parser.add_argument("--out",required=True,type=Path)
     parser.add_argument("--room-only",action="store_true")
+    parser.add_argument("--residents",action="store_true",help="check the five residents in the comparison scene")
     args=parser.parse_args()
-    check(args.url.rstrip("/"),args.browser,args.out,args.room_only)
+    check(args.url.rstrip("/"),args.browser,args.out,args.room_only,args.residents)

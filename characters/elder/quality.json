@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "model_builder": "characters.elder.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../../research/guildhall/residents/source_palette.json"
+  },
+  "motions": {
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {
+    "main": {
+      "part": "staff",
+      "hand": "hand_R",
+      "marker": "staff_tip"
+    }
+  },
+  "cells": [64],
+  "visibility": [
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": ["eye"],
+      "min_px": 2,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "staff",
+      "part": "staff",
+      "materials": ["wood", "ferrule"],
+      "min_px": 10,
+      "directions": ["S", "SE", "E", "NE", "N", "SW"]
+    },
+    {
+      "label": "grey hair",
+      "part": "head",
+      "materials": ["hair", "silver"],
+      "min_px": 7,
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
+    },
+    {
+      "label": "robe",
+      "part": "pelvis",
+      "materials": ["robe"],
+      "min_px": 14,
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 2,
+      "stable_mask": true
+    },
+    {
+      "feature": "staff",
+      "rows": ["S", "SE", "E", "NE", "N", "SW"],
+      "min_px": 10
+    },
+    {
+      "feature": "grey hair",
+      "rows": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "min_px": 7,
+      "stable_mask": true
+    },
+    {
+      "feature": "robe",
+      "rows": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "min_px": 14
+    }
+  ],
+  "published": "../../docs/assets/elder",
+  "continuous": [
+    {
+      "part": "staff",
+      "through": ["hand_R"],
+      "from_floor": true
+    }
+  ],
+  "planted_parts": ["staff"],
+  "contacts": [
+    ["chest", "upper_R"],
+    ["upper_R", "fore_R"],
+    ["fore_R", "hand_R"],
+    ["hand_R", "staff"]
+  ]
+}

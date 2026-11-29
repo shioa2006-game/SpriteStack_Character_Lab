@@ -1,0 +1,54 @@
+"""Rebuild the model/neutral or motion stage in a work directory; publish only on request."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+RESIDENTS = ("hans", "kid", "miner", "elder", "turu")
+PUBLIC = ("idle.png", "idle.gif", "metadata.json", "breathe.png", "breathe.gif", "breathe.json")
+
+
+def run(module, *args):
+    subprocess.run([sys.executable, "-W", "error::RuntimeWarning", "-m", module, *map(str, args)], check=True)
+
+
+def build(name, stage, work):
+    out = work / name
+    source = Path("characters") / name
+    config = source / "character.json"
+    assets = out / "assets"
+    public = Path("docs/assets") / name
+    if stage == "still":
+        run(f"characters.{name}.build_model", "--out", out/"model")
+        for filename in ("materials.npz", "part_ids.npz"):
+            shutil.copyfile(out/"model"/filename, source/filename)
+        run("spritestack", "--character", config, "--modes", "idle", "--out", out/"idle")
+        run("research.verify_character", "--character", config, "--out", out/"idle",
+            "--no-published", "--json", out/"still-check.json")
+    elif stage == "motion":
+        run("spritestack", "--character", config, "--out", out/"motion")
+        run("research.export_loops", "--neutral", out/"idle", "--animated", out/"motion", "--out", assets)
+        run("research.adventurers.turntable", assets)
+        run("research.verify_loops", "--character", config, "--out", out/"motion", "--published", assets)
+        run("research.guildhall.staff.pose_check", "--character", config, "--out", out/"motion")
+    elif stage == "publish":
+        public.mkdir(exist_ok=True, parents=True)
+        for filename in PUBLIC:
+            shutil.copyfile(assets/filename, public/filename)
+        run("research.verify_character", "--character", config, "--out", out/"idle", "--published", public,
+            "--json", out/"published-check.json")
+        run("research.verify_loops", "--character", config, "--out", out/"motion", "--published", public)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=("still", "motion", "publish"))
+    parser.add_argument("work", type=Path)
+    parser.add_argument("--ids", nargs="+", choices=RESIDENTS, default=RESIDENTS)
+    args = parser.parse_args()
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        jobs = [executor.submit(build, name, args.stage, args.work) for name in args.ids]
+        for job in jobs:
+            job.result()

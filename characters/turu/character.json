@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "model": {
+    "materials": "materials.npz",
+    "part_ids": "part_ids.npz",
+    "origin_xyz": [-16, -7, 0],
+    "shape_zyx": [72, 40, 64],
+    "voxel_size_xyz": [0.5, 0.5, 0.5],
+    "palette": [
+      {
+        "name": "skin",
+        "group": "skin",
+        "shadow": "bd8968",
+        "base": "e7b58e",
+        "light": "f8d2a5"
+      },
+      {
+        "name": "eye",
+        "group": "eye",
+        "shadow": "29232b",
+        "base": "363036",
+        "light": "4a3d3e"
+      },
+      {
+        "name": "mouth",
+        "group": "mouth",
+        "shadow": "884f48",
+        "base": "a76454",
+        "light": "c7866c"
+      },
+      {
+        "name": "boots",
+        "group": "boots",
+        "shadow": "3c3333",
+        "base": "5e493e",
+        "light": "84684e"
+      },
+      {
+        "name": "leather",
+        "group": "leather",
+        "shadow": "504034",
+        "base": "806043",
+        "light": "a48256"
+      },
+      {
+        "name": "hair",
+        "group": "hair",
+        "shadow": "79777b",
+        "base": "ada59e",
+        "light": "d2cabe"
+      },
+      {
+        "name": "scarf",
+        "group": "kerchief",
+        "shadow": "86343d",
+        "base": "b54543",
+        "light": "d96154"
+      },
+      {
+        "name": "selvedge",
+        "group": "kerchief",
+        "shadow": "70333e",
+        "base": "963b40",
+        "light": "b65148"
+      },
+      {
+        "name": "coat",
+        "group": "coat",
+        "shadow": "323e5b",
+        "base": "495d80",
+        "light": "6a80a0"
+      },
+      {
+        "name": "collar",
+        "group": "coat",
+        "shadow": "536887",
+        "base": "748ba4",
+        "light": "9cafba"
+      },
+      {
+        "name": "apron",
+        "group": "apron",
+        "shadow": "bbaa91",
+        "base": "e2d4b8",
+        "light": "f6e9cf"
+      },
+      {
+        "name": "tie",
+        "group": "apron",
+        "shadow": "a19986",
+        "base": "cbbca3",
+        "light": "e3d8bd"
+      }
+    ]
+  },
+  "rig": {
+    "parts": ["head", "chest", "pelvis", "thigh_R", "shin_R", "boot_R", "upper_R", "fore_R", "hand_R", "thigh_L", "shin_L", "boot_L", "upper_L", "fore_L", "hand_L"],
+    "rest": {
+      "pelvis": [0, 0, 12.13],
+      "chest": [0, 0, 15.95],
+      "neck": [0, 0.18, 19.31],
+      "head": [0, 0.23, 22.37],
+      "hip_R": [-1.46, 0, 11.83],
+      "knee_R": [-1.6, 0.44, 6.87],
+      "ankle_R": [-1.74, 0.35, 1.61],
+      "toe_R": [-1.74, 1.2, 0],
+      "shoulder_R": [-3.05, 0, 18.37],
+      "elbow_R": [-3.84, 0.69, 14.54],
+      "hand_R": [-2.07, 2.75, 12.75],
+      "hip_L": [1.46, 0, 11.83],
+      "knee_L": [1.6, 0.44, 6.87],
+      "ankle_L": [1.74, -0.1, 1.61],
+      "toe_L": [1.74, 0.75, 0],
+      "shoulder_L": [3.05, 0, 18.4],
+      "elbow_L": [3.81, 0.48, 14.69],
+      "hand_L": [2.22, 2.58, 12.48]
+    },
+    "attachments": {}
+  },
+  "posed_volume": {
+    "origin_xyz": [-16, -7, -2],
+    "limit_xyz": [18, 15, 36],
+    "voxel_size": 0.5
+  },
+  "view": {
+    "directions": {
+      "S": 0,
+      "SW": -45,
+      "W": -90,
+      "NW": -135,
+      "N": -180,
+      "NE": -225,
+      "E": -270,
+      "SE": -315
+    },
+    "camera": {
+      "pitch_deg": 24,
+      "pixels_per_unit": 1.5,
+      "base_pivot": [32, 57]
+    },
+    "neutral_cell": 64,
+    "render_cell": 64,
+    "neutral_rays": [46, -32, -0.18],
+    "posed_rays": [46, -32, -0.18],
+    "outline_rgb": [37, 29, 41]
+  },
+  "breathe": {
+    "clip": "../../motions/breathe.json",
+    "cell": 64,
+    "lift_scale": 0.84,
+    "lean_scale": 2.25,
+    "head_follow": 0.06
+  },
+  "measurements": {
+    "lowest_z": {},
+    "visibility": {
+      "eyes": {
+        "part": "head",
+        "materials": [2]
+      },
+      "kerchief": {
+        "part": "head",
+        "materials": [7, 8]
+      },
+      "apron": {
+        "part": "pelvis",
+        "materials": [11]
+      },
+      "back ties": {
+        "part": "pelvis",
+        "materials": [12, 11]
+      }
+    }
+  }
+}

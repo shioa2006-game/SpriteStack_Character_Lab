@@ -24,7 +24,16 @@
   const name = id => record(id)?.displayName || id;
   options(inspect, furniture.map(id=>[id,name(id)]));
   const sprites = {};
-  await Promise.all(layout.people.map(async ({id, motion}) => {
+  const compareResidents = new URLSearchParams(location.search).get("scene") === "residents";
+  const people = compareResidents
+    ? [...layout.people.filter(person => record(person.id).subtype === "npc"), ...layout.resident_comparison]
+    : layout.people;
+  if (compareResidents) {
+    byId("residents").href = "guildhall.html";
+    byId("residents").textContent = "通常の広間に戻る";
+    zoom.value = "1";
+  }
+  await Promise.all(people.map(async ({id, motion}) => {
     const loc = "assets/"+id+"/";
     const view = record(id).views.find(v=>v.id===(motion || "idle"));
     const [sheet,meta] = await Promise.all([Lab.loadImage(loc+view.sheet), json(loc+view.metadata)]);
@@ -179,7 +188,7 @@
     room.style.width=room.width*Number(zoom.value)+"px";
     ctx.fillStyle="#211e29"; ctx.fillRect(0,0,room.width,room.height);
     architecture();
-    const entities=[...layout.items,...layout.people].map(item=>({
+    const entities=[...layout.items,...people].map(item=>({
       item, depth:-(item.xy[0]+(item.sort_offset_xy?.[0]||0))*s+(item.xy[1]+(item.sort_offset_xy?.[1]||0))*c
     })).sort((l,r)=>l.depth-r.depth);
     for (const {item} of entities) {

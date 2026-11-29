@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "model_builder": "characters.kid.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../../research/guildhall/residents/source_palette.json"
+  },
+  "motions": {
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {},
+  "cells": [64],
+  "visibility": [
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": ["eye"],
+      "min_px": 2,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "cap",
+      "part": "head",
+      "materials": ["cap", "capband"],
+      "min_px": 16,
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
+    },
+    {
+      "label": "yellow jacket",
+      "part": "chest",
+      "materials": ["jacket", "edging"],
+      "min_px": 8,
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"]
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 2,
+      "stable_mask": true
+    },
+    {
+      "feature": "cap",
+      "rows": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "min_px": 16,
+      "stable_mask": true
+    },
+    {
+      "feature": "yellow jacket",
+      "rows": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "min_px": 8
+    }
+  ],
+  "published": "../../docs/assets/kid"
+}

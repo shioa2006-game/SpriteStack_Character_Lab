@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "model": {
+    "materials": "materials.npz",
+    "part_ids": "part_ids.npz",
+    "origin_xyz": [-16, -7, 0],
+    "shape_zyx": [72, 40, 64],
+    "voxel_size_xyz": [0.5, 0.5, 0.5],
+    "palette": [
+      {
+        "name": "skin",
+        "group": "skin",
+        "shadow": "bd8968",
+        "base": "e7b58e",
+        "light": "f8d2a5"
+      },
+      {
+        "name": "eye",
+        "group": "eye",
+        "shadow": "29232b",
+        "base": "363036",
+        "light": "4a3d3e"
+      },
+      {
+        "name": "mouth",
+        "group": "mouth",
+        "shadow": "884f48",
+        "base": "a76454",
+        "light": "c7866c"
+      },
+      {
+        "name": "boots",
+        "group": "boots",
+        "shadow": "3c3333",
+        "base": "5e493e",
+        "light": "84684e"
+      },
+      {
+        "name": "leather",
+        "group": "leather",
+        "shadow": "504034",
+        "base": "806043",
+        "light": "a48256"
+      },
+      {
+        "name": "hair",
+        "group": "hair",
+        "shadow": "885030",
+        "base": "b77840",
+        "light": "dc9757"
+      },
+      {
+        "name": "cap",
+        "group": "hat",
+        "shadow": "953c39",
+        "base": "cb5442",
+        "light": "e97b56"
+      },
+      {
+        "name": "capband",
+        "group": "hat",
+        "shadow": "70353a",
+        "base": "9f413a",
+        "light": "bf5745"
+      },
+      {
+        "name": "jacket",
+        "group": "jacket",
+        "shadow": "b68a38",
+        "base": "e4b951",
+        "light": "f6d779"
+      },
+      {
+        "name": "edging",
+        "group": "jacket",
+        "shadow": "956a38",
+        "base": "bc8d42",
+        "light": "d4ac61"
+      },
+      {
+        "name": "trousers",
+        "group": "trousers",
+        "shadow": "354d79",
+        "base": "506e9d",
+        "light": "7896ba"
+      }
+    ]
+  },
+  "rig": {
+    "parts": ["head", "chest", "pelvis", "thigh_R", "shin_R", "boot_R", "upper_R", "fore_R", "hand_R", "thigh_L", "shin_L", "boot_L", "upper_L", "fore_L", "hand_L"],
+    "rest": {
+      "pelvis": [0, 0, 7.5],
+      "chest": [0, 0, 10.85],
+      "neck": [0, 0.18, 13.5],
+      "head": [0, 0.23, 16.2],
+      "hip_R": [-1.15, 0, 7.2],
+      "knee_R": [-1.29, 0.44, 4.25],
+      "ankle_R": [-1.35, 0.35, 1.25],
+      "toe_R": [-1.35, 1.2, 0],
+      "shoulder_R": [-2.29, 0, 12.72],
+      "elbow_R": [-2.95, 0.2, 10.2],
+      "hand_R": [-3.1, 0.84, 8.12],
+      "hip_L": [1.15, 0, 7.2],
+      "knee_L": [1.29, 0.44, 4.25],
+      "ankle_L": [1.35, -0.1, 1.25],
+      "toe_L": [1.35, 0.75, 0],
+      "shoulder_L": [2.29, 0, 12.75],
+      "elbow_L": [3.05, 0.14, 10.23],
+      "hand_L": [3.13, 0.68, 8.22]
+    },
+    "attachments": {}
+  },
+  "posed_volume": {
+    "origin_xyz": [-16, -7, -2],
+    "limit_xyz": [18, 15, 36],
+    "voxel_size": 0.5
+  },
+  "view": {
+    "directions": {
+      "S": 0,
+      "SW": -45,
+      "W": -90,
+      "NW": -135,
+      "N": -180,
+      "NE": -225,
+      "E": -270,
+      "SE": -315
+    },
+    "camera": {
+      "pitch_deg": 24,
+      "pixels_per_unit": 1.5,
+      "base_pivot": [32, 57]
+    },
+    "neutral_cell": 64,
+    "render_cell": 64,
+    "neutral_rays": [46, -32, -0.18],
+    "posed_rays": [46, -32, -0.18],
+    "outline_rgb": [37, 29, 41]
+  },
+  "breathe": {
+    "clip": "../../motions/breathe.json",
+    "cell": 64,
+    "lift_scale": 0.85,
+    "lean_scale": 3.25,
+    "head_follow": 0.06
+  },
+  "measurements": {
+    "lowest_z": {},
+    "visibility": {
+      "eyes": {
+        "part": "head",
+        "materials": [2]
+      },
+      "cap": {
+        "part": "head",
+        "materials": [7, 8]
+      },
+      "yellow jacket": {
+        "part": "chest",
+        "materials": [9, 10]
+      }
+    }
+  }
+}

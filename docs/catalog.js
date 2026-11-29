@@ -10,11 +10,11 @@ const AssetCatalog = (() => {
   const walkGif = { ...walk, gif: "walk.gif" };
   const attack = { id: "attack", label: "攻撃", sheet: "attack.png", metadata: "attack.json", gif: "attack.gif", previewLoop: true };
   const partyAttack = { ...attack, next: "breathe" };
-  const guildStaff = (id, displayName, role, description) => ({
-    id, name: id.toUpperCase(), displayName, role, description, type: "character", subtype: "npc",
+  const guildNpc = (id, displayName, role, description, study = "staff", name = id.toUpperCase()) => ({
+    id, name, displayName, role, description, type: "character", subtype: "npc",
     projects: ["guildward"], status: "published", directory: "assets/" + id + "/",
     thumbnail: "idle.png", directions: compass, views: [{ ...still, gif: "idle.gif" }, breathe],
-    source: "characters/" + id + "/build_model.py", records: [["造形・待機・広間での検証", "research/guildhall/staff/README.md"]],
+    source: "characters/" + id + "/build_model.py", records: [["造形・待機・広間での検証", "research/guildhall/"+study+"/README.md"]],
   });
   const objectState = (id, label) => ({ id, label, state: true, sheet: id + ".png",
     metadata: id === "idle" ? "metadata.json" : id + ".json", gif: id + ".gif" });
@@ -107,9 +107,14 @@ const AssetCatalog = (() => {
         partyPreview: "preview.js", source: "characters/nagi/build_model.py",
         records: [["造形・あおぐ・雪原での検証", "research/adventurers/nagi/README.md"]],
       },
-      guildStaff("mimoza", "ミモザ", "ギルドの受付", "蜂蜜色のボブに白い花。腰の前で両手を重ね、微笑んで来訪者を迎える。"),
-      guildStaff("dora", "ドーラ", "ギルドマスター", "斜めに流した赤銅の短髪と右目の眼帯。左脇に革の依頼帳を抱え、腰に右手を置いて報告を聞く。"),
-      guildStaff("tonbo", "トンボ", "ギルドの鍛冶屋", "胸まで垂れた黒ひげを真鍮で束ねた鍛冶屋。右手の角槌を腿の横に下げ、来訪者を見ている。"),
+      guildNpc("mimoza", "ミモザ", "ギルドの受付", "蜂蜜色のボブに白い花。腰の前で両手を重ね、微笑んで来訪者を迎える。"),
+      guildNpc("dora", "ドーラ", "ギルドマスター", "斜めに流した赤銅の短髪と右目の眼帯。左脇に革の依頼帳を抱え、腰に右手を置いて報告を聞く。"),
+      guildNpc("tonbo", "トンボ", "ギルドの鍛冶屋", "胸まで垂れた黒ひげを真鍮で束ねた鍛冶屋。右手の角槌を腿の横に下げ、来訪者を見ている。"),
+      guildNpc("hans", "ハンス", "畑の人", "ひらいた麦わら帽子の下で目を細め、緑の仕事着で畑からの帰りを待つ。", "residents"),
+      guildNpc("kid", "ペック", "町の子", "赤い帽子をかぶり、山吹色の上着から短い手をのぞかせて大人を見上げる。", "residents", "PECK"),
+      guildNpc("miner", "ボロ", "鉱夫代表", "丸い黄の作業帽に鉄灰色の縁。厚い前腕を下ろし、重い靴を開いて立つ。", "residents", "BORO"),
+      guildNpc("elder", "ヨシノ", "川辺の村の長", "銀灰の髪をうなじに集め、紫の長衣の外へ右手の木杖をつく。", "residents", "YOSHINO"),
+      guildNpc("turu", "ツル", "峠の茶屋のおかみ", "赤い手ぬぐいを後ろで結び、藍の仕事着に生成りの前掛けを重ねて客を迎える。", "residents", "TSURU"),
       {
         id: "maren", name: "MAREN", displayName: "マレン", role: "青髪の剣士",
         type: "character", subtype: "humanoid", projects: [],

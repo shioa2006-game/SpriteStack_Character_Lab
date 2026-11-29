@@ -1,0 +1,48 @@
+{
+  "materials": {
+    "skin": {
+      "method": "adjusted",
+      "source": "s"
+    },
+    "eye": {
+      "method": "adjusted",
+      "source": "e"
+    },
+    "mouth": {
+      "method": "adjusted",
+      "source": "@"
+    },
+    "boots": {
+      "method": "adjusted",
+      "source": "B"
+    },
+    "leather": {
+      "method": "adjusted",
+      "source": "b"
+    },
+    "hair": {
+      "method": "adjusted",
+      "source": "h"
+    },
+    "cap": {
+      "method": "adjusted",
+      "source": "r"
+    },
+    "capband": {
+      "method": "adjusted",
+      "source": "R"
+    },
+    "jacket": {
+      "method": "adjusted",
+      "source": "u"
+    },
+    "edging": {
+      "method": "adjusted",
+      "source": "U"
+    },
+    "trousers": {
+      "method": "adjusted",
+      "source": "v"
+    }
+  }
+}

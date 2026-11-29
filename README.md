@@ -17,6 +17,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 | [OBJECTS](docs/objects.html) | 荷箱・足場、第一章の仕掛け、ギルドの内装設備。各素材の8方向と状態別シート |
 | [PROJECTS](docs/projects.html) | GUILDWARDの冒険者、NPC、オブジェクト制作候補。[ギルドの広間](docs/guildhall.html)では受付ミモザ、ギルドマスターのドーラ、鍛冶屋トンボの待機を同時に再生 |
 
+畑の人ハンス、町の子ペック、鉱夫ボロ、村の長ヨシノ、茶屋のツルは GUILDWARD → NPC から個別に再生できます。[広間で職員と並べる](docs/guildhall.html?scene=residents) · [住民5人の原寸比較と再生成手順](research/guildhall/residents/README.md)
+
 [屋外の道と建物](docs/outdoor-study.html?scene=road)では戸口と仲間、[第二章の雪原と仕掛け](docs/outdoor-study.html?scene=snow)では橋の切り替えと風車の回転を比較できます。[10種の原型・寸法・再生成](research/chapter2/README.md)
 
 HTMLを直接開いてもトップ・一覧・隊列は利用できます。個別ビューアはモーション別JSONを `fetch` するため、ブラウザのローカルファイル制限が適用されます。直接開いた詳細画面には素材リンク、起動コマンド、同じ素材のHTTP版へのリンクを表示します。

@@ -58,6 +58,21 @@ def verify(manifest, out):
         print(f"{direction}: {a} and {b} share a center at row {vertical_centers[a, direction]:g}")
 
     with np.load(out / "posed_part_ids.npz", allow_pickle=False) as volumes:
+        for name in quality.get("planted_parts", []):
+            part = character.parts[name]
+            attachment = character.config["rig"]["attachments"][name]
+            joints = json.loads((out/"joints.json").read_bytes())
+            rest = volumes["rest_00"] == part
+            floor = np.nonzero(rest.any(axis=(1,2)))[0][0]
+            for index in range(count):
+                posed = volumes[f"breathe_{index:02}"] == part
+                if posed[:floor].any() or not np.array_equal(rest[floor], posed[floor]):
+                    raise ValueError(f"F{index+1}: {name} changes its footprint")
+                for joint in (attachment["marker"], attachment["hand"]):
+                    if not np.allclose(joints["rest"][0][joint], joints["breathe"][index][joint],
+                                       rtol=0, atol=1e-7):
+                        raise ValueError(f"F{index+1}: {joint} moves on the planted support")
+            print(f"{name}: fixed marker, grip and ground-contact voxels in all {count} poses")
         for a, b in quality.get("contacts", []):
             for index in range(count):
                 ids = volumes[f"breathe_{index:02}"]

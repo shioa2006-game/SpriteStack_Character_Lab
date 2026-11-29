@@ -1,0 +1,52 @@
+{
+  "materials": {
+    "skin": {
+      "method": "adjusted",
+      "source": "s"
+    },
+    "eye": {
+      "method": "adjusted",
+      "source": "e"
+    },
+    "mouth": {
+      "method": "adjusted",
+      "source": "@"
+    },
+    "boots": {
+      "method": "adjusted",
+      "source": "B"
+    },
+    "leather": {
+      "method": "adjusted",
+      "source": "b"
+    },
+    "hair": {
+      "method": "adjusted",
+      "source": "%"
+    },
+    "silver": {
+      "method": "adjusted",
+      "source": "w"
+    },
+    "robe": {
+      "method": "adjusted",
+      "source": "#"
+    },
+    "border": {
+      "method": "adjusted",
+      "source": "w"
+    },
+    "shawl": {
+      "method": "adjusted",
+      "source": "#"
+    },
+    "wood": {
+      "method": "adjusted",
+      "source": "&"
+    },
+    "ferrule": {
+      "method": "adjusted",
+      "source": "b"
+    }
+  }
+}

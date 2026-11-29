@@ -209,6 +209,14 @@ class Biped:
                 hand = "hand_" + side
                 turn = rotate(wrist["axis"], key["lift"] * wrist["degrees_per_lift"])
                 transforms[hand] = about(upper[0] @ turn, self.rest[hand], joints[hand])
+            # A grounded support fixes the grip in world space. Let the elbow
+            # absorb the shoulder motion using the same two-link solver as walking.
+            for side in self.config[mode].get("planted_hands", []):
+                hand, elbow, shoulder = (joint + "_" + side for joint in ("hand", "elbow", "shoulder"))
+                self._arm(side, joints[shoulder], self.rest[hand], np.eye(3),
+                          self.rest[elbow] - self.rest[shoulder], joints, transforms)
+                if not np.allclose(joints[hand], self.rest[hand], atol=1e-7, rtol=0):
+                    raise ValueError(f"breathe: planted {hand} is beyond the arm's reach")
         elif mode == "attack":
             key = self.motions[mode]["keys"][index]
             if key:
