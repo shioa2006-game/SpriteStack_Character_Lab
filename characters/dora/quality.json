@@ -29,9 +29,16 @@
     {
       "label": "patch",
       "part": "head",
-      "materials": ["patch"],
+      "materials": ["patch", "strap"],
       "min_px": 9,
       "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "eye cover",
+      "part": "head",
+      "materials": ["patch"],
+      "min_px": 12,
+      "directions": ["S"]
     },
     {
       "label": "brow",
@@ -96,6 +103,12 @@
       "stable_mask": true
     },
     {
+      "feature": "eye cover",
+      "rows": ["S"],
+      "min_px": 12,
+      "stable_mask": true
+    },
+    {
       "feature": "brow",
       "rows": ["S", "SW", "SE"],
       "min_px": 2,
@@ -131,5 +144,8 @@
   "loop_ground": {
     "ledger floor": 13
   },
+  "level_features": [
+    {"row": "S", "features": ["eye cover", "eye"]}
+  ],
   "published": "../../docs/assets/dora"
 }

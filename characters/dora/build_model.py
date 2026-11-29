@@ -63,11 +63,6 @@ def head(v):
         ((2.39,.21,2.28),(2.54,-1.58,2.21),(1.61,-3.20,-.12))]:
         bar(h,start,mid,.67,"glint","head",.72)
         bar(h,mid,end,.72,"copper","head",.40)
-    # Diagonal strap crosses the brow and returns under the copper hair at the nape.
-    h.path([(-2.79,.78,-.18),(-1.4,2.30,.61),(-.41,2.72,1.00),
-            (1.65,2.03,2.20),(2.53,.70,2.32),(2.56,-.85,1.83)],.34,"patch","head")
-    ell(h,(-1.32,2.53,.52),(1.26,.66,1.06),"patch","head",2.45)
-    bar(h,(-1.86,2.73,.54),(-2.80,2.16,.26),.40,"patch","head",.35)
     for sign in (-1,1):
         ell(h,(sign*2.83,.12,-.72),(.53,.65,.77),"skin","head")
         ell(h,(sign*2.96,.30,-1.58),(.47,.41,.64),"gold","head")
@@ -77,9 +72,19 @@ def head(v):
     bar(h,(-2.70,1.76,1.54),(-3.51,1.64,-.36),.86,"copper","head",.82)
     bar(h,(-3.51,1.64,-.36),(-2.78,2.02,-2.13),.82,"copper","head",.45)
     bar(h,(-3.20,1.84,.94),(-3.65,1.96,-.23),.43,"glint","head",.31)
-    # The exposed strap passes over the temple before it disappears under the curl.
-    h.path([(-1.88,2.86,.50),(-2.70,2.49,.38),(-3.35,2.19,.49),
-            (-3.52,1.78,.62),(-3.60,1.23,.15),(-3.30,.94,.66)],.43,"patch","head")
+    # The band meets the upper corners of the pad and disappears into the hair.
+    h.path([(-.82,2.84,1.27),(-.24,2.74,1.92),(.65,2.76,2.60),
+            (1.75,2.12,3.34),(2.53,.70,3.38),(2.56,-.85,1.95)],.30,"strap","head")
+    h.path([(-1.87,2.69,1.18),(-2.72,2.92,1.07),(-3.48,2.23,.96),
+            (-3.64,1.53,.84),(-3.54,1.18,.52),(-3.30,.94,.66),
+            (-3.24,.95,1.23)],.39,"strap","head")
+
+    # The pad curves around the socket, with a broad top and a tapered lower edge.
+    u, rise = x + 1.15, z - .48
+    width = 1.18 + .13 * np.clip(rise, -1, 1)
+    seat = 2.68 + .24*u
+    pad = (abs(u/width)**2.3 + abs(rise/1.26)**2.3 + abs((y-seat)/.65)**2.3 <= 1)
+    h.paint(pad, "patch", "head")
 
 
 def order_book(v):

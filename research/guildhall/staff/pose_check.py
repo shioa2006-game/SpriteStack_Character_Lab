@@ -22,6 +22,7 @@ def verify(manifest, out):
         pixels = np.asarray(sheet.convert("RGB"))
         parts = np.asarray(ids)
 
+    vertical_centers = {}
     for check in quality["loop_visibility"]:
         if not check.get("stable_mask"):
             continue
@@ -40,7 +41,21 @@ def verify(manifest, out):
                 raise ValueError(f"{direction}: missing {feature}")
             if any(not np.array_equal(frames[0], frame) for frame in frames[1:]):
                 raise ValueError(f"{direction}: {feature} moves or blinks")
+            ys = np.nonzero(frames[0])[0]
+            vertical_centers[feature, direction] = (ys.min() + ys.max()) / 2
+            if direction in check.get("mirror_rows", []):
+                pixels_yx = set(zip(*np.nonzero(frames[0])))
+                axis = layout["anchor"][0]
+                if pixels_yx != {(y, 2*axis - 1 - x) for y, x in pixels_yx}:
+                    raise ValueError(f"{direction}: unequal left/right {feature}")
         print(f"{feature}: stable in {' / '.join(check['rows'])}")
+
+    for pair in quality.get("level_features", []):
+        a, b = pair["features"]
+        direction = pair["row"]
+        if vertical_centers[a, direction] != vertical_centers[b, direction]:
+            raise ValueError(f"{direction}: {a} and {b} are at different heights")
+        print(f"{direction}: {a} and {b} share a center at row {vertical_centers[a, direction]:g}")
 
     with np.load(out / "posed_part_ids.npz", allow_pickle=False) as volumes:
         for a, b in quality.get("contacts", []):

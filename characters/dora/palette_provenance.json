@@ -43,7 +43,7 @@
     "patch": {
       "source": "patch",
       "method": "adjusted",
-      "note": "Single black eyepatch and strap."
+      "note": "Near-black leather over the right eye, with a soft highlight on its rounded face."
     },
     "eye": {
       "source": "patch",
@@ -74,6 +74,11 @@
       "source": "skin",
       "method": "adjusted",
       "note": "A warm line with the left corner slightly raised."
+    },
+    "strap": {
+      "source": "patch",
+      "method": "adjusted",
+      "note": "Worn leather strap, lighter than the eye cover where it crosses the copper hair."
     }
   }
 }

@@ -54,6 +54,7 @@
       "feature": "eyes",
       "rows": ["S", "SW", "SE"],
       "min_px": 5,
+      "mirror_rows": ["S"],
       "stable_mask": true
     },
     {

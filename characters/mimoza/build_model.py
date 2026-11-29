@@ -43,13 +43,32 @@ def welcoming_face(v):
 
     # The crown opens into two curtains from a part above her left brow.
     # Leave the forehead and both cheeks in front of the side locks.
-    cap = head.oval((0, -.32, .15), (3.93, 3.06, 3.92), 2.28)
+    # The hair falls below the jaw at the nape. Its crown curves up from
+    # the fringe, then narrows into the undercurl between the shoulders.
+    rear = np.clip((.9 - y) / 2.55, 0, 1)
+    width = 3.93 - .56 * rear
+    height = 3.92 + 1.43 * rear
+    middle = .15 - .60 * rear
+    cap = ((abs(x) / width) ** 2.1 + (abs(y + .40) / 3.40) ** 2.1
+           + (abs(z - middle) / height) ** 2.1 <= 1)
+    cap |= head.oval((0, .81, 2.10), (2.88, 2.15, 3.52), 1.80)
     fringe = 3.05 - .61 * abs(x - .45)
     behind = (y < .58) | ((abs(x) > 2.80) & (y < 1.62))
-    head.paint(cap & (behind | (z > fringe)), "honey", "head")
+    hair = cap & (behind | (z > fringe))
+    head.paint(hair, "honey", "head")
+    # Sweep the outer locks in towards the nape. The darker ends describe
+    # the turn under the jaw when the face is hidden.
+    sweep = np.arctan2(x, -y - .40) - .075 * z
+    undercurl = z < -2.58 + .46 * np.cos(3 * sweep)
+    head.paint(hair & (y < .35) & undercurl, "umber lock", "head")
+    gleam = (abs(sweep + .46 + .15 * np.cos(z)) < .33) & (z > -.62) & (z < 3.75)
+    head.paint(hair & (y < -.55) & gleam, "straw", "head")
+    lock_edge = (abs(sweep - .56 - .09 * z) < .20) & (z < .88)
+    head.paint(hair & (y < -.70) & lock_edge, "umber lock", "head")
     for sign in (-1, 1):
-        head.path([(.4, .35, 3.66), (sign*1.86, 1.45, 3.08),
-                   (sign*3.14, 1.65, 1.78)], .54, "straw", "head")
+        head.path([(.32, .98, 4.92), (sign*1.25, 1.77, 3.65),
+                   (sign*2.39, 2.05, 2.75), (sign*3.14, 1.65, 1.78)],
+                  .49, "straw", "head")
         bar(head, (sign*3.12, 1.48, 1.82), (sign*3.63, .99, -.80),
             .86, "honey", "head", .93)
         bar(head, (sign*3.63, .99, -.80), (sign*2.94, 1.02, -2.86),
@@ -60,12 +79,10 @@ def welcoming_face(v):
             .75, "honey", "head", .52)
         bar(head, (sign*3.46, .48, -.80), (sign*3.0, .70, -2.95),
             .48, "straw", "head", .36)
-        bar(head, (sign*1.48, -2.61, 2.12), (sign*2.26, -2.36, -1.81),
-            .44, "straw", "head", .33)
 
         # Each eye lies on a broad warm lid; the outer cheeks turn into profile.
         ell(head, (sign*1.44, 2.75, .64), (.85, .44, .61), "ivory", "head")
-        ell(head, (sign*1.40, 3.12, .62), (.63, .43, .75), "eye", "head", 2.5)
+        ell(head, (sign*1.25, 3.11, .65), (.81, .46, .81), "eye", "head", 3)
         bar(head, (sign*.94, 2.70, 1.65), (sign*1.88, 2.44, 1.78),
             .25, "honey", "head", .22)
         ell(head, (sign*2.13, 2.51, -.54), (.59, .30, .36), "rose", "head")

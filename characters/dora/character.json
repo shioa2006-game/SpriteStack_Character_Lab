@@ -66,9 +66,9 @@
       {
         "name": "patch",
         "group": "patch",
-        "shadow": "211e26",
-        "base": "332c30",
-        "light": "484046"
+        "shadow": "19181e",
+        "base": "27252c",
+        "light": "343238"
       },
       {
         "name": "eye",
@@ -111,6 +111,13 @@
         "shadow": "874e43",
         "base": "a36352",
         "light": "bf8069"
+      },
+      {
+        "name": "strap",
+        "group": "patch",
+        "shadow": "33282b",
+        "base": "46383a",
+        "light": "574649"
       }
     ]
   },
@@ -188,6 +195,10 @@
         "materials": [10]
       },
       "patch": {
+        "part": "head",
+        "materials": [9, 16]
+      },
+      "eye cover": {
         "part": "head",
         "materials": [9]
       },
