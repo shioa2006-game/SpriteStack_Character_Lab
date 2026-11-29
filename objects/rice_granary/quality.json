@@ -1,15 +1,9 @@
 {
   "minimum_margin_px": 2,
   "visible": [
-    {
-      "state": "idle",
-      "material": "straw",
-      "directions": [
-        "S",
-        "SW",
-        "SE"
-      ],
-      "min_pixels": 10
-    }
+    {"state": "idle", "material": "rice_straw", "directions": ["S", "SW", "SE"], "min_pixels": 80},
+    {"state": "sacks2", "material": "rice_straw", "directions": ["S", "SW", "SE"], "min_pixels": 50},
+    {"state": "sacks1", "material": "rice_straw", "directions": ["S", "SW", "SE"], "min_pixels": 24},
+    {"state": "idle", "material": "interior", "directions": ["S", "SW", "SE"], "min_pixels": 30}
   ]
 }

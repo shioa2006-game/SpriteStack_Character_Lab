@@ -15,10 +15,16 @@
     "oak": ["544033", "936447", "bf8a59"],
     "thatch": ["615039", "9c774b", "c09859"],
     "straw": ["8f7249", "cba86a", "efd39a"],
-    "iron": ["353744", "56626a", "9aa9aa"]
+    "iron": ["353744", "56626a", "9aa9aa"],
+    "rice_straw": ["977446", "dabb76", "f4dfa6"],
+    "cord": ["604932", "88653e", "ae8754"],
+    "interior": ["34292e", "463332", "5f443a"]
   },
   "geometry": {
     "rest_dimensions_xyz": [28.0, 23.0, 51.0],
+    "deck_size_xy": [24, 21],
+    "post_spacing_xy": [19, 15],
+    "deck_top_z": 11.5,
     "anchor_model_xyz": [0, 0, 0],
     "front_xyz": [0, 1, 0],
     "floor_z": 0,
@@ -37,8 +43,8 @@
         "walk_blocking": true,
         "points_xyz": {
           "origin": [0, 0, 0],
-          "door": [-2.5, 6.5, 8.5],
-          "threshold": [-3, 8.5, 0],
+          "door": [-4.5, 3.5, 11.5],
+          "threshold": [-4.5, 11.5, 0],
           "approach": [0, 14, 0]
         }
       }
@@ -54,8 +60,8 @@
         "walk_blocking": true,
         "points_xyz": {
           "origin": [0, 0, 0],
-          "door": [-2.5, 6.5, 8.5],
-          "threshold": [-3, 8.5, 0],
+          "door": [-4.5, 3.5, 11.5],
+          "threshold": [-4.5, 11.5, 0],
           "approach": [0, 14, 0]
         }
       }
@@ -71,8 +77,8 @@
         "walk_blocking": true,
         "points_xyz": {
           "origin": [0, 0, 0],
-          "door": [-2.5, 6.5, 8.5],
-          "threshold": [-3, 8.5, 0],
+          "door": [-4.5, 3.5, 11.5],
+          "threshold": [-4.5, 11.5, 0],
           "approach": [0, 14, 0]
         }
       }
@@ -88,8 +94,8 @@
         "walk_blocking": true,
         "points_xyz": {
           "origin": [0, 0, 0],
-          "door": [-2.5, 6.5, 8.5],
-          "threshold": [-3, 8.5, 0],
+          "door": [-4.5, 3.5, 11.5],
+          "threshold": [-4.5, 11.5, 0],
           "approach": [0, 14, 0]
         }
       }
