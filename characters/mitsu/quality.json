@@ -8,6 +8,9 @@
   "motions": {
     "breathe": {
       "clip": "../../motions/breathe.json"
+    },
+    "walk": {
+      "clip": "../../motions/walk.json"
     }
   },
   "items": {},
@@ -108,5 +111,18 @@
       "min_px": 8
     }
   ],
-  "published": "../../docs/assets/mitsu"
+  "published": "../../docs/assets/mitsu",
+  "walk": {
+    "arm_swing": "contralateral",
+    "visibility_min_px": {
+      "cap": 16
+    },
+    "head": {
+      "features": [
+        "eye",
+        "cap"
+      ],
+      "min_moving_directions": 0
+    }
+  }
 }

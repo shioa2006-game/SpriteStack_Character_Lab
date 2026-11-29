@@ -1,5 +1,6 @@
 """Rebuild the model/neutral or motion stage in a work directory; publish only on request."""
 import argparse
+import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import shutil
@@ -37,13 +38,20 @@ def build(name, stage, work):
         run("research.adventurers.turntable", assets)
         run("research.verify_loops", "--character", config, "--out", out/"motion", "--published", assets)
         run("research.guildhall.staff.pose_check", "--character", config, "--out", out/"motion")
+        if "walk" in json.loads(config.read_bytes()):
+            run("research.verify_walk", "--character", config, "--out", out/"motion",
+                "--no-published", "--json", out/"walk-check.json")
     elif stage == "publish":
         public.mkdir(exist_ok=True, parents=True)
-        for filename in PUBLIC:
+        walking = "walk" in json.loads(config.read_bytes())
+        for filename in PUBLIC + (("walk.png", "walk.gif", "walk.json", "preview.js") if walking else ()):
             shutil.copyfile(assets/filename, public/filename)
         run("research.verify_character", "--character", config, "--out", out/"idle", "--published", public,
             "--json", out/"published-check.json")
         run("research.verify_loops", "--character", config, "--out", out/"motion", "--published", public)
+        if walking:
+            run("research.verify_walk", "--character", config, "--out", out/"motion",
+                "--json", out/"published-walk-check.json")
 
 
 if __name__ == "__main__":

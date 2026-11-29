@@ -18,6 +18,11 @@ const AssetCatalog = (() => {
   });
   const objectState = (id, label) => ({ id, label, state: true, sheet: id + ".png",
     metadata: id === "idle" ? "metadata.json" : id + ".json", gif: id + ".gif" });
+  const rescueNpc = (scene, ...args) => {
+    const npc = guildNpc(...args);
+    return {...npc, rescueScene: scene, partyPreview: "preview.js", views: [...npc.views, walkGif],
+      records: [...npc.records, ["救助歩行・接地の検証", "research/guildhall/rescue_walk/README.md"]]};
+  };
   const objectMotion = (id, label, next) => ({ id, label, next, sheet: id + ".png", metadata: id + ".json", gif: id + ".gif" });
   const prop = (id, name, displayName, subtype, role, description, views, record = "research/objects01/README.md") => ({
     id, name, displayName, role, type: "object", subtype, description, status: "published",
@@ -44,6 +49,7 @@ const AssetCatalog = (() => {
       fixturePreview: "chapter1.html",
       interiorPreview: "guildhall.html",
       fieldPreviews: [["屋外の道と建物","outdoor-study.html?scene=road"],["第二章の雪原と仕掛け","outdoor-study.html?scene=snow"]],
+      rescuePreviews: [["ボロとダンの歩行","party.html?scene=quarry"],["ゴヘイとミツの歩行","party.html?scene=lake"]],
     }],
     assets: [
       {
@@ -112,15 +118,15 @@ const AssetCatalog = (() => {
       guildNpc("tonbo", "トンボ", "ギルドの鍛冶屋", "胸まで垂れた黒ひげを真鍮で束ねた鍛冶屋。右手の角槌を腿の横に下げ、来訪者を見ている。"),
       guildNpc("hans", "ハンス", "畑の人", "ひらいた麦わら帽子の下で目を細め、緑の仕事着で畑からの帰りを待つ。", "residents"),
       guildNpc("kid", "ペック", "町の子", "赤い帽子をかぶり、山吹色の上着から短い手をのぞかせて大人を見上げる。", "residents", "PECK"),
-      guildNpc("miner", "ボロ", "鉱夫代表", "丸い黄の作業帽に鉄灰色の縁。厚い前腕を下ろし、重い靴を開いて立つ。", "residents", "BORO"),
+      rescueNpc("quarry", "miner", "ボロ", "鉱夫代表", "丸い黄の作業帽に鉄灰色の縁。厚い前腕を下ろし、重い靴を開いて立つ。", "residents", "BORO"),
       guildNpc("elder", "ヨシノ", "川辺の村の長", "銀灰の髪をうなじに集め、紫の長衣の外へ右手の木杖をつく。", "residents", "YOSHINO"),
       guildNpc("turu", "ツル", "峠の茶屋のおかみ", "赤い手ぬぐいを後ろで結び、藍の仕事着に生成りの前掛けを重ねて客を迎える。", "residents", "TSURU"),
-      guildNpc("fisher", "ゴヘイ", "鏡の湖の漁師", "紺の広いつばの下から湖を見渡す。生成りの仕事着と茶のズボンを着たミツの父。", "chapter2_residents", "GOHEI"),
-      guildNpc("mitsu", "ミツ", "漁師の子", "父とそろいの紺の帽子をかぶり、橙の上着から顔を上げる。", "chapter2_residents"),
+      rescueNpc("lake", "fisher", "ゴヘイ", "鏡の湖の漁師", "紺の広いつばの下から湖を見渡す。生成りの仕事着と茶のズボンを着たミツの父。", "chapter2_residents", "GOHEI"),
+      rescueNpc("lake", "mitsu", "ミツ", "漁師の子", "父とそろいの紺の帽子をかぶり、橙の上着から顔を上げる。", "chapter2_residents"),
       guildNpc("hiba", "ヒバ", "風守りの里の長", "山吹の肩掛けを藍の長衣に重ね、右手の木杖をつくナギの祖母。", "chapter2_residents"),
       guildNpc("otane", "オタネ", "漁師の女房", "くすんだ紫の手ぬぐいに青灰の仕事着。前掛けの前で手を休め、湖から帰る家族を迎える。", "chapter2_residents"),
       guildNpc("hanzo", "ハンゾウ", "関所の番頭", "短いひげに灰褐色の合わせ上着。太い腕を下ろし、関所で旅人を待つ。", "chapter2_residents"),
-      guildNpc("dan", "ダン", "石切り場の鉱夫", "ボロと同じ黄色い作業帽と灰色の仕事着で石切り場に立つ。", "chapter2_residents"),
+      rescueNpc("quarry", "dan", "ダン", "石切り場の鉱夫", "ボロと同じ黄色い作業帽と灰色の仕事着で石切り場に立つ。", "chapter2_residents"),
       {
         id: "maren", name: "MAREN", displayName: "マレン", role: "青髪の剣士",
         type: "character", subtype: "humanoid", projects: [],

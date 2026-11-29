@@ -10,7 +10,10 @@ const scrub = document.querySelector("#scrub");
 const state = document.querySelector("#view-state");
 const project = Lab.queryId ? AssetCatalog.projects.find(p => p.id === Lab.queryId)
   : AssetCatalog.projects.find(p => p.party === "party.html");
-const roster = project ? Lab.members(project).filter(a => a.type === "character" && a.subtype === "adventurer" && a.partyPreview) : [];
+const scene = new URLSearchParams(location.search).get("scene");
+const rescue = ["quarry", "lake"].includes(scene);
+const roster = project ? Lab.members(project).filter(a => a.partyPreview &&
+  (rescue ? a.rescueScene === scene : a.subtype === "adventurer")) : [];
 if (project) {
   const back = document.querySelector("#project-back");
   back.href = Lab.projectUrl(project);
@@ -28,10 +31,23 @@ const directions = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"];
 const east = {S: 0, SW: -Math.SQRT1_2, W: -1, NW: -Math.SQRT1_2, N: 0, NE: Math.SQRT1_2, E: 1, SE: Math.SQRT1_2};
 const south = {S: 1, SW: Math.SQRT1_2, W: 0, NW: -Math.SQRT1_2, N: -1, NE: -Math.SQRT1_2, E: 0, SE: Math.SQRT1_2};
 let actors = [];
-let member = "all", dir = "S", motion = "breathe", playing = true;
+let member = "all", dir = rescue ? (scene === "quarry" ? "SE" : "W") : "S", motion = "breathe", playing = true;
 let time = 0, previous = null, lastDraw = "";
 if (matchMedia("(max-width: 680px)").matches) {
   zoom.value = matchMedia("(max-width: 460px)").matches ? "1" : "2";
+}
+if (rescue) {
+  const title = scene === "quarry" ? "石切り場のボロとダン" : "鏡の湖のゴヘイとミツ";
+  document.title = title + " | SpriteStack Asset Lab";
+  document.querySelector(".intro h1").textContent = title;
+  document.querySelector(".intro p").textContent = scene === "quarry"
+    ? "異なる方向から荷馬車へ向かう2人の歩行" : "同じ道を渡る父子の歩幅を比較";
+  document.querySelector("#party-label").textContent = "救助する住民";
+  field.setAttribute("aria-label", title + "の床面歩行");
+  document.querySelector('[data-motion="attack"]').remove();
+  document.querySelector(".attack-controls").remove();
+  zoom.value = "1";
+  travel.checked = true;
 }
 
 function buttons(attribute, value) {
@@ -39,7 +55,7 @@ function buttons(attribute, value) {
     button.setAttribute("aria-pressed", String(button.dataset[attribute] === value)));
 }
 
-async function readActor(asset) {
+async function readActor(asset, index) {
   const {id, directory: folder} = asset;
   await new Promise((resolve, reject) => {
     const script = document.createElement("script");
@@ -49,14 +65,26 @@ async function readActor(asset) {
     document.head.append(script);
   });
   const rest = window.spriteStackLayouts[new URL(folder, document.baseURI).href];
-  const clips = await Promise.all(["breathe", "walk", "attack"].map(async mode => {
+  const clips = await Promise.all(Object.keys(rest.clips).map(async mode => {
     const view = asset.views.find(v => v.id === mode);
     return [mode, {...rest.clips[mode], sheet: await Lab.loadImage(folder + view.sheet)}];
   }));
-  const actor = {id, name: asset.displayName, camera: rest.camera,
+  const actor = {id, name: asset.displayName, camera: rest.camera, turn: scene === "quarry" ? 2*index : 0,
     clips: Object.fromEntries(clips), mode: "breathe", start: 0, startFrame: 0, stopAt: null,
     step: 0, groundX: 0, groundY: 0};
   return actor;
+}
+
+function facing(actor) {
+  return directions[(directions.indexOf(dir) + (member === "all" ? actor.turn : 0) + 8) % 8];
+}
+
+// Place a sole's local offset on the same projected floor as the sprite.
+function shiftRoot(actor, delta, sign) {
+  const d = facing(actor), [x,y] = delta;
+  const density = sign * actor.camera.pixels_per_unit;
+  actor.groundX += density*(x*south[d] + y*east[d]);
+  actor.groundY += density*(-x*east[d] + y*south[d])*Math.sin(actor.camera.pitch_deg*Math.PI/180);
 }
 
 for (const facing of directions) {
@@ -81,13 +109,17 @@ function changeMotion(value, restart = false) {
   motion = value;
   for (const actor of actors) {
     if (value === "walk") {
-      // At right heel contact, the forward foot agrees with the stagger of the neutral pose.
-      if (actor.mode !== value) begin(actor, value, actor.clips.walk.stance.R[0]);
+      // Rescue walkers enter on the right support foot; adventurers start at heel contact.
+      if (actor.mode !== value) {
+        const start = rescue && actor.clips.walk.stopping_poses.find(p => p.support === "R");
+        if (start && travel.checked) shiftRoot(actor, start.root_delta_xyz, -1);
+        begin(actor, value, start ? start.after_frame : actor.clips.walk.stance.R[0]);
+      }
       actor.stopAt = null;
       actor.brakeDelta = null;
     } else if (playing && actor.mode === "walk") {
       const walk = actor.clips.walk;
-      const stops = value === "attack" ? walk.stopping_poses : null;
+      const stops = rescue || value === "attack" ? walk.stopping_poses : null;
       const bothFeet = walk.stance.R.filter(i => walk.stance.L.includes(i));
       const phase = (time-actor.start)*walk.fps + actor.startFrame;
       let next = Math.floor(phase);
@@ -221,7 +253,7 @@ function ground(w, h, dx, dy) {
 
 function paintActor(actor, column, x, y) {
   const clip = actor.clips[actor.mode];
-  const row = clip.rows.indexOf(dir);
+  const row = clip.rows.indexOf(facing(actor));
   const [w, h] = clip.cell;
   const [ax, ay] = clip.anchor;
   ctx.fillStyle = "#52634f55";
@@ -235,9 +267,7 @@ function advance(actor, until) {
   const clip = actor.clips.walk;
   const step = Math.floor((until-actor.start)*clip.fps + 1e-8) + actor.startFrame;
   if (travel.checked) {
-    const distance = (step-actor.step)*clip.suggested_forward_per_frame_model_units*actor.camera.pixels_per_unit;
-    actor.groundX += east[dir]*distance;
-    actor.groundY += south[dir]*distance*Math.sin(actor.camera.pitch_deg*Math.PI/180);
+    shiftRoot(actor, [0,(step-actor.step)*clip.suggested_forward_per_frame_model_units], 1);
   }
   actor.step = step;
 }
@@ -258,10 +288,7 @@ function draw() {
     advance(actor, Math.min(time, lastWalk));
     if (actor.stopAt !== null && time >= actor.stopAt) {
       if (actor.brakeDelta && travel.checked) {
-        const [x,y] = actor.brakeDelta;
-        const density = actor.camera.pixels_per_unit;
-        actor.groundX += density*(x*south[dir] + y*east[dir]);
-        actor.groundY += density*(-x*east[dir] + y*south[dir])*Math.sin(actor.camera.pitch_deg*Math.PI/180);
+        shiftRoot(actor, actor.brakeDelta, 1);
       }
       begin(actor, motion, 0, actor.stopAt);
     }
@@ -275,6 +302,7 @@ function draw() {
   }
   const frames = shown.map(actor => {
     const clip = actor.clips[actor.mode];
+    if (actor.mode === "walk") return actor.step % clip.columns;
     if (actor.mode === "attack") {
       let elapsed = (time - actor.start)*1000 + 1e-6;
       for (let i=0; i<clip.columns-1; i++) {
@@ -291,7 +319,7 @@ function draw() {
   const stamp = [field.width,field.height,scale,member,dir,motion,shown.map(a=>a.mode),frames,positions].join("/");
   if (stamp === lastDraw) return;
   lastDraw = stamp;
-  scrub.max = Math.max(...shown.map(a => a.clips.attack.columns));
+  if (!rescue) scrub.max = Math.max(...shown.map(a => a.clips.attack.columns));
   const attacking = shown.filter(a => a.mode === "attack").sort((a,b) => b.clips.attack.columns-a.clips.attack.columns)[0];
   if (attacking) scrub.value = frames[shown.indexOf(attacking)]+1;
   ctx.setTransform(scale,0,0,scale,0,0);
@@ -306,7 +334,7 @@ function draw() {
   }).sort((a,b)=>a.y-b.y).forEach(p=>paintActor(p.actor,p.frame,p.x,p.y));
   document.querySelector("#frame").textContent = shown.map((a,i) => {
     const clip = a.clips[a.mode];
-    return a.name+" "+(frames[i]+1)+"/"+clip.columns+(clip.phase_names ? " "+clip.phase_names[frames[i]] : "");
+    return a.name+(rescue ? " "+facing(a) : "")+" "+(frames[i]+1)+"/"+clip.columns+(clip.phase_names ? " "+clip.phase_names[frames[i]] : "");
   }).join("  ·  ");
 }
 

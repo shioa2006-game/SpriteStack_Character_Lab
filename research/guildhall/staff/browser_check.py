@@ -12,7 +12,7 @@ DIRECTIONS = ("S", "SW", "W", "NW", "N", "NE", "E", "SE")
 
 # Sample the viewer during real playback, including the transition back to F1.
 # Reference pixels come from the public sheet, sampled by an independent canvas.
-PLAYBACK = """async ({id, mode, directions}) => {
+PLAYBACK = """async ({id, mode, directions, columns = 4}) => {
     const get = id => document.getElementById(id);
     const state = mode === 'idle';
     const sheet = await Lab.loadImage('assets/'+id+'/'+mode+'.png');
@@ -40,11 +40,11 @@ PLAYBACK = """async ({id, mode, directions}) => {
                 if (!a.every((c,i)=>c===b[i])) throw Error(id+' '+mode+' '+d+' F'+(f+1));
                 seen.push(f);
             }
-            if (state || seen.length===13) break;
+            if (state || seen.length===3*columns+1) break;
             await new Promise(requestAnimationFrame);
         }
-        if (!state && (new Set(seen).size!==4 || seen.length!==13 ||
-            !seen.slice(1).every((f,i)=>f===(seen[i]+1)%4))) throw Error('loop '+id+' '+d+' '+seen);
+        if (!state && (new Set(seen).size!==columns || seen.length!==3*columns+1 ||
+            !seen.slice(1).every((f,i)=>f===(seen[i]+1)%columns))) throw Error('loop '+id+' '+d+' '+seen);
     }
 }"""
 

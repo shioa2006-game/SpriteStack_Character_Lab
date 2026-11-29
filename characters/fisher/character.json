@@ -325,5 +325,52 @@
         ]
       }
     }
+  },
+  "walk": {
+    "clip": "../../motions/walk.json",
+    "stance_note": "Advance by suggested_forward_per_frame_model_units per frame during each inclusive stance interval.",
+    "cell": 64,
+    "fps": 9,
+    "tuning": {
+      "stride_scale": 1.052631579,
+      "stance_start_y": 3.0,
+      "swing_lift_scale": 0.83,
+      "knee_pole": [
+        1.1,
+        8,
+        -0.15
+      ],
+      "root_level_offset": 0.05,
+      "root_bob_scale": 0.88,
+      "root_sway_scale": 1.0,
+      "twist_scale": 0.7,
+      "hip_yaw_scale": 0.27,
+      "torso_lean": 1.35,
+      "arm_swing_scale": {
+        "R": -0.94,
+        "L": 0.94
+      },
+      "hand_outward": 0.12,
+      "hand_lift_scale": 0.17,
+      "hand_lift": 0.16,
+      "wrist_pitch_scale": 1.25,
+      "wrist_yaw_scale": 0.16,
+      "elbow_pole": [
+        3.2,
+        -2.6,
+        -3.5
+      ],
+      "head_lateral_scale": 0.25,
+      "head_bob_scale": 0.3,
+      "head_forward_offset": 0
+    },
+    "head": {
+      "follow": [
+        0.45,
+        0.34,
+        0.8
+      ],
+      "snap": 0.5
+    }
   }
 }

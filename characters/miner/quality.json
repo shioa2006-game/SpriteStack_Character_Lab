@@ -6,6 +6,7 @@
     "samples": "../../research/guildhall/residents/source_palette.json"
   },
   "motions": {
+    "walk": {"clip": "../../motions/walk.json"},
     "breathe": {
       "clip": "../../motions/breathe.json"
     }
@@ -55,5 +56,19 @@
       "stable_mask": true
     }
   ],
-  "published": "../../docs/assets/miner"
+  "published": "../../docs/assets/miner",
+  "walk": {
+    "arm_swing": "contralateral",
+    "visibility_min_px": {
+      "helmet": 17,
+      "iron rim": 3
+    },
+    "head": {
+      "features": [
+        "eye",
+        "rim"
+      ],
+      "min_moving_directions": 0
+    }
+  }
 }

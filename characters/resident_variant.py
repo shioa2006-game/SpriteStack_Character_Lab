@@ -26,6 +26,14 @@ def variant_cli(module_path, parent, build, colors=None, rename=None, configure=
     quality["published"] = f"../../docs/assets/{folder.name}"
     if configure:
         configure(config, quality)
+    # A variant can walk even when its parent only stands and breathes.
+    # Otherwise the parent's gait is inherited along with its rig.
+    gait = folder / "rescue_walk.json"
+    if gait.exists():
+        settings = json.loads(gait.read_bytes())
+        config["walk"] = settings["walk"]
+        quality["walk"] = settings["quality"]
+        quality["motions"]["walk"] = {"clip": config["walk"]["clip"]}
     provenance = {}
     palette = config["model"]["palette"]
     colors = colors or {}

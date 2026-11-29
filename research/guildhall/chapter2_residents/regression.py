@@ -17,7 +17,8 @@ def same_arrays(left, right):
 
 
 def same_exports(left, right):
-    for filename in PUBLIC:
+    walk = ("walk.png", "walk.gif", "walk.json") if (right/"walk.json").is_file() else ()
+    for filename in PUBLIC + walk:
         if filename.endswith(".json"):
             assert json.loads((left/filename).read_bytes()) == json.loads((right/filename).read_bytes()), filename
             continue
@@ -45,7 +46,7 @@ def check_parent(key, work):
     run("research.export_loops", "--neutral", path/"idle", "--animated", path/"all", "--out", path/"assets")
     run("research.adventurers.turntable", path/"assets")
     same_exports(path/"assets", public)
-    print(key, "parent volumes and six public files match", flush=True)
+    print(key, "parent volumes and public sheets, GIFs and metadata match", flush=True)
 
 
 if __name__ == "__main__":
@@ -57,7 +58,7 @@ if __name__ == "__main__":
               for name in ("miner", "dan")]
     assert models[0] == models[1], "Bolo/Dan model manifests differ"
     same_exports(Path("docs/assets/miner"), Path("docs/assets/dan"))
-    print("Bolo/Dan match in model, rig, view, timing and all six public files", flush=True)
+    print("Bolo/Dan match in model, rig, view, timing and all published poses", flush=True)
     with ThreadPoolExecutor(max_workers=2) as pool:
         jobs = [pool.submit(check_parent, k, args.work) for k in ("hans", "kid", "elder", "turu", "tonbo", "miner")]
         for job in jobs:

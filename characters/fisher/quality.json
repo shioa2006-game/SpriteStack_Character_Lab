@@ -8,6 +8,9 @@
   "motions": {
     "breathe": {
       "clip": "../../motions/breathe.json"
+    },
+    "walk": {
+      "clip": "../../motions/walk.json"
     }
   },
   "items": {},
@@ -151,5 +154,19 @@
       "min_px": 12
     }
   ],
-  "published": "../../docs/assets/fisher"
+  "published": "../../docs/assets/fisher",
+  "walk": {
+    "arm_swing": "contralateral",
+    "visibility_min_px": {
+      "brim": 20
+    },
+    "head": {
+      "features": [
+        "eye",
+        "underbrim",
+        "cheek"
+      ],
+      "min_moving_directions": 0
+    }
+  }
 }

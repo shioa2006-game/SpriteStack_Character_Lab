@@ -72,8 +72,7 @@ def export(neutral, animated, out):
         playback = {k: layout[k] for k in keys if k in layout}
         if "contact" in layout:
             playback["stance"] = layout["contact"]["inclusive_stance_cyclic"]
-            if "attack" in meta["animations"]:
-                playback["stopping_poses"] = stopping_poses(layout, json.loads((animated / "joints.json").read_bytes()))
+            playback["stopping_poses"] = stopping_poses(layout, json.loads((animated / "joints.json").read_bytes()))
         preview["clips"][mode] = playback
     # A classic script can be loaded alongside local PNGs even when the page is opened from disk.
     (out / "preview.js").write_text(
