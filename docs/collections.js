@@ -111,6 +111,7 @@ function projectDetail(project) {
     groups.filter(([title, group]) => !["その他のキャラクター","制作候補"].includes(title) || group.length).map(([title, group]) =>
       `<section class="project-section"><div class="section-heading"><h2>${title}</h2><span class="tally">${group.length} 素材</span></div>
       ${title === "NPC" && project.rescuePreviews ? `<div class="project-links">${project.rescuePreviews.map(([label,url])=>`<a class="text-link" href="${url}">${label}</a>`).join(" ")}</div>` : ""}
+      ${title === "モンスター" && project.encounters ? `<div class="project-links">${project.encounters.map(e=>`<a class="text-link" href="party.html?scene=${e.id}">${e.title}</a>`).join(" ")}</div>` : ""}
       ${group.length ? `<div class="card-grid">${group.map(card).join("")}</div>` : '<p class="empty-line">登録素材はありません。</p>'}</section>`).join("");
 }
 

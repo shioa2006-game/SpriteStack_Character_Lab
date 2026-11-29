@@ -1,0 +1,264 @@
+{
+  "fps": 10,
+  "poses": [
+    "ready",
+    "raise bow",
+    "nock",
+    "draw",
+    "aim",
+    "loose",
+    "recoil",
+    "lower bow",
+    "ready"
+  ],
+  "durations_ms": [
+    50,
+    85,
+    80,
+    95,
+    155,
+    45,
+    75,
+    95,
+    50
+  ],
+  "events": [
+    {
+      "name": "arrow_release",
+      "frame": 5,
+      "marker": "arrow_tip",
+      "baked_projectile_frames": 0
+    }
+  ],
+  "keys": [
+    {},
+    {
+      "root": [
+        0,
+        0,
+        -0.2
+      ],
+      "yaw": 10,
+      "lean": 1,
+      "front_step": 0,
+      "front_lift": 0,
+      "hand_L": [
+        7,
+        4.7,
+        17.75
+      ],
+      "elbow_pole_L": [
+        5,
+        -1,
+        -5
+      ],
+      "aim": [
+        0.08,
+        -0.26,
+        0.96
+      ],
+      "support_delta": [
+        0.5,
+        1.1,
+        2.5
+      ],
+      "wrist_roll": -22
+    },
+    {
+      "root": [
+        0,
+        0,
+        -0.4
+      ],
+      "yaw": 27,
+      "lean": 2,
+      "front_step": 0,
+      "front_lift": 0,
+      "hand_L": [
+        5,
+        7,
+        20.75
+      ],
+      "elbow_pole_L": [
+        6,
+        1,
+        -1
+      ],
+      "aim": [
+        -0.3,
+        -0.37,
+        0.98
+      ],
+      "support_delta": [
+        4.45,
+        0.95,
+        5.28
+      ],
+      "wrist_roll": -48,
+      "nocked": true
+    },
+    {
+      "root": [
+        0,
+        0,
+        -0.4
+      ],
+      "yaw": 43,
+      "lean": 2,
+      "front_step": 0,
+      "front_lift": 0,
+      "hand_L": [
+        4,
+        9,
+        21.8
+      ],
+      "elbow_pole_L": [
+        6,
+        1,
+        -1
+      ],
+      "aim": [
+        -0.42,
+        -0.42,
+        0.99
+      ],
+      "support_delta": [
+        4.8,
+        0.4,
+        7
+      ],
+      "wrist_roll": -58,
+      "nocked": true
+    },
+    {
+      "root": [
+        0,
+        0,
+        -0.38
+      ],
+      "yaw": 52,
+      "lean": 2,
+      "front_step": 0,
+      "front_lift": 0,
+      "hand_L": [
+        4.35,
+        10.4,
+        22.65
+      ],
+      "elbow_pole_L": [
+        4,
+        -4,
+        1
+      ],
+      "aim": [
+        -0.4,
+        -0.45,
+        0.98
+      ],
+      "support_delta": [
+        3.5500000000000003,
+        -3.1,
+        7.76
+      ],
+      "wrist_roll": -62,
+      "nocked": true
+    },
+    {
+      "root": [
+        0,
+        0,
+        -0.38
+      ],
+      "yaw": 49,
+      "lean": 2,
+      "front_step": 0,
+      "front_lift": 0,
+      "hand_L": [
+        4.19,
+        10.52,
+        22.85
+      ],
+      "elbow_pole_L": [
+        4,
+        -4,
+        1
+      ],
+      "aim": [
+        -0.42,
+        -0.44,
+        0.99
+      ],
+      "support_delta": [
+        2,
+        -2.3,
+        7.68
+      ],
+      "wrist_roll": -60
+    },
+    {
+      "root": [
+        0,
+        0,
+        -0.3
+      ],
+      "yaw": 31,
+      "lean": 1,
+      "front_step": 0,
+      "front_lift": 0,
+      "hand_L": [
+        6.4,
+        8.52,
+        21.28
+      ],
+      "elbow_pole_L": [
+        6,
+        1,
+        -1
+      ],
+      "aim": [
+        -0.2,
+        -0.38,
+        0.97
+      ],
+      "support_delta": [
+        1.2,
+        -0.7,
+        4.63
+      ],
+      "wrist_roll": -43
+    },
+    {
+      "root": [
+        0,
+        0,
+        -0.14
+      ],
+      "yaw": 10,
+      "lean": 1,
+      "front_step": 0,
+      "front_lift": 0,
+      "hand_L": [
+        7.42,
+        5.32,
+        17.5
+      ],
+      "elbow_pole_L": [
+        5,
+        -1,
+        -5
+      ],
+      "aim": [
+        0.16,
+        -0.32,
+        0.91
+      ],
+      "support_delta": [
+        0.52,
+        0.35,
+        2.03
+      ],
+      "wrist_roll": -22
+    },
+    {}
+  ]
+}

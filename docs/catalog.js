@@ -10,6 +10,13 @@ const AssetCatalog = (() => {
   const walkGif = { ...walk, gif: "walk.gif" };
   const attack = { id: "attack", label: "攻撃", sheet: "attack.png", metadata: "attack.json", gif: "attack.gif", previewLoop: true };
   const partyAttack = { ...attack, next: "breathe" };
+  const fieldMonster = (id, displayName, role, description) => ({
+    id, name: id.toUpperCase(), displayName, role, description, type: "monster", subtype: "humanoid",
+    projects: ["guildward"], status: "published", directory: "assets/"+id+"/", thumbnail: "idle.png",
+    directions: compass, views: [{...still, gif:"idle.gif"}, breathe, walkGif, partyAttack],
+    partyPreview: "preview.js", source: "monsters/"+id+"/build_model.py",
+    records: [["原寸比較・動作・再生成", "research/guildward_monsters/README.md"]],
+  });
   const guildNpc = (id, displayName, role, description, study = "staff", name = id.toUpperCase()) => ({
     id, name, displayName, role, description, type: "character", subtype: "npc",
     projects: ["guildward"], status: "published", directory: "assets/" + id + "/",
@@ -50,6 +57,11 @@ const AssetCatalog = (() => {
       interiorPreview: "guildhall.html",
       fieldPreviews: [["屋外の道と建物","outdoor-study.html?scene=road"],["第二章の雪原と仕掛け","outdoor-study.html?scene=snow"]],
       rescuePreviews: [["ボロとダンの歩行","party.html?scene=quarry"],["ゴヘイとミツの歩行","party.html?scene=lake"],["ロウとキヌの歩行","party.html?scene=wolves"]],
+      encounters: [
+        {id:"pass", title:"石床の小鬼と骨の射手", members:["gard","goblin","archer"], direction:"SW"},
+        {id:"granary", title:"米倉の小鬼と盗っ人小鬼", members:["goblin","raider","goblin","raider"], direction:"W"},
+        {id:"snowfield", title:"雪面の小鬼3種", members:["goblin","raider","snowgob"], direction:"SE"},
+      ],
     }],
     assets: [
       {
@@ -187,6 +199,10 @@ const AssetCatalog = (() => {
           ["造形・検証記録", "research/IMAGE_TO_CHARACTER_05.md"],
         ],
       },
+      fieldMonster("goblin","小鬼","棍棒を持つ近接敵","緑の耳と短い脚。右手の棍棒を引き、一歩踏み込んで振り抜く。"),
+      fieldMonster("raider","盗っ人小鬼","米倉を狙う小鬼","黄土色の肌に暗い紫の上衣。小鬼の群れに交じって米倉へ向かう。"),
+      fieldMonster("snowgob","雪小鬼","雪原の小鬼","白灰色の耳、青灰色の上衣と氷色の目。雪を踏む足先は濃い灰色。"),
+      fieldMonster("archer","骨の射手","高所から狙う弓手","細い肋骨と赤い眼窩。左手の弓を上げ、右手で矢を引き絞る。"),
       {
         id: "goblin_brute", name: "GOBLIN BRUTE", displayName: "ゴブリン戦士", role: "鉄帯の棍棒",
         type: "monster", subtype: "humanoid", projects: [],

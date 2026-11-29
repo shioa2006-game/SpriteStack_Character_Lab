@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "cells": [
+    64
+  ],
+  "model_builder": "monsters.archer.build_model:build",
+  "published": "../../docs/assets/archer",
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": [
+        "S"
+      ],
+      "min_px": 2,
+      "stable_mask": true
+    }
+  ],
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../../characters/skeleton_guard/reference_palette.json"
+  },
+  "items": {
+    "off": {
+      "part": "bow",
+      "hand": "hand_L",
+      "marker": "bow_tip"
+    }
+  },
+  "continuous": [
+    {
+      "part": "bow",
+      "through": [
+        "hand_L"
+      ]
+    }
+  ],
+  "visibility": [
+    {
+      "label": "bow",
+      "part": "bow",
+      "materials": [
+        "yew",
+        "sinew"
+      ],
+      "min_px": 4,
+      "directions": "all"
+    },
+    {
+      "label": "ribs",
+      "part": "chest",
+      "materials": [
+        "rib"
+      ],
+      "min_px": 4,
+      "directions": "all"
+    },
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": [
+        "eyes"
+      ],
+      "min_px": 1,
+      "directions": [
+        "S"
+      ]
+    }
+  ],
+  "walk": {
+    "arm_swing": "contralateral",
+    "visibility_min_px": {
+      "bow": 4,
+      "ribs": 4
+    },
+    "lowest_z_at_least": {
+      "bow floor": 1
+    }
+  },
+  "attack": {
+    "feature": "bow",
+    "phase": "loose",
+    "minimum_visible_px": 8,
+    "path_materials": [
+      12
+    ],
+    "planted_feet": true,
+    "transient_visibility": [
+      {
+        "part": "arrow",
+        "phase": "aim",
+        "min_px": 2
+      }
+    ]
+  },
+  "motions": {
+    "walk": {
+      "clip": "../../motions/walk.json"
+    },
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    },
+    "attack": {
+      "clip": "shoot.json"
+    }
+  }
+}

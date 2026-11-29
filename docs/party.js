@@ -17,7 +17,10 @@ const rescueScenes = {
   wolves: ["灰色の狼のロウとキヌ", "毛皮の外套と頭巾をまとった2人の歩幅を石畳で比較", "SW"],
 };
 const rescue = Object.hasOwn(rescueScenes, scene);
-const roster = project ? Lab.members(project).filter(a => a.partyPreview &&
+const encounter = project?.encounters?.find(entry => entry.id === scene);
+let relief;
+const roster = encounter ? [...new Set(encounter.members)].map(id=>Lab.members(project).find(a=>a.id===id)) :
+  project ? Lab.members(project).filter(a => a.partyPreview &&
   (rescue ? a.rescueScene === scene : a.subtype === "adventurer")) : [];
 if (project) {
   const back = document.querySelector("#project-back");
@@ -36,10 +39,35 @@ const directions = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"];
 const east = {S: 0, SW: -Math.SQRT1_2, W: -1, NW: -Math.SQRT1_2, N: 0, NE: Math.SQRT1_2, E: 1, SE: Math.SQRT1_2};
 const south = {S: 1, SW: Math.SQRT1_2, W: 0, NW: -Math.SQRT1_2, N: -1, NE: -Math.SQRT1_2, E: 0, SE: Math.SQRT1_2};
 let actors = [];
-let member = "all", dir = rescue ? rescueScenes[scene][2] : "S", motion = "breathe", playing = true;
+let member = "all", dir = encounter?.direction || (rescue ? rescueScenes[scene][2] : "S"), motion = "breathe", playing = true;
 let time = 0, previous = null, lastDraw = "";
 if (matchMedia("(max-width: 680px)").matches) {
   zoom.value = matchMedia("(max-width: 460px)").matches ? "1" : "2";
+}
+if (encounter) {
+  document.title = encounter.title+" | SpriteStack Asset Lab";
+  document.querySelector(".intro h1").textContent = encounter.title;
+  document.querySelector(".intro p").replaceChildren();
+  for (const entry of project.encounters.filter(e=>e!==encounter)) {
+    const link = document.createElement("a");
+    link.href = "party.html?scene="+entry.id;
+    link.textContent = entry.title;
+    document.querySelector(".intro p").append(link, "　");
+  }
+  document.querySelector("#party-label").textContent = "比較する素材";
+  document.querySelector('[data-member="all"]').textContent = "全員を並べる";
+  field.setAttribute("aria-label",encounter.title);
+  zoom.value = "1";
+  travel.checked = true;
+  if (scene === "pass") {
+    const label = document.createElement("label");
+    relief = document.createElement("input");
+    relief.type = "checkbox";
+    relief.checked = true;
+    relief.onchange = () => { lastDraw = ""; };
+    label.append(relief," 高低差を表示");
+    travel.closest(".transport").prepend(label);
+  }
 }
 if (rescue) {
   const [title, description] = rescueScenes[scene];
@@ -115,7 +143,7 @@ function changeMotion(value, restart = false) {
     if (value === "walk") {
       // Rescue walkers enter on the right support foot; adventurers start at heel contact.
       if (actor.mode !== value) {
-        const start = rescue && actor.clips.walk.stopping_poses.find(p => p.support === "R");
+        const start = (rescue || encounter) && actor.clips.walk.stopping_poses?.find(p => p.support === "R");
         if (start && travel.checked) shiftRoot(actor, start.root_delta_xyz, -1);
         begin(actor, value, start ? start.after_frame : actor.clips.walk.stance.R[0]);
       }
@@ -123,7 +151,7 @@ function changeMotion(value, restart = false) {
       actor.brakeDelta = null;
     } else if (playing && actor.mode === "walk") {
       const walk = actor.clips.walk;
-      const stops = rescue || value === "attack" ? walk.stopping_poses : null;
+      const stops = rescue || encounter || value === "attack" ? walk.stopping_poses : null;
       const bothFeet = walk.stance.R.filter(i => walk.stance.L.includes(i));
       const phase = (time-actor.start)*walk.fps + actor.startFrame;
       let next = Math.floor(phase);
@@ -246,13 +274,48 @@ for (let y=0; y<96; y+=12) {
     }
   }
 }
+if (scene === "snowfield") {
+  stones.fillStyle="#d4dfe0";
+  stones.fillRect(0,0,192,96);
+  for (let i=0;i<65;i++) {
+    const x=Math.floor(random()*192), y=Math.floor(random()*96);
+    stones.fillStyle=i%2 ? "#c6d8dc" : "#e7eded";
+    stones.fillRect(x,y,2+Math.floor(random()*8),1);
+  }
+}
 const pattern = ctx.createPattern(paving, "repeat");
+let granary;
+if (scene === "granary") {
+  Lab.loadImage("assets/rice_granary/idle.png").then(image=>{granary=image;lastDraw="";});
+}
 function ground(w, h, dx, dy) {
   ctx.save();
   ctx.translate(-dx, -dy);
   ctx.fillStyle = pattern;
   ctx.fillRect(dx, dy, w+1, h+1);
   ctx.restore();
+  if (relief?.checked) {
+    // Each strip is one projected pixel higher on the stone ramp. The same
+    // world-space profile sets the feet below, including as walkers cross it.
+    for (let rise=1; rise<=14; rise++) {
+      const edge = x => h/2+25+(x-w/2+dx-20-3*rise)/1.5-rise-dy;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0,0); ctx.lineTo(w,0); ctx.lineTo(w,edge(w)); ctx.lineTo(0,edge(0));
+      ctx.closePath(); ctx.clip();
+      ctx.translate(-dx,-dy-rise);
+      ctx.fillStyle=pattern;
+      ctx.fillRect(dx,dy+rise,w+1,h+1);
+      ctx.fillStyle = rise===14 ? "#d8d6bd38" : "#46504b3d";
+      ctx.fillRect(dx,dy+rise,w+1,h+1);
+      ctx.restore();
+    }
+  }
+  if (granary) {
+    const cell = granary.height;
+    const x = wrap(w/2-85-dx,w,cell), y = wrap(h/2+5-dy,h,cell);
+    ctx.drawImage(granary,cell,0,cell,cell,Math.round(x)-56,Math.round(y)-88,cell,cell);
+  }
 }
 
 function paintActor(actor, column, x, y) {
@@ -284,7 +347,7 @@ function wrap(position, viewport, padding) {
 function draw() {
   const scale = Number(zoom.value);
   const w = field.width / scale, h = field.height / scale;
-  const shown = actors.filter(actor => member === "all" || actor.id === member);
+  const shown = member === "all" ? actors : actors.filter(a=>a.id===member).slice(0,1);
   if (!shown.length) return;
   for (const actor of actors) {
     // A shortened last step replaces the normal advance on the handoff boundary.
@@ -330,15 +393,18 @@ function draw() {
   ctx.imageSmoothingEnabled = false;
   ground(w,h,camX,camY);
   const edge = Math.min(44, w/4);
-  const spacing = Math.min(87, (w-2*edge)/Math.max(1, shown.length-1));
+  const spacing = Math.min(scene==="granary" ? 29 : 87, (w-2*edge)/Math.max(1, shown.length-1));
   shown.map((actor,i) => {
     const x = w/2 + (i-(shown.length-1)/2)*spacing + positions[i][0]-camX;
-    const y = Math.min(h-3, h/2+25) + positions[i][1]-camY;
+    const lane = scene==="granary" && member==="all" ? (i%2)*6 : 0;
+    const elevation = relief?.checked ? Math.min(14,Math.max(0,
+      (x-w/2+camX-1.5*(lane+positions[i][1])-20)/3)) : 0;
+    const y = Math.min(h-3, h/2+25) + lane + positions[i][1]-camY-elevation;
     return {actor, frame:frames[i], x:Math.round(wrap(x,w,32)), y:Math.round(wrap(y,h,64))};
   }).sort((a,b)=>a.y-b.y).forEach(p=>paintActor(p.actor,p.frame,p.x,p.y));
   document.querySelector("#frame").textContent = shown.map((a,i) => {
     const clip = a.clips[a.mode];
-    return a.name+(rescue ? " "+facing(a) : "")+" "+(frames[i]+1)+"/"+clip.columns+(clip.phase_names ? " "+clip.phase_names[frames[i]] : "");
+    return (encounter ? "" : a.name)+(rescue ? " "+facing(a) : "")+" "+(frames[i]+1)+"/"+clip.columns+(clip.phase_names ? " "+clip.phase_names[frames[i]] : "");
   }).join("  ·  ");
 }
 
@@ -350,7 +416,7 @@ function tick(now) {
 }
 document.addEventListener("visibilitychange", () => { previous = null; });
 Promise.all(roster.map(readActor)).then(result => {
-  actors = result;
+  actors = encounter ? encounter.members.map(id=>({...result.find(a=>a.id===id)})) : result;
   if (!actors.length) {
     state.textContent = "隊列に対応した冒険者は未登録です。";
     return;

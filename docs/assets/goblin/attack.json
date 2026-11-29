@@ -1,0 +1,48 @@
+{
+  "animations": {
+    "attack": {
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 8,
+      "cell": [
+        72,
+        72
+      ],
+      "anchor": [
+        36,
+        61
+      ],
+      "fps": 10,
+      "loop": false,
+      "rgba_sha256": "da20f28a18b7a1928d38faf9b8374bd58442c7b5824fb504fa86fa19741d1703",
+      "durations_ms": [
+        50,
+        65,
+        105,
+        45,
+        75,
+        70,
+        75,
+        45
+      ],
+      "phase_names": [
+        "ready",
+        "coil",
+        "pull back",
+        "swing",
+        "strike",
+        "follow through",
+        "recover",
+        "ready"
+      ]
+    }
+  }
+}

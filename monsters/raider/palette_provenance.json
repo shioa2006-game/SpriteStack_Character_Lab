@@ -1,0 +1,89 @@
+{
+  "materials": {
+    "sole": {
+      "method": "adjusted",
+      "source": "raider.A",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "skin": {
+      "method": "adjusted",
+      "source": "raider.a",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "ear lining": {
+      "method": "adjusted",
+      "source": "raider.A",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "socket": {
+      "source": "hide",
+      "method": "adjusted",
+      "note": "Recess below the brow, nostrils and the split between jaws."
+    },
+    "eyes": {
+      "method": "adjusted",
+      "source": "d",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "snout": {
+      "method": "adjusted",
+      "source": "raider.a",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "tusk": {
+      "source": "ivory",
+      "method": "extracted",
+      "note": "Sampled ivory on the paired lower canines."
+    },
+    "rag": {
+      "method": "adjusted",
+      "source": "raider.b",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "rag fold": {
+      "method": "adjusted",
+      "source": "raider.B",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "leather": {
+      "source": "leather",
+      "method": "extracted",
+      "note": "Sampled leather on the belt and arm bindings."
+    },
+    "rawhide": {
+      "source": "leather",
+      "method": "adjusted",
+      "note": "Worn rims and ties."
+    },
+    "stud": {
+      "source": "iron",
+      "method": "adjusted",
+      "note": "Raised rivets and buckle."
+    },
+    "heartwood": {
+      "source": "wood",
+      "method": "adjusted",
+      "note": "Light exposed grain of the broad striking end."
+    },
+    "bark": {
+      "source": "wood",
+      "method": "adjusted",
+      "note": "Dark facets around the wooden core."
+    },
+    "hoop": {
+      "source": "iron",
+      "method": "adjusted",
+      "note": "Dark iron rings cross the long grain."
+    },
+    "grip": {
+      "source": "leather",
+      "method": "adjusted",
+      "note": "Narrow leather-wound haft in the fist."
+    },
+    "brow ridge": {
+      "method": "adjusted",
+      "source": "raider.A",
+      "note": "GUILDWARD palette and native-size material contrast"
+    }
+  }
+}

@@ -200,6 +200,11 @@ def verify(character, out, gif, rules):
             if bow := character.config["attack"].get("bow"):
                 arrow = ids == layout["transient_parts"]["arrow"]
                 assert arrow.any() == bool(key.get("nocked") or "flight_offset" in key)
+                if any(e["frame"] == col and e["marker"] == "arrow_tip" and
+                       e.get("baked_projectile_frames") == 0 for e in events):
+                    assert col > 0 and clip["keys"][col-1].get("nocked") and not arrow.any()
+                    for marker in ("arrow_nock", "arrow_tip"):
+                        assert np.allclose(joints[col][marker], joints[col-1][marker])
                 if key.get("nocked"):
                     draw = "hand_R" if character.config["rig"]["attachments"][bow["part"]]["hand"] == "hand_L" else "hand_L"
                     string = (ids == character.parts[bow["part"]]) & (materials[f"attack_{col:02}"] == bow["string_material"])

@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 SHAPE = (68, 54, 80)  # Z, Y, X
 
 
-def build(config):
+def build(config, *, armed=True):
     model, rig = config["model"], config["rig"]
     axes = [low + (np.arange(count) + .5) * step for low, count, step in
             zip(model["origin_xyz"][::-1], SHAPE, model["voxel_size_xyz"][::-1])]
@@ -141,7 +141,7 @@ def build(config):
         paint(radius | ulna | oval(elbow, (.81,.69,.70)), "bone", fore)
         cuff = shaft(elbow, hand, .86,.76) & (z < hand[2]+1.85) & (z > hand[2]+.73)
         paint(cuff,"hide",fore)
-        if side == "R":
+        if armed and side == "R":
             shell = oval(shoulder + [-.29,0,.03], (2.0,1.74,1.68))
             bottom = shoulder[2]-.49+.24*(x-shoulder[0])
             paint(shell & (z >= bottom-.36), "bronze", upper)
@@ -150,6 +150,9 @@ def build(config):
             paint(shell & (z > bottom) & corrosion, "oxide", upper)
             paint(oval(shoulder + [-1.39,1.05,.11], (.45,.42,.44)), "bronze", upper)
         paint(oval(hand,(.90,.91,1.00),2.5),"bone",fist)
+
+    if not armed:
+        return slices, owners
 
     # One broad, straight, weathered blade with a bevel and a short recurved crossguard.
     hand = joint["hand_R"]

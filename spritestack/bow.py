@@ -44,6 +44,12 @@ def pose_bow(character, poses, volumes):
     if arrow_id > 255:
         raise ValueError("the display arrow needs a free part ID")
     previous_shot = None
+    handoffs = {e["frame"] for e in character.motions["attack"].get("events", [])
+                if e["marker"] == "arrow_tip" and e.get("baked_projectile_frames") == 0}
+    for frame in handoffs:
+        if not (0 < frame < len(keys) and keys[frame-1].get("nocked") and keys[frame]
+                and not keys[frame].get("nocked") and "flight_offset" not in keys[frame]):
+            raise ValueError("game-owned arrow: follow a nocked pose with an unladen release pose")
     for i, ((joints, transforms), (volume, parts), key) in enumerate(zip(poses, volumes, keys, strict=True)):
         if not key:
             # The unstrung copy is for posed frames only. Restore the exact rigid guard volume.
@@ -61,6 +67,12 @@ def pose_bow(character, poses, volumes):
         if key.get("nocked"):
             direction = unit(joints[hand] + [0, 0, .65] - nock)
             previous_shot = (nock.copy(), direction)
+        elif i in handoffs:
+            origin, direction = previous_shot
+            joints["arrow_nock"] = origin
+            joints["arrow_tip"] = origin + bow["length"] * direction
+            previous_shot = None
+            continue
         elif "flight_offset" in key:
             if previous_shot is None:
                 raise ValueError("flight_offset needs a preceding nocked pose")

@@ -95,7 +95,7 @@ GUILDWARD向けの新規足場は水平14×14、鉛直8を別々の基準とす�
 | 入力 | 動作と確認できる実装 |
 | --- | --- |
 | `attack.tuning.main_hand_side` | `R` または `L`。対応する `hand_R/L` の絶対目標、同側の肘ポール、静止時の `weapon_axis` から `blade` または `aim` へ手首を回す。副手は `shield_delta` または `support_delta` と胴の移動で解く。装備の親は `rig.attachments` で指定。[リグ](../spritestack/rig.py) |
-| `attack.bow` | 弓枠の部位と両端、弦・矢の寸法と材質を指定。ポーズ中は元の弦を取り除いた作業格子に弦を描く。`nocked` キーでは矢筈を副手へ置き、`flight_offset` で直前の矢軸上へ離す。空キーは静止の弓を復元。矢があるコマだけ `arrow_nock`・`arrow_tip` が存在する。[弓生成](../spritestack/bow.py) · [弓の設定](../characters/rico/character.json) |
+| `attack.bow` | 弓枠の部位と両端、弦・矢の寸法と材質を指定。`nocked` で矢筈を副手に置き、`flight_offset` で直前の矢軸上へ離す。発射時からゲームが描く弓は、直前を `nocked`、発射イベントを `marker: "arrow_tip"`・`baked_projectile_frames: 0` とする。この発射コマには最後の矢筈・矢先の座標だけを残し、弦を戻す。空キーは静止の弓を復元する。[弓生成](../spritestack/bow.py) · [弓の設定](../characters/rico/character.json) |
 | `attack.glow_materials`、`attack.burst` | `glow` は指定材質（任意の `glow_part`）の可視画素を着色し、`glint` は光点を加える。`burst` キーでは指定マーカーと `aim` から短い結晶片を立体格子に生成する。表示用の矢・氷片のIDは攻撃メタデータの `transient_parts` に入る。[発光処理](../spritestack/bake.py) · [結晶片](../spritestack/effects.py) |
 
 クリップの任意の `events[]` に `name`、0始まりの `frame`、関節または装備の `marker` を指定する。ベイクは該当コマ以前の表示時間の和を `time_ms`、その姿勢のマーカー位置を `position_model_xyz` として `metadata.json → animations.attack.events` に記録する。公開用の `attack.json` に同じレイアウトが入る。各向きのPNG行名は `rows`、局面名は `phase_names`、時間列は `durations_ms` を読む。
@@ -104,6 +104,7 @@ GUILDWARD向けの新規足場は水平14×14、鉛直8を別々の基準とす�
 | --- | --- | --- |
 | GARD `hammer_impact` | `direction_source: "marker_travel"` で直前コマから現在の槌頭までの変位を正規化 | 先行コマと非ゼロ変位が必要。打点での離散変位が向きを表す |
 | RICO `arrow_release` | 矢を持つ姿勢では矢筈→矢先の軸 | F6の360 msで通知。表示済みの飛翔像は `baked_projectile_frames: 1`、ゲームが矢の描画を引き継ぐ境界は400 ms |
+| 骨の射手 `arrow_release` | 直前の照準姿勢の矢筈→矢先の軸 | F6の465 msからゲーム側で描画する。8方向ともF5まで矢を持つ。 |
 | SENA `ice_release` | 上記以外では発動キーの `aim` | F6の580 ms、水晶先端から杖軸へ放出。目標への追尾や命中はゲーム側で扱う |
 | TOBI `bomb_release` | `marker_travel` で離手直前の玉の中心の変位を正規化 | F6の470 msで通知。F6は離れた玉を1個描画し、530 msからゲーム側が描画を引き継ぐ。F9で腰袋の次弾を右手に装着 |
 

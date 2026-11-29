@@ -29,6 +29,7 @@ function partyLayout(dir, file) {
   return structuredClone(context.window.spriteStackLayouts[new URL(".", src).href]);
 }
 const projectIds = ids(catalog.projects);
+const encounterActors = new Set();
 unique(projectIds, "projects");
 unique(ids(catalog.assets), "assets");
 for (const p of catalog.projects) {
@@ -38,6 +39,16 @@ for (const p of catalog.projects) {
   if (p.interiorPreview) exists(docs, p.interiorPreview);
   for (const [,url] of p.fieldPreviews || []) exists(docs, url.split("?")[0]);
   for (const [,url] of p.rescuePreviews || []) exists(docs, url.split("?")[0]);
+  unique(ids(p.encounters || []), p.id + " encounters");
+  for (const e of p.encounters || []) {
+    assert.ok(e.title && e.members.length, e.id);
+    for (const member of e.members) {
+      const asset = catalog.assets.find(a => a.id === member);
+      assert.ok(asset?.projects.includes(p.id) && asset.partyPreview &&
+        asset.directions.includes(e.direction), e.id + " " + member);
+      encounterActors.add(member);
+    }
+  }
   assert.ok(new URL(p.repository).protocol === "https:", p.repository);
 }
 let count = 0;
@@ -100,11 +111,11 @@ for (const a of catalog.assets) {
           }
           if (view.id === "walk") {
             assert.deepEqual(clip.stance, layout.contact.inclusive_stance_cyclic, a.id + " stance");
-            if (a.rescueScene) {
+            if (a.rescueScene || encounterActors.has(a.id)) {
               for (const side of ["R","L"]) {
                 const stop = clip.stopping_poses.find(p => p.support === side);
                 check(stop && clip.stance[side].includes(stop.after_frame) &&
-                  stop.root_delta_xyz.length === 3 && stop.root_delta_xyz.every(Number.isFinite), "救助歩行の接地切替 " + side);
+                  stop.root_delta_xyz.length === 3 && stop.root_delta_xyz.every(Number.isFinite), "床面歩行の接地切替 " + side);
               }
             }
           }

@@ -1,0 +1,69 @@
+{
+  "materials": {
+    "bone": {
+      "source": "ivory",
+      "method": "adjusted",
+      "note": "Warm shafts with a shadow deep enough to read around joints."
+    },
+    "rib": {
+      "source": "ivory",
+      "method": "adjusted",
+      "note": "Light costal arches in front of the weathered vertebrae."
+    },
+    "spine": {
+      "source": "ivory",
+      "method": "adjusted",
+      "note": "Separate vertebrae and posterior processes from the ribs."
+    },
+    "ilium": {
+      "source": "ivory",
+      "method": "adjusted",
+      "note": "Bright flared pelvic wings above the dark girdle."
+    },
+    "socket": {
+      "source": "recess",
+      "method": "adjusted",
+      "note": "Deep eye bowls, nasal aperture and tooth separation."
+    },
+    "eyes": {
+      "source": "ember",
+      "method": "adjusted",
+      "note": "Enlarge the ember in each recess to survive pixel sampling."
+    },
+    "teeth": {
+      "source": "ivory",
+      "method": "extracted",
+      "note": "Sampled ivory in the maxilla and mandible."
+    },
+    "rag": {
+      "method": "adjusted",
+      "source": "archer.b",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "fold": {
+      "method": "adjusted",
+      "source": "archer.B",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "hide": {
+      "source": "strap",
+      "method": "adjusted",
+      "note": "Sling, hilt, shield back and ankle wraps."
+    },
+    "bronze": {
+      "source": "ochre",
+      "method": "adjusted",
+      "note": "Buckle, boss rivets and crossguard in rubbed bronze."
+    },
+    "yew": {
+      "method": "adjusted",
+      "source": "b",
+      "note": "GUILDWARD palette and native-size material contrast"
+    },
+    "sinew": {
+      "method": "adjusted",
+      "source": "c",
+      "note": "GUILDWARD palette and native-size material contrast"
+    }
+  }
+}

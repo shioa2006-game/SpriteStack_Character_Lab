@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "cells": [
+    64
+  ],
+  "model_builder": "monsters.goblin.build_model:build",
+  "published": "../../docs/assets/goblin",
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": [
+        "S"
+      ],
+      "min_px": 2,
+      "stable_mask": true
+    }
+  ],
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../../characters/goblin_brute/reference_palette.json"
+  },
+  "items": {
+    "main": {
+      "part": "club",
+      "hand": "hand_R",
+      "marker": "club_end"
+    }
+  },
+  "continuous": [
+    {
+      "part": "club",
+      "through": [
+        "hand_R"
+      ]
+    }
+  ],
+  "visibility": [
+    {
+      "label": "club",
+      "part": "club",
+      "materials": [
+        "heartwood",
+        "bark",
+        "hoop"
+      ],
+      "min_px": 4,
+      "directions": "all"
+    },
+    {
+      "label": "tunic",
+      "part": "chest",
+      "materials": [
+        "rag",
+        "rag fold"
+      ],
+      "min_px": 5,
+      "directions": "all"
+    },
+    {
+      "label": "ears",
+      "part": "head",
+      "materials": [
+        "ear lining"
+      ],
+      "min_px": 1,
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ]
+    },
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": [
+        "eyes"
+      ],
+      "min_px": 1,
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ]
+    }
+  ],
+  "walk": {
+    "arm_swing": "contralateral",
+    "lowest_z_at_least": {
+      "club floor": 0.5
+    },
+    "visibility_min_px": {
+      "club": 3,
+      "tunic": 3
+    }
+  },
+  "attack": {
+    "feature": "club",
+    "phase": "strike",
+    "minimum_visible_px": 6,
+    "visibility": [
+      {
+        "feature": "club",
+        "phases": [
+          "pull back",
+          "strike",
+          "follow through"
+        ],
+        "rows": [
+          "NW",
+          "NE"
+        ],
+        "min_px": 8
+      },
+      {
+        "feature": "club",
+        "phases": [
+          "strike"
+        ],
+        "rows": [
+          "NW",
+          "NE"
+        ],
+        "min_px": 20
+      }
+    ]
+  },
+  "motions": {
+    "walk": {
+      "clip": "../../motions/walk.json"
+    },
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    },
+    "attack": {
+      "clip": "../goblin/strike.json"
+    }
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "version": 1,
+  "model": {
+    "materials": "materials.npz",
+    "part_ids": "part_ids.npz",
+    "origin_xyz": [
+      -18,
+      -10,
+      0
+    ],
+    "voxel_size_xyz": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "palette": [
+      {
+        "name": "sole",
+        "group": "feet",
+        "shadow": "50462d",
+        "base": "897739",
+        "light": "ae9851"
+      },
+      {
+        "name": "skin",
+        "group": "hide",
+        "shadow": "78652e",
+        "base": "b0a048",
+        "light": "d1bb69"
+      },
+      {
+        "name": "ear lining",
+        "group": "hide",
+        "shadow": "805248",
+        "base": "b07b57",
+        "light": "c99a6c"
+      },
+      {
+        "name": "socket",
+        "group": "face",
+        "shadow": "302f29",
+        "base": "453d32",
+        "light": "62533a"
+      },
+      {
+        "name": "eyes",
+        "group": "face",
+        "shadow": "9b3432",
+        "base": "d65342",
+        "light": "ff9564"
+      },
+      {
+        "name": "snout",
+        "group": "hide",
+        "shadow": "806538",
+        "base": "ac914c",
+        "light": "cab16a"
+      },
+      {
+        "name": "tusk",
+        "group": "face",
+        "shadow": "c5a490",
+        "base": "e9d1c0",
+        "light": "f0dccb"
+      },
+      {
+        "name": "rag",
+        "group": "cloth",
+        "shadow": "3e2a50",
+        "base": "695080",
+        "light": "90749d"
+      },
+      {
+        "name": "rag fold",
+        "group": "cloth",
+        "shadow": "30243c",
+        "base": "513963",
+        "light": "72557f"
+      },
+      {
+        "name": "leather",
+        "group": "leather",
+        "shadow": "443a38",
+        "base": "574642",
+        "light": "765d54"
+      },
+      {
+        "name": "rawhide",
+        "group": "leather",
+        "shadow": "624634",
+        "base": "976a49",
+        "light": "bc8b62"
+      },
+      {
+        "name": "stud",
+        "group": "metal",
+        "shadow": "7e6758",
+        "base": "b39c7c",
+        "light": "e0c297"
+      },
+      {
+        "name": "heartwood",
+        "group": "wood",
+        "shadow": "805436",
+        "base": "b28049",
+        "light": "d8a267"
+      },
+      {
+        "name": "bark",
+        "group": "wood",
+        "shadow": "573c30",
+        "base": "845639",
+        "light": "b7804f"
+      },
+      {
+        "name": "hoop",
+        "group": "hoop",
+        "shadow": "433a3a",
+        "base": "645756",
+        "light": "998677"
+      },
+      {
+        "name": "grip",
+        "group": "shaft",
+        "shadow": "584033",
+        "base": "8a6043",
+        "light": "b78b63"
+      },
+      {
+        "name": "brow ridge",
+        "group": "hide",
+        "shadow": "59472c",
+        "base": "917b39",
+        "light": "b19b4d"
+      }
+    ],
+    "shape_zyx": [
+      50,
+      48,
+      72
+    ]
+  },
+  "rig": {
+    "parts": [
+      "head",
+      "chest",
+      "pelvis",
+      "thigh_R",
+      "shin_R",
+      "boot_R",
+      "upper_R",
+      "fore_R",
+      "hand_R",
+      "thigh_L",
+      "shin_L",
+      "boot_L",
+      "upper_L",
+      "fore_L",
+      "hand_L",
+      "club"
+    ],
+    "rest": {
+      "pelvis": [
+        0.0,
+        -0.42,
+        7.728
+      ],
+      "chest": [
+        0.0,
+        0.084,
+        11.172
+      ],
+      "neck": [
+        0.0,
+        1.218,
+        14.7
+      ],
+      "head": [
+        0.0,
+        2.142,
+        19.026
+      ],
+      "shoulder_R": [
+        -2.982,
+        0.294,
+        13.734
+      ],
+      "elbow_R": [
+        -6.258,
+        -0.756,
+        10.878
+      ],
+      "hand_R": [
+        -5.95,
+        2.25,
+        8.65
+      ],
+      "shoulder_L": [
+        2.982,
+        0.294,
+        13.734
+      ],
+      "elbow_L": [
+        6.174,
+        -0.798,
+        10.878
+      ],
+      "hand_L": [
+        6.636,
+        1.764,
+        7.266
+      ],
+      "hip_R": [
+        -1.386,
+        -0.42,
+        7.644
+      ],
+      "knee_R": [
+        -3.066,
+        0.966,
+        4.494
+      ],
+      "ankle_R": [
+        -2.604,
+        -0.714,
+        1.344
+      ],
+      "toe_R": [
+        -3.192,
+        2.436,
+        0.0
+      ],
+      "hip_L": [
+        1.386,
+        -0.42,
+        7.644
+      ],
+      "knee_L": [
+        2.94,
+        1.302,
+        4.41
+      ],
+      "ankle_L": [
+        2.604,
+        -0.42,
+        1.344
+      ],
+      "toe_L": [
+        3.192,
+        2.73,
+        0.0
+      ],
+      "club_end": [
+        -10.85,
+        6.75,
+        4.75
+      ]
+    },
+    "attachments": {
+      "club": {
+        "hand": "hand_R",
+        "marker": "club_end"
+      }
+    }
+  },
+  "view": {
+    "directions": {
+      "S": 0,
+      "SW": -45,
+      "W": -90,
+      "NW": -135,
+      "N": -180,
+      "NE": -225,
+      "E": -270,
+      "SE": -315
+    },
+    "camera": {
+      "pitch_deg": 24,
+      "pixels_per_unit": 1.5,
+      "base_pivot": [
+        32,
+        57
+      ]
+    },
+    "neutral_cell": 64,
+    "render_cell": 64,
+    "neutral_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "posed_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "outline_rgb": [
+      37,
+      29,
+      41
+    ]
+  },
+  "posed_volume": {
+    "origin_xyz": [
+      -21,
+      -15,
+      -3
+    ],
+    "limit_xyz": [
+      21,
+      25,
+      33
+    ],
+    "voxel_size": 0.5
+  },
+  "walk": {
+    "clip": "../../motions/walk.json",
+    "cell": 64,
+    "tuning": {
+      "hip_yaw_scale": 0.24,
+      "head_lateral_scale": 0.25,
+      "head_forward_offset": 0.12,
+      "head_bob_scale": 0.3,
+      "stance_start_y": 2.109,
+      "knee_pole": [
+        3.8,
+        6,
+        0.1
+      ],
+      "arm_swing_scale": {
+        "R": -0.7,
+        "L": 0.96
+      },
+      "hand_outward": {
+        "R": 2.3,
+        "L": 0.12
+      },
+      "hand_lift_scale": 0.29,
+      "hand_lift": {
+        "R": 0.67,
+        "L": 0.42
+      },
+      "wrist_pitch_scale": {
+        "R": 1.1,
+        "L": 2.4
+      },
+      "wrist_pitch": {
+        "R": -14,
+        "L": 0
+      },
+      "wrist_yaw_scale": 0.27,
+      "elbow_pole": [
+        6,
+        -4,
+        -1.5
+      ],
+      "stride_scale": 0.74,
+      "swing_lift_scale": 1.08,
+      "root_bob_scale": 1.08,
+      "root_level_offset": 0.38,
+      "torso_lean": 5,
+      "root_sway_scale": 0.75
+    },
+    "head": {
+      "follow": [
+        0.2,
+        0.35,
+        0.65
+      ],
+      "snap": 0.5
+    },
+    "secondary": [
+      {
+        "name": "torn hide apron",
+        "kind": "skirt",
+        "part": "pelvis",
+        "materials": [
+          "rag",
+          "rag fold"
+        ],
+        "drive": "thigh",
+        "top_z": 9.1,
+        "hem_z": 6.15,
+        "follow": 0.42,
+        "side_width": 0.85
+      }
+    ],
+    "fps": 9
+  },
+  "attack": {
+    "clip": "../goblin/strike.json",
+    "cell": 72,
+    "follow_cloth": true,
+    "tuning": {
+      "hip_yaw_scale": 0.38,
+      "head_snap": 1,
+      "head_yaw_scale": 0.2,
+      "head_lean_scale": 0.27,
+      "step_side": "R",
+      "knee_pole": [
+        2.5,
+        7,
+        0
+      ],
+      "main_hand_side": "R",
+      "weapon_axis": [
+        -4.8999999999999995,
+        4.5,
+        -3.9000000000000004
+      ],
+      "support_yaw_offset": 0,
+      "support_hand_lift": 0,
+      "support_wrist_yaw_scale": 0.35,
+      "support_wrist_pitch": 0,
+      "support_elbow_pole": [
+        6,
+        -3,
+        -1.2
+      ]
+    }
+  },
+  "measurements": {
+    "lowest_z": {
+      "club floor": [
+        13,
+        14,
+        15
+      ]
+    },
+    "visibility": {
+      "club": {
+        "part": "club",
+        "materials": [
+          13,
+          14,
+          15
+        ]
+      },
+      "tunic": {
+        "part": "chest",
+        "materials": [
+          8,
+          9
+        ]
+      },
+      "ears": {
+        "part": "head",
+        "materials": [
+          3
+        ]
+      },
+      "eyes": {
+        "part": "head",
+        "materials": [
+          5
+        ]
+      }
+    }
+  },
+  "breathe": {
+    "clip": "../../motions/breathe.json",
+    "cell": 64,
+    "lift_scale": 0.86,
+    "lean_scale": 2.55,
+    "head_follow": 0.06
+  }
+}
