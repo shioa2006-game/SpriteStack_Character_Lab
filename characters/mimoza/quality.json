@@ -10,85 +10,76 @@
       "clip": "../../motions/breathe.json"
     }
   },
-  "items": {
-    "main": {
-      "part": "sheet",
-      "hand": "hand_R",
-      "marker": "paper_corner"
-    },
-    "off": {
-      "part": "bundle",
-      "hand": "hand_L",
-      "marker": "bundle_top"
-    }
-  },
+  "items": {},
   "cells": [64],
   "visibility": [
-    {
-      "label": "glasses",
-      "part": "head",
-      "materials": ["wire"],
-      "min_px": 18,
-      "directions": ["S", "SW", "SE"]
-    },
     {
       "label": "eyes",
       "part": "head",
       "materials": ["eye"],
-      "min_px": 4,
+      "min_px": 5,
       "directions": ["S", "SW", "SE"]
     },
     {
-      "label": "offered page",
-      "part": "sheet",
-      "materials": ["parchment", "ink"],
-      "min_px": 7,
-      "directions": ["S", "SW", "W", "SE"]
-    },
-    {
-      "label": "bundle",
-      "part": "bundle",
-      "materials": ["parchment", "ink"],
-      "min_px": 12,
-      "directions": ["S", "SW", "W"]
-    },
-    {
-      "label": "bow",
+      "label": "smile",
       "part": "head",
-      "materials": ["pine", "petal"],
+      "materials": ["smile"],
       "min_px": 3,
-      "directions": ["N", "E", "SE"]
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "flower and bow",
+      "part": "head",
+      "materials": ["petal", "pine"],
+      "min_px": 8,
+      "directions": ["S", "SW", "SE", "E"]
+    },
+    {
+      "label": "left palm",
+      "part": "hand_L",
+      "materials": ["skin", "rose"],
+      "min_px": 2,
+      "directions": ["S", "SW"]
+    },
+    {
+      "label": "right palm",
+      "part": "hand_R",
+      "materials": ["skin"],
+      "min_px": 4,
+      "directions": ["S", "SE"]
     }
   ],
   "loop_visibility": [
     {
-      "feature": "glasses",
-      "rows": ["S", "SW", "SE"],
-      "min_px": 18
-    },
-    {
       "feature": "eyes",
       "rows": ["S", "SW", "SE"],
+      "min_px": 5,
+      "stable_mask": true
+    },
+    {
+      "feature": "smile",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 3,
+      "stable_mask": true
+    },
+    {
+      "feature": "flower and bow",
+      "rows": ["S", "SW", "SE", "E"],
+      "min_px": 8
+    },
+    {
+      "feature": "left palm",
+      "rows": ["S", "SW"],
+      "min_px": 2
+    },
+    {
+      "feature": "right palm",
+      "rows": ["S", "SE"],
       "min_px": 4
-    },
-    {
-      "feature": "offered page",
-      "rows": ["S", "SW", "W", "SE"],
-      "min_px": 7
-    },
-    {
-      "feature": "bundle",
-      "rows": ["S", "SW", "W"],
-      "min_px": 12
-    },
-    {
-      "feature": "bow",
-      "rows": ["N", "E", "SE"],
-      "min_px": 3
     }
   ],
-  "loop_ground": {
-    "paper floor": 12
-  },
-  "published": "../../docs/assets/mimoza"
+  "published": "../../docs/assets/mimoza",
+  "contacts": [
+    ["hand_R", "hand_L"]
+  ]
 }

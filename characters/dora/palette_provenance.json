@@ -48,7 +48,7 @@
     "eye": {
       "source": "patch",
       "method": "adjusted",
-      "note": "Visible left iris and brow."
+      "note": "Uncovered left iris."
     },
     "ledger": {
       "source": "book",
@@ -64,6 +64,16 @@
       "source": "linen",
       "method": "adjusted",
       "note": "Bound block between the leather covers."
+    },
+    "brow": {
+      "source": "copper",
+      "method": "adjusted",
+      "note": "A darker copper brow above the uncovered eye."
+    },
+    "smile": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "A warm line with the left corner slightly raised."
     }
   }
 }

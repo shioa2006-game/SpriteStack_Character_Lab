@@ -21,13 +21,15 @@ PLAYBACK = """async ({id, mode, directions}) => {
     const expected = ref.getContext('2d', {willReadFrequently:true});
     const canvas = get('sprite');
     const actual = canvas.getContext('2d');
-    if (canvas.width !== 64 || canvas.height !== 64 || get('speed').value !== '1') throw Error('native size/speed');
+    const bounds = canvas.getBoundingClientRect();
+    if (canvas.width !== 64 || canvas.height !== 64 || bounds.width !== 64 || bounds.height !== 64 ||
+        get('speed').value !== '1') throw Error('native size/speed');
     for (const link of get('files').querySelectorAll('a'))
         if (!(await fetch(link.href)).ok) throw Error('file '+link.href);
     for (const [row,d] of directions.entries()) {
         document.querySelector('[data-direction="'+d+'"]').click();
         const seen = [];
-        const end = performance.now()+2600;
+        const end = performance.now()+5600;
         while (performance.now()<end) {
             const f = parseInt(get('frame').textContent)-1;
             if (seen.at(-1)!==f) {
@@ -38,10 +40,10 @@ PLAYBACK = """async ({id, mode, directions}) => {
                 if (!a.every((c,i)=>c===b[i])) throw Error(id+' '+mode+' '+d+' F'+(f+1));
                 seen.push(f);
             }
-            if (state || seen.length===5) break;
+            if (state || seen.length===13) break;
             await new Promise(requestAnimationFrame);
         }
-        if (!state && (new Set(seen).size!==4 || seen.length!==5 ||
+        if (!state && (new Set(seen).size!==4 || seen.length!==13 ||
             !seen.slice(1).every((f,i)=>f===(seen[i]+1)%4))) throw Error('loop '+id+' '+d+' '+seen);
     }
 }"""
@@ -78,14 +80,17 @@ def check(url, executable, out, room_only):
         page.select_option("#yaw", "SW")
         page.check("#breathing")
         frames = scene.evaluate("""async canvas => {
-            const frames = new Set();
-            for (const start=performance.now(); performance.now()-start<1700;) {
-                frames.add(canvas.toDataURL());
+            const frames = [];
+            for (const start=performance.now(); performance.now()-start<5600;) {
+                const next = canvas.toDataURL();
+                if (frames.at(-1) !== next) frames.push(next);
+                if (frames.length === 13) break;
                 await new Promise(requestAnimationFrame);
             }
-            return [...frames];
+            if (frames.length !== 13 || !frames.every((f,i)=>f===frames[i%4])) throw Error('room loop');
+            return frames.slice(0,4);
         }""")
-        assert len(frames) == 4, len(frames)
+        assert len(set(frames)) == 4
         pictures = [Image.open(BytesIO(base64.b64decode(frame.split(",")[1]))).convert("RGB")
                     for frame in frames]
         for zoom, filename in [(1, "guildhall.png"), (2, "guildhall-2x.png")]:
@@ -106,7 +111,9 @@ def check(url, executable, out, room_only):
                     page.locator(f'[data-motion="{mode}"]').click()
                     page.wait_for_function(f"document.querySelector('#frame').textContent.endsWith(' / {count}')")
                     page.evaluate(PLAYBACK,dict(id=name,mode=mode,directions=DIRECTIONS))
-                print(name, "8 neutral + 32 live viewer cels matched, all eight loops wrapped")
+                page.locator('[data-direction="S"]').click()
+                page.locator(".sprite-view").screenshot(path=out/f"{name}-viewer.png")
+                print(name, "8 neutral + 32 live viewer cels matched for three full cycles in every direction")
         assert not errors, errors
         print("PASS", browser.version, "guild room, eight views, four live frames")
         browser.close()

@@ -10,16 +10,16 @@
       {
         "name": "copper",
         "group": "hair",
-        "shadow": "803c34",
-        "base": "bc5b3d",
-        "light": "e98c59"
+        "shadow": "73392f",
+        "base": "a84f38",
+        "light": "d6754a"
       },
       {
         "name": "glint",
         "group": "hair",
-        "shadow": "9f4934",
-        "base": "d6764b",
-        "light": "f4ab73"
+        "shadow": "964431",
+        "base": "c36740",
+        "light": "ed955d"
       },
       {
         "name": "coat",
@@ -94,9 +94,23 @@
       {
         "name": "pages",
         "group": "pages",
-        "shadow": "a78c6b",
-        "base": "d4bb8c",
-        "light": "f3dbab"
+        "shadow": "b49970",
+        "base": "e4cda0",
+        "light": "ffe4b5"
+      },
+      {
+        "name": "brow",
+        "group": "hair",
+        "shadow": "542f2a",
+        "base": "764432",
+        "light": "94533b"
+      },
+      {
+        "name": "smile",
+        "group": "skin",
+        "shadow": "874e43",
+        "base": "a36352",
+        "light": "bf8069"
       }
     ]
   },
@@ -106,7 +120,7 @@
       "pelvis": [0, 0, 14.9],
       "chest": [0, -0.1, 20.2],
       "neck": [0, -0.12, 24.5],
-      "head": [0, 0.1, 27.55],
+      "head": [0, 0.18, 27.38],
       "hip_R": [-1.75, 0, 14.65],
       "knee_R": [-2.35, 0.4, 8.9],
       "ankle_R": [-2.65, 0.5, 1.95],
@@ -162,28 +176,44 @@
     "cell": 64,
     "lift_scale": 0.85,
     "lean_scale": 1.35,
-    "head_follow": 0.15
+    "head_follow": 0.12
   },
   "measurements": {
     "lowest_z": {
       "ledger floor": [11]
     },
     "visibility": {
+      "eye": {
+        "part": "head",
+        "materials": [10]
+      },
       "patch": {
         "part": "head",
         "materials": [9]
       },
+      "brow": {
+        "part": "head",
+        "materials": [14]
+      },
+      "mouth": {
+        "part": "head",
+        "materials": [15]
+      },
+      "collar": {
+        "part": "chest",
+        "materials": [6]
+      },
       "ledger": {
         "part": "ledger",
-        "materials": [11, 12, 13]
+        "materials": [11, 13, 12]
+      },
+      "page edges": {
+        "part": "ledger",
+        "materials": [13]
       },
       "sash": {
         "part": "pelvis",
         "materials": [5]
-      },
-      "eye": {
-        "part": "head",
-        "materials": [10]
       }
     }
   }

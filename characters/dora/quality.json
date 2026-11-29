@@ -20,6 +20,13 @@
   "cells": [64],
   "visibility": [
     {
+      "label": "eye",
+      "part": "head",
+      "materials": ["eye"],
+      "min_px": 2,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
       "label": "patch",
       "part": "head",
       "materials": ["patch"],
@@ -27,47 +34,98 @@
       "directions": ["S", "SW", "SE"]
     },
     {
+      "label": "brow",
+      "part": "head",
+      "materials": ["brow"],
+      "min_px": 2,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "mouth",
+      "part": "head",
+      "materials": ["smile"],
+      "min_px": 1,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "collar",
+      "part": "chest",
+      "materials": ["linen"],
+      "min_px": 16,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
       "label": "ledger",
       "part": "ledger",
-      "materials": ["ledger", "gold", "pages"],
-      "min_px": 46,
+      "materials": ["ledger", "pages", "gold"],
+      "min_px": 60,
+      "directions": ["S", "SW", "SE"]
+    },
+    {
+      "label": "page edges",
+      "part": "ledger",
+      "materials": ["pages"],
+      "min_px": 3,
       "directions": ["S", "SW", "SE"]
     },
     {
       "label": "sash",
       "part": "pelvis",
       "materials": ["red"],
-      "min_px": 25,
-      "directions": ["S", "SW", "N", "SE"]
-    },
-    {
-      "label": "eye",
-      "part": "head",
-      "materials": ["eye"],
-      "min_px": 1,
-      "directions": ["S", "SW"]
+      "min_px": 32,
+      "directions": ["S", "SW", "SE"]
     }
   ],
   "loop_visibility": [
     {
+      "feature": "eye",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 2,
+      "stable_mask": true
+    },
+    {
       "feature": "patch",
       "rows": ["S", "SW", "SE"],
-      "min_px": 9
+      "min_px": 9,
+      "stable_mask": true
+    },
+    {
+      "feature": "patch",
+      "rows": ["W", "E"],
+      "min_px": 3,
+      "stable_mask": true
+    },
+    {
+      "feature": "brow",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 2,
+      "stable_mask": true
+    },
+    {
+      "feature": "mouth",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 1,
+      "stable_mask": true
+    },
+    {
+      "feature": "collar",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 16
     },
     {
       "feature": "ledger",
       "rows": ["S", "SW", "SE"],
-      "min_px": 46
+      "min_px": 60
+    },
+    {
+      "feature": "page edges",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 3
     },
     {
       "feature": "sash",
-      "rows": ["S", "SW", "N", "SE"],
-      "min_px": 25
-    },
-    {
-      "feature": "eye",
-      "rows": ["S", "SW"],
-      "min_px": 1
+      "rows": ["S", "SW", "SE"],
+      "min_px": 32
     }
   ],
   "loop_ground": {

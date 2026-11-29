@@ -15,64 +15,73 @@
       "part": "hammer",
       "hand": "hand_R",
       "marker": "hammer_face"
-    },
-    "off": {
-      "part": "ring",
-      "hand": "hand_L",
-      "marker": "ring_crown"
     }
   },
   "cells": [64],
   "visibility": [
     {
-      "label": "ring",
-      "part": "ring",
-      "materials": ["iron", "edge"],
-      "min_px": 16,
-      "directions": ["S", "SW", "SE", "N"]
+      "label": "eyes",
+      "part": "head",
+      "materials": ["eye"],
+      "min_px": 2,
+      "directions": ["S", "SW", "SE"]
     },
     {
-      "label": "hammer",
-      "part": "hammer",
-      "materials": ["iron", "edge"],
-      "min_px": 17,
-      "directions": ["S", "SE", "E", "N"]
+      "label": "bound beard",
+      "part": "head",
+      "materials": ["beard", "lock"],
+      "min_px": 44,
+      "directions": ["S", "SW", "SE", "W", "E"]
     },
     {
       "label": "beard tie",
       "part": "head",
       "materials": ["brass"],
       "min_px": 1,
-      "directions": ["S", "SW", "SE"]
+      "directions": ["S", "SW", "SE", "W", "E"]
+    },
+    {
+      "label": "hammer",
+      "part": "hammer",
+      "materials": ["iron", "edge"],
+      "min_px": 12,
+      "directions": ["S", "SE", "E", "N"]
     },
     {
       "label": "bib",
       "part": "chest",
       "materials": ["apron", "welt"],
-      "min_px": 35,
+      "min_px": 36,
       "directions": ["S", "SW", "SE"]
     }
   ],
   "loop_visibility": [
     {
-      "feature": "ring",
-      "rows": ["S", "SW", "SE", "N"],
-      "min_px": 16
+      "feature": "eyes",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 2,
+      "stable_mask": true
+    },
+    {
+      "feature": "bound beard",
+      "rows": ["S", "SW", "SE", "W", "E"],
+      "min_px": 44
+    },
+    {
+      "feature": "beard tie",
+      "rows": ["S", "SW", "SE", "W", "E"],
+      "min_px": 1,
+      "stable_mask": true
     },
     {
       "feature": "hammer",
       "rows": ["S", "SE", "E", "N"],
-      "min_px": 17
-    },
-    {
-      "feature": "beard tie",
-      "rows": ["S", "SW", "SE"],
-      "min_px": 1
+      "min_px": 12
     },
     {
       "feature": "bib",
       "rows": ["S", "SW", "SE"],
-      "min_px": 35
+      "min_px": 36
     }
   ],
   "loop_ground": {

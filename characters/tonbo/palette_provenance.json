@@ -8,7 +8,7 @@
     "beard": {
       "source": "beard",
       "method": "adjusted",
-      "note": "Full black forked beard and moustache."
+      "note": "Dark moustache and wide cheek locks converge at the brass ferrule."
     },
     "lock": {
       "source": "beard",
@@ -33,17 +33,17 @@
     "linen": {
       "source": "linen",
       "method": "adjusted",
-      "note": "Large rolled shirt cuffs."
+      "note": "Rolled shirt cuffs; a small warm highlight on each eye."
     },
     "iron": {
       "source": "iron",
       "method": "adjusted",
-      "note": "Forged hammer head and raised fitting."
+      "note": "Forged head of the short working hammer."
     },
     "edge": {
       "source": "iron",
       "method": "adjusted",
-      "note": "Polished edges of the inspection ring."
+      "note": "Polished ends of the square striking faces."
     },
     "brass": {
       "source": "brass",
@@ -58,7 +58,7 @@
     "eye": {
       "source": "beard",
       "method": "adjusted",
-      "note": "Gaze toward the raised ring."
+      "note": "Steady gaze towards the visitor."
     }
   }
 }

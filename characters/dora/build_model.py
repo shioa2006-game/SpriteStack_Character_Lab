@@ -20,12 +20,15 @@ def riding_coat(v):
     ell(v,(0,-.1,14.7),(3.05,2.24,2.15),"coat","pelvis")
     torso=v.oval((0,-.16,19.55),(3.83,2.46,4.96),2.25) & (z>15.05)
     v.paint(torso,"coat","chest")
-    v.paint(torso & (y>.7)&(abs(x)<.34+.26*np.maximum(z-20,0)),"linen","chest")
+    v.paint(torso & (y>.7)&(abs(x)<.44+.40*np.maximum(z-20,0)),"linen","chest")
     # High collar wraps continuously behind the neck, low in the open front.
     collar=v.oval((0,-.15,23.88),(3.69,2.43,2.01),2.85)
-    v.paint(collar & ((y<.66)|(abs(x)>1.77+.36*(z-23))),"binding","chest")
-    v.paint(collar & (z>23.65)&((y<.52)|(abs(x)>2.18+.32*(z-23))),"coat","chest")
+    wings = (y < -.26) | ((abs(x) > 2.33+.34*(z-23)) & (y < 1.48))
+    v.paint(collar & wings,"binding","chest")
+    v.paint(collar & wings & (z>23.72) & (y<.58),"coat","chest")
+    ell(v,(0,.30,24.09),(1.49,1.55,1.63),"skin","chest")
     for side in (-1,1):
+        bar(v,(side*1.50,.96,24.18),(side*.68,2.12,22.28),.61,"linen","chest",.39)
         bar(v,(side*2.6,1.36,23.75),(side*.77,2.08,20.53),.49,"binding","chest",.32)
     for z0 in (18.35,20.0):
         bar(v,(-1.22,2.04,z0),(1.17,2.03,z0+.12),.35,"binding","chest")
@@ -41,15 +44,18 @@ def riding_coat(v):
 
 def head(v):
     # A slight lift exposes her chin between the two collar points.
-    h=local_space(v,(0,.12,27.10),-4,7)
+    h=local_space(v,(0,.18,27.38),-4,8)
     x,y,z=h.x,h.y,h.z
-    ell(h,(0,.2,.1),(2.96,2.55,3.20),"skin","head",2.2)
-    ell(h,(0,2.53,-.12),(.58,.60,.72),"skin","head")
-    ell(h,(1.18,2.72,.61),(.61,.54,.72),"eye","head",2.6)
-    bar(h,(.68,2.47,1.33),(1.81,2.16,1.49),.31,"copper","head")
-    bar(h,(.18,2.54,-1.24),(1.02,2.32,-1.04),.25,"binding","head")
+    ell(h,(0,.2,.1),(3.20,2.64,3.28),"skin","head",2.25)
+    ell(h,(0,2.74,-.12),(.58,.64,.72),"skin","head")
+    ell(h,(1.36,2.65,.64),(.86,.48,.56),"linen","head")
+    ell(h,(1.27,2.96,.62),(.55,.47,.59),"eye","head",2.6)
+    bar(h,(.73,2.65,1.51),(1.99,2.31,1.82),.35,"brow","head",.27)
+    bar(h,(-.76,2.74,-1.35),(.48,2.88,-1.43),.36,"smile","head",.37)
+    bar(h,(.48,2.88,-1.43),(1.19,2.59,-1.09),.37,"smile","head",.29)
     hair=h.oval((0,-.49,1.12),(3.36,2.95,3.02),2.2)
-    h.paint(hair & ((z>1.91+.18*x)|(y<.10)|(abs(x)>2.53)&(y<1.46)),"copper","head")
+    swept = (z > 2.38+.34*x) | (y < -.15) | ((x < -2.62) & (y < 1.55))
+    h.paint(hair & swept,"copper","head")
     for start,mid,end in [
         ((-1.93,1.92,2.21),(-2.96,-.43,2.76),(-2.72,-2.53,.02)),
         ((-.52,1.53,3.44),(-1.14,-.39,4.07),(-1.67,-3.10,1.52)),
@@ -60,18 +66,28 @@ def head(v):
     # Diagonal strap crosses the brow and returns under the copper hair at the nape.
     h.path([(-2.79,.78,-.18),(-1.4,2.30,.61),(-.41,2.72,1.00),
             (1.65,2.03,2.20),(2.53,.70,2.32),(2.56,-.85,1.83)],.34,"patch","head")
-    ell(h,(-1.25,2.43,.52),(1.17,.54,1.06),"patch","head",2.45)
+    ell(h,(-1.32,2.53,.52),(1.26,.66,1.06),"patch","head",2.45)
+    bar(h,(-1.86,2.73,.54),(-2.80,2.16,.26),.40,"patch","head",.35)
     for sign in (-1,1):
         ell(h,(sign*2.83,.12,-.72),(.53,.65,.77),"skin","head")
         ell(h,(sign*2.96,.30,-1.58),(.47,.41,.64),"gold","head")
+    # Side part above the bare left ear; the long right lock curves round the cheek.
+    h.path([(1.92,.85,3.05),(.48,2.10,2.86),(-1.38,2.41,2.20),
+            (-2.72,1.89,1.38)],.63,"glint","head")
+    bar(h,(-2.70,1.76,1.54),(-3.51,1.64,-.36),.86,"copper","head",.82)
+    bar(h,(-3.51,1.64,-.36),(-2.78,2.02,-2.13),.82,"copper","head",.45)
+    bar(h,(-3.20,1.84,.94),(-3.65,1.96,-.23),.43,"glint","head",.31)
+    # The exposed strap passes over the temple before it disappears under the curl.
+    h.path([(-1.88,2.86,.50),(-2.70,2.49,.38),(-3.35,2.19,.49),
+            (-3.52,1.78,.62),(-3.60,1.23,.15),(-3.30,.94,.66)],.43,"patch","head")
 
 
 def order_book(v):
-    u,h,d=paper_plane(v,(5.74,2.54,19.55),(.85,-.52,-.17),(.26,.10,1))
-    case=(abs(u)<2.30)&(abs(h)<4.33)&(abs(d)<1.11)
-    boards=case & ((abs(d)>.54)|(u<-1.55))
+    u,h,d=paper_plane(v,(5.88,2.64,19.55),(.84,.55,-.18),(.21,-.13,1))
+    case=(abs(u)<2.30)&(abs(h)<4.33)&(abs(d)<1.35)
+    boards=case & ((abs(d)>.72)|(u<-1.62))
     v.paint(boards,"ledger","ledger")
-    block=(abs(d)<=.65)&(u>=-1.6)&(u<2.10)&(abs(h)<4.05)
+    block=(abs(d)<=.73)&(u>=-1.66)&(u<2.23)&(abs(h)<4.14)
     v.paint(block,"pages","ledger")
     corners=case & (abs(u)>1.41)&(abs(h)>3.24)
     bands=case & (u< -1.53)&((abs(h-2.27)<.35)|(abs(h+2.16)<.35))

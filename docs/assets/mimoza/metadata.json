@@ -60,9 +60,7 @@
     "boot_L": 12,
     "upper_L": 13,
     "fore_L": 14,
-    "hand_L": 15,
-    "sheet": 16,
-    "bundle": 17
+    "hand_L": 15
   },
   "animations": {}
 }

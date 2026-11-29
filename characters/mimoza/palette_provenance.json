@@ -35,16 +35,6 @@
       "method": "adjusted",
       "note": "Waist tie and temple bow."
     },
-    "parchment": {
-      "source": "paper",
-      "method": "adjusted",
-      "note": "Warm thin sheet offset from the cooler apron."
-    },
-    "ink": {
-      "source": "paper",
-      "method": "adjusted",
-      "note": "Border, ruled lines and page edges."
-    },
     "skin": {
       "source": "skin",
       "method": "adjusted",
@@ -53,12 +43,7 @@
     "eye": {
       "source": "ribbon",
       "method": "adjusted",
-      "note": "Green eyes within open lenses."
-    },
-    "wire": {
-      "source": "leather",
-      "method": "adjusted",
-      "note": "Thin bronze spectacle frames."
+      "note": "Forest-green irises in the open face."
     },
     "petal": {
       "source": "flower",
@@ -74,6 +59,21 @@
       "source": "skin",
       "method": "adjusted",
       "note": "An open upturned smile."
+    },
+    "ivory": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "Warm outer whites, distinct from the green irises."
+    },
+    "rose": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "Warm cheek colour beneath each eye."
+    },
+    "umber lock": {
+      "source": "hair",
+      "method": "adjusted",
+      "note": "Deeper honey in the undercurled locks framing the cheeks."
     }
   }
 }

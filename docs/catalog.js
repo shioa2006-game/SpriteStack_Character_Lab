@@ -107,9 +107,9 @@ const AssetCatalog = (() => {
         partyPreview: "preview.js", source: "characters/nagi/build_model.py",
         records: [["造形・あおぐ・雪原での検証", "research/adventurers/nagi/README.md"]],
       },
-      guildStaff("mimoza", "ミモザ", "ギルドの受付", "蜂蜜色のボブに丸眼鏡。左腕に依頼票を抱え、右手で一枚を差し出す。"),
-      guildStaff("dora", "ドーラ", "ギルドマスター", "赤銅の短髪と右目の眼帯。左脇に厚い依頼帳を抱え、右手を腰に当てて報告を待つ。"),
-      guildStaff("tonbo", "トンボ", "ギルドの鍛冶屋", "束ねた黒ひげに革前掛け。右手の角槌を下げたまま、左手の輪金具を光にかざす。"),
+      guildStaff("mimoza", "ミモザ", "ギルドの受付", "蜂蜜色のボブに白い花。腰の前で両手を重ね、微笑んで来訪者を迎える。"),
+      guildStaff("dora", "ドーラ", "ギルドマスター", "斜めに流した赤銅の短髪と右目の眼帯。左脇に革の依頼帳を抱え、腰に右手を置いて報告を聞く。"),
+      guildStaff("tonbo", "トンボ", "ギルドの鍛冶屋", "胸まで垂れた黒ひげを真鍮で束ねた鍛冶屋。右手の角槌を腿の横に下げ、来訪者を見ている。"),
       {
         id: "maren", name: "MAREN", displayName: "マレン", role: "青髪の剣士",
         type: "character", subtype: "humanoid", projects: [],

@@ -1,7 +1,7 @@
-"""Mimoza holds a sheaf to her left ribs and offers one loose commission."""
+"""Mimoza welcomes visitors with a lifted face and overlapping hands at her waist."""
 import numpy as np
 
-from characters.guild_tailoring import bar, ell, legs, paper_plane, sleeve
+from characters.guild_tailoring import bar, ell, legs, local_space, sleeve
 from characters.voxel_shapes import Volume, model_cli
 
 
@@ -35,59 +35,61 @@ def dress(v):
     ell(v,(0,1.81,19.88),(.76,.6,.65),"pine","chest")
 
 
-def bob_and_glasses(v):
-    x,y,z = v.x,v.y,v.z
-    ell(v,(0,.25,23.85),(3.03,2.54,3.18),"skin","head",2.2)
-    bob = v.oval((0,-.32,24.28),(3.64,2.98,3.78),2.3)
-    fringe = 25.31+.35*x+.32*np.cos(x*1.5)
-    v.paint(bob & ((y<.72) | (z>fringe) | ((abs(x)>2.53)&(y<1.83))),"honey","head")
-    for offset in (-1.6,.10,1.53):
-        v.path([(offset,-2.29,26.58),(offset+.69,-.92,27.72),
-                (offset+.46,.85,27.38),(offset-.64,2.13,25.56)],.42,"straw","head")
-        bar(v,(offset,-2.39,26.42),(offset-.59,-2.64,22.58),.57,"straw","head",.32)
-    for sign in (-1,1):
-        bar(v,(sign*2.6,.97,25.83),(sign*3.13,1.12,22.37),.87,"straw","head",.73)
-        bar(v,(sign*3.13,1.12,22.37),(sign*2.72,1.78,20.98),.79,"honey","head",.48)
-    # Clear lenses. The metal only occupies the annulus and bridge.
-    for sign in (-1,1):
-        cx=1.39*sign
-        ell(v,(cx,2.53,24.10),(.97,.67,.97),"skin","head",2.6)
-        ell(v,(cx,3.0,24.16),(.46,.39,.60),"eye","head",2.7)
-        radial=np.hypot((x-cx)/1.23,(z-24.10)/1.23)
-        depth=3.23-.14*abs(x)
-        rim=(radial<=1.18)&(radial>=.83)&(abs(y-depth)<.35)
-        v.paint(rim,"wire","head")
-        bar(v,(sign*2.49,2.91,24.19),(sign*3.16,.88,24.32),.30,"wire","head")
-    bar(v,(-.36,3.02,24.32),(.36,3.02,24.32),.30,"wire","head")
-    ell(v,(0,2.78,23.48),(.48,.52,.46),"skin","head")
-    smile=v.oval((.13,2.75,22.33),(1.04,.52,.60))
-    v.paint(smile & (z<22.64+.14*x),"smile","head")
-    pin=np.array([-3.34,1.17,25.65])
-    ell(v,pin+[-.39,-.55,.31],(.85,.72,.79),"pine","head")
-    bar(v,pin,pin+[-.83,-1.53,-2.48],.67,"pine","head",.46)
-    bar(v,pin,pin+[-.73,-.54,-3.25],.55,"pine","head",.34)
-    for angle in np.arange(5)*2*np.pi/5:
-        offset=np.array([.48*np.cos(angle),.55*np.cos(angle),.82*np.sin(angle)])
-        ell(v,pin+[-.31,.26,.05]+offset,(.58,.55,.59),"petal","head")
-    ell(v,pin+[-.56,.54,.01],(.43,.43,.45),"straw","head")
+def welcoming_face(v):
+    head = local_space(v, (0, .18, 24.2), 0, 10)
+    x, y, z = head.x, head.y, head.z
+    face = head.oval((0, .45, -.03), (3.28, 2.64, 3.38), 2.35)
+    head.paint(face, "skin", "head")
+
+    # The crown opens into two curtains from a part above her left brow.
+    # Leave the forehead and both cheeks in front of the side locks.
+    cap = head.oval((0, -.32, .15), (3.93, 3.06, 3.92), 2.28)
+    fringe = 3.05 - .61 * abs(x - .45)
+    behind = (y < .58) | ((abs(x) > 2.80) & (y < 1.62))
+    head.paint(cap & (behind | (z > fringe)), "honey", "head")
+    for sign in (-1, 1):
+        head.path([(.4, .35, 3.66), (sign*1.86, 1.45, 3.08),
+                   (sign*3.14, 1.65, 1.78)], .54, "straw", "head")
+        bar(head, (sign*3.12, 1.48, 1.82), (sign*3.63, .99, -.80),
+            .86, "honey", "head", .93)
+        bar(head, (sign*3.63, .99, -.80), (sign*2.94, 1.02, -2.86),
+            .93, "honey", "head", .55)
+        bar(head, (sign*3.00, 1.92, 1.45), (sign*3.33, 1.88, -1.38),
+            .65, "umber lock", "head", .75)
+        bar(head, (sign*3.33, 1.88, -1.38), (sign*2.68, 1.78, -2.82),
+            .75, "honey", "head", .52)
+        bar(head, (sign*3.46, .48, -.80), (sign*3.0, .70, -2.95),
+            .48, "straw", "head", .36)
+        bar(head, (sign*1.48, -2.61, 2.12), (sign*2.26, -2.36, -1.81),
+            .44, "straw", "head", .33)
+
+        # Each eye lies on a broad warm lid; the outer cheeks turn into profile.
+        ell(head, (sign*1.44, 2.75, .64), (.85, .44, .61), "ivory", "head")
+        ell(head, (sign*1.40, 3.12, .62), (.63, .43, .75), "eye", "head", 2.5)
+        bar(head, (sign*.94, 2.70, 1.65), (sign*1.88, 2.44, 1.78),
+            .25, "honey", "head", .22)
+        ell(head, (sign*2.13, 2.51, -.54), (.59, .30, .36), "rose", "head")
+
+    ell(head, (0, 2.97, -.25), (.48, .53, .54), "skin", "head")
+    smile = head.oval((0, 2.82, -1.32), (1.20, .63, .64))
+    head.paint(smile & (abs(z + 1.48 - .42*x*x) < .37), "smile", "head")
+
+    pin = np.array([-3.74, 1.58, 1.71])
+    ell(head, pin + [-.42, -.61, .12], (.94, .72, .76), "pine", "head")
+    bar(head, pin, pin + [-.77, -1.24, -2.85], .69, "pine", "head", .42)
+    bar(head, pin, pin + [-1.11, .17, -2.40], .71, "pine", "head", .46)
+    ell(head, pin + [.05, .05, .05], (1.16, .81, 1.30), "pine", "head")
+    for angle in np.arange(5) * 2*np.pi/5:
+        petal = np.array([.67*np.cos(angle), .66*np.cos(angle), .93*np.sin(angle)])
+        ell(head, pin + [-.24, .32, .10] + petal, (.60, .63, .65), "petal", "head")
+    ell(head, pin + [-.55, .72, .10], (.46, .49, .45), "straw", "head")
 
 
-def requests(v):
-    # Upright staggered leaves with visible warm page edges in the left arm.
-    for i in range(3):
-        u,h,d=paper_plane(v,(4.55+.25*i,2.15+.38*i,18.74-.24*i),
-                          (1,-.28,.10+.10*i),(.05+.055*i,0,1))
-        page=(abs(u)<1.82)&(abs(h)<3.15)&(abs(d)<.35)
-        v.paint(page,"ink","bundle")
-        v.paint(page & (abs(u)<1.51)&(abs(h)<2.85),"parchment","bundle")
-        v.paint(page & (abs(u)<1.08)&(abs(h-.8)<.24),"ink","bundle")
-    u,h,d=paper_plane(v,(-8.68,6.59,18.74),(1,.24,.25),(.1,-.78,.63))
-    sheet=(abs(u)<3.12)&(abs(h)<2.27)&(abs(d-.026*u*u)<.43)
-    v.paint(sheet,"parchment","sheet")
-    v.paint(sheet & ((h< -1.88)|(u< -2.78)),"seam","sheet")
-    v.paint(sheet & (abs(u+.22)<1.56)&(abs(h-.45)<.26),"ink","sheet")
-    for side in ("R","L"):
-        ell(v,v.joints["hand_"+side],(.89,.89,.80),"skin","hand_"+side,2.6)
+def folded_hands(v):
+    # Left palm supports the right fingers. Both wrists share the chest's breath.
+    left, right = v.joints["hand_L"], v.joints["hand_R"]
+    bar(v, left, left + [-1.16, .12, -.13], .73, "rose", "hand_L", .52)
+    bar(v, right, right + [1.33, .18, -.28], .73, "skin", "hand_R", .46)
 
 
 def build(config):
@@ -96,8 +98,8 @@ def build(config):
     dress(v)
     for side in ("R","L"):
         sleeve(v,side,"leaf","cream",1.47,1.01,.23)
-    bob_and_glasses(v)
-    requests(v)
+    welcoming_face(v)
+    folded_hands(v)
     return v.material,v.part
 
 

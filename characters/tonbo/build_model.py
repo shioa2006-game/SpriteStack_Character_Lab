@@ -1,4 +1,4 @@
-"""Tonbo sights along a raised iron fitting; his other hand carries a low short hammer."""
+"""Tonbo pauses by his anvil, his bound beard over the apron and hammer at his thigh."""
 import numpy as np
 
 from characters.guild_tailoring import bar, ell, legs, local_space, sleeve
@@ -36,43 +36,43 @@ def apron(v):
 
 
 def smith_head(v):
-    h=local_space(v,(0,.32,23.39),32,11)
-    ell(h,(0,-.13,.42),(3.36,2.96,3.51),"skin","head",2.1)
-    for sign in (-1,1):
-        ell(h,(sign*3.10,-.05,-.02),(.61,.73,.92),"skin","head")
-        ell(h,(sign*1.18,2.67,.51),(.65,.44,.52),"skin","head")
-        ell(h,(sign*1.18+.18,3.05,.56),(.51,.42,.53),"eye","head",2.6)
-        bar(h,(sign*.71,2.69,1.30),(sign*1.95,2.29,1.38),.36,"beard","head",.27)
-    ell(h,(.12,2.91,-.09),(.90,.86,.73),"skin","head")
-    # Broad cheeks taper to a forward-curling beard; tie and tuft remain proud in profile.
-    ell(h,(0,1.25,-2.15),(3.31,2.51,2.50),"beard","head")
-    for sign in (-1,1):
-        bar(h,(sign*2.80,.48,-.25),(sign*2.63,1.67,-2.37),.81,"beard","head",1.07)
-        bar(h,(sign*2.42,2.21,-1.79),(sign*.84,3.07,-4.21),1.00,"lock","head",.91)
-        bar(h,(sign*.29,3.22,-.69),(sign*1.98,2.85,-1.42),.60,"beard","head",.81)
-    bar(h,(0,2.60,-2.03),(.17,3.35,-4.86),1.61,"beard","head",.98)
-    bar(h,(.17,3.35,-4.68),(.22,3.47,-5.23),1.04,"brass","head",.91)
-    bar(h,(.22,3.47,-5.40),(.64,3.92,-6.91),.96,"beard","head",.58)
+    h = local_space(v, (0, .32, 23.75), 0, -3)
+    ell(h, (0, -.10, .38), (3.47, 2.98, 3.57), "skin", "head", 2.15)
+    for sign in (-1, 1):
+        ell(h, (sign*3.18, -.02, -.04), (.61, .74, .92), "skin", "head")
+        ell(h, (sign*1.48, 2.65, 1.02), (.98, .59, .68), "linen", "head")
+        ell(h, (sign*1.31, 3.08, 1.00), (.58, .46, .62), "eye", "head", 2.5)
+        bar(h, (sign*.80, 2.72, 2.01), (sign*2.12, 2.30, 2.23),
+            .46, "lock", "head", .38)
+    ell(h, (0, 2.98, -.10), (.95, 1.02, .80), "skin", "head")
+
+    # Wide cheek fans converge into a single bound tail ahead of the leather bib.
+    ell(h, (0, 1.35, -2.29), (3.67, 2.49, 2.70), "beard", "head")
+    for sign in (-1, 1):
+        bar(h, (sign*3.01, .55, -.12), (sign*3.13, 1.90, -2.60),
+            .85, "beard", "head", 1.04)
+        bar(h, (sign*2.95, 1.92, -2.55), (sign*1.25, 3.16, -5.44),
+            1.04, "beard", "head", .95)
+        bar(h, (sign*2.38, 2.93, -2.08), (sign*.92, 3.65, -5.68),
+            .81, "lock", "head", .59)
+        bar(h, (sign*.36, 3.46, -1.23), (sign*2.09, 3.05, -1.87),
+            .66, "lock", "head", .69)
+    bar(h, (0, 2.9, -2.48), (0, 3.85, -6.27), 1.74, "beard", "head", 1.08)
+    bar(h, (0, 3.86, -6.18), (.06, 4.00, -6.90), 1.15, "brass", "head", 1.0)
+    bar(h, (.08, 4.02, -7.13), (.38, 4.36, -8.50), .95, "beard", "head", .49)
 
 
-def tools(v):
-    hand=v.joints["hand_R"]
-    bar(v,hand+[.27,-.78,1.10],(-8.68,4.68,5.95),.60,"hide","hammer",.69)
-    q=local_space(v,(-8.74,4.80,5.85),-23,9)
-    head=q.oval((0,0,0),(2.43,1.29,1.33),5)
-    q.paint(head,"iron","hammer")
-    q.paint(head & (abs(q.x)>1.83),"edge","hammer")
-    ell(v,hand,(1.22,1.26,1.24),"skin","hand_R",2.6)
-    # The off-centre fingers grasp the lower-right rim, leaving the bore open.
-    q=local_space(v,(9.90,2.68,27.54),6,-9)
-    radius=np.hypot(q.x,q.z)
-    rim=(radius>=1.50)&(radius<=2.55)&(abs(q.y)<.55)
-    q.paint(rim,"iron","ring")
-    q.paint(rim & ((radius<1.80)|((radius>2.10)&(q.z>.06))),"edge","ring")
-    for angle in (30,150,250):
-        a=np.radians(angle)
-        ell(q,(1.93*np.cos(a),.40,1.93*np.sin(a)),(.45,.35,.45),"edge","ring")
-    ell(v,v.joints["hand_L"],(1.19,1.03,1.10),"skin","hand_L",2.5)
+def lowered_hammer(v):
+    hand = v.joints["hand_R"]
+    head_center = hand + [-.98, 1.12, -5.37]
+    bar(v, hand + [.24, -.32, 1.06], head_center, .61, "hide", "hammer", .69)
+    q = local_space(v, head_center, -17, 7)
+    head = q.oval((0, 0, 0), (2.43, 1.29, 1.33), 5)
+    q.paint(head, "iron", "hammer")
+    q.paint(head & (abs(q.x) > 1.83), "edge", "hammer")
+    ell(v, hand, (1.21, 1.24, 1.20), "skin", "hand_R", 2.6)
+    palm = v.joints["hand_L"]
+    ell(v, palm, (1.02, 1.02, 1.31), "skin", "hand_L", 2.45)
 
 
 def build(config):
@@ -85,7 +85,7 @@ def build(config):
         bar(v,el+.68*(hand-el),el+.96*(hand-el),1.54,"hide","fore_"+side,1.26)
         bar(v,el+.73*(hand-el),el+.77*(hand-el),1.55,"welt","fore_"+side)
     smith_head(v)
-    tools(v)
+    lowered_hammer(v)
     return v.material,v.part
 
 

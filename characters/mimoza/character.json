@@ -10,16 +10,16 @@
       {
         "name": "honey",
         "group": "hair",
-        "shadow": "95633c",
-        "base": "d59b57",
-        "light": "f7cd83"
+        "shadow": "855336",
+        "base": "bf8542",
+        "light": "e5ab5e"
       },
       {
         "name": "straw",
         "group": "hair",
-        "shadow": "b07a47",
-        "base": "e4b675",
-        "light": "ffdfa0"
+        "shadow": "b17b47",
+        "base": "deb16c",
+        "light": "f6cd88"
       },
       {
         "name": "leaf",
@@ -57,20 +57,6 @@
         "light": "698363"
       },
       {
-        "name": "parchment",
-        "group": "paper",
-        "shadow": "c09b66",
-        "base": "f1cf95",
-        "light": "ffe8b6"
-      },
-      {
-        "name": "ink",
-        "group": "ink",
-        "shadow": "725039",
-        "base": "98694a",
-        "light": "b98d61"
-      },
-      {
         "name": "skin",
         "group": "skin",
         "shadow": "c68967",
@@ -80,23 +66,16 @@
       {
         "name": "eye",
         "group": "eye",
-        "shadow": "213c38",
-        "base": "365747",
-        "light": "547662"
-      },
-      {
-        "name": "wire",
-        "group": "rim",
-        "shadow": "615042",
-        "base": "81644a",
-        "light": "b49769"
+        "shadow": "192e2d",
+        "base": "294738",
+        "light": "385a49"
       },
       {
         "name": "petal",
         "group": "flower",
-        "shadow": "c1b19b",
-        "base": "f1e5cc",
-        "light": "fff6dd"
+        "shadow": "c1bbb0",
+        "base": "f2ecde",
+        "light": "fffbf2"
       },
       {
         "name": "shoe",
@@ -108,46 +87,56 @@
       {
         "name": "smile",
         "group": "mouth",
-        "shadow": "804c41",
-        "base": "b96d56",
-        "light": "d99374"
+        "shadow": "8f4f49",
+        "base": "ad6255",
+        "light": "c8826c"
+      },
+      {
+        "name": "ivory",
+        "group": "skin",
+        "shadow": "d0b498",
+        "base": "f0d7b6",
+        "light": "fee8cd"
+      },
+      {
+        "name": "rose",
+        "group": "skin",
+        "shadow": "bf8067",
+        "base": "dc997a",
+        "light": "ecad91"
+      },
+      {
+        "name": "umber lock",
+        "group": "hair",
+        "shadow": "7f5037",
+        "base": "aa7140",
+        "light": "c78f50"
       }
     ]
   },
   "rig": {
-    "parts": ["head", "chest", "pelvis", "thigh_R", "shin_R", "boot_R", "upper_R", "fore_R", "hand_R", "thigh_L", "shin_L", "boot_L", "upper_L", "fore_L", "hand_L", "sheet", "bundle"],
+    "parts": ["head", "chest", "pelvis", "thigh_R", "shin_R", "boot_R", "upper_R", "fore_R", "hand_R", "thigh_L", "shin_L", "boot_L", "upper_L", "fore_L", "hand_L"],
     "rest": {
       "pelvis": [0, 0, 12.8],
       "chest": [0, 0, 17.2],
       "neck": [0, 0.25, 20.9],
-      "head": [0, 0.15, 24.2],
+      "head": [0, 0.18, 24.2],
       "hip_R": [-1.45, 0, 12.4],
       "knee_R": [-1.55, 0.35, 7.2],
       "ankle_R": [-1.65, 0.1, 1.75],
       "hip_L": [1.45, 0, 12.4],
       "knee_L": [1.45, 0.75, 7.2],
       "ankle_L": [1.7, 1, 1.75],
-      "shoulder_R": [-2.9, -0.1, 19.6],
-      "elbow_R": [-4.75, 1.85, 17.0],
-      "hand_R": [-6.35, 5.1, 19.15],
-      "shoulder_L": [2.9, -0.1, 19.6],
-      "elbow_L": [4.1, 0.6, 15.6],
-      "hand_L": [4.65, 3, 16.95],
+      "shoulder_R": [-2.82, 0, 19.15],
+      "elbow_R": [-3.84, 1.03, 14.4],
+      "hand_R": [-0.58, 3.3, 13.88],
+      "shoulder_L": [2.82, 0, 19.15],
+      "elbow_L": [3.73, 1.0, 14.36],
+      "hand_L": [0.53, 2.93, 13.28],
       "toe_L": [1.7, 1.85, 0],
-      "toe_R": [-1.65, 0.95, 0],
-      "paper_corner": [-9.5, 8.2, 18.25],
-      "bundle_top": [4.4, 2.8, 21.1]
+      "toe_R": [-1.65, 0.95, 0]
     },
-    "attachments": {
-      "sheet": {
-        "hand": "hand_R",
-        "marker": "paper_corner"
-      },
-      "bundle": {
-        "hand": "hand_L",
-        "marker": "bundle_top"
-      }
-    }
+    "attachments": {}
   },
   "posed_volume": {
     "origin_xyz": [-18, -9, -2],
@@ -179,40 +168,32 @@
   "breathe": {
     "clip": "../../motions/breathe.json",
     "cell": 64,
-    "lift_scale": 0.88,
-    "lean_scale": 2.15,
-    "wrist": {
-      "R": {
-        "axis": [1, 0, 0],
-        "degrees_per_lift": 4
-      }
-    },
-    "head_follow": 0.15
+    "lift_scale": 0.86,
+    "lean_scale": 2.35,
+    "head_follow": 0.11
   },
   "measurements": {
-    "lowest_z": {
-      "paper floor": [8]
-    },
+    "lowest_z": {},
     "visibility": {
-      "glasses": {
+      "eyes": {
+        "part": "head",
+        "materials": [9]
+      },
+      "smile": {
         "part": "head",
         "materials": [12]
       },
-      "eyes": {
+      "flower and bow": {
         "part": "head",
-        "materials": [11]
+        "materials": [10, 7]
       },
-      "offered page": {
-        "part": "sheet",
-        "materials": [8, 9]
+      "left palm": {
+        "part": "hand_L",
+        "materials": [8, 14]
       },
-      "bundle": {
-        "part": "bundle",
-        "materials": [8, 9]
-      },
-      "bow": {
-        "part": "head",
-        "materials": [7, 13]
+      "right palm": {
+        "part": "hand_R",
+        "materials": [8]
       }
     }
   }

@@ -17,16 +17,16 @@
       {
         "name": "beard",
         "group": "beard",
-        "shadow": "29262b",
-        "base": "3e3536",
-        "light": "594846"
+        "shadow": "252329",
+        "base": "352e32",
+        "light": "453a3a"
       },
       {
         "name": "lock",
         "group": "beard",
-        "shadow": "3b3235",
-        "base": "534346",
-        "light": "70594f"
+        "shadow": "332e33",
+        "base": "554547",
+        "light": "6b5753"
       },
       {
         "name": "apron",
@@ -73,9 +73,9 @@
       {
         "name": "brass",
         "group": "brass",
-        "shadow": "ac7843",
-        "base": "d9a451",
-        "light": "ffce79"
+        "shadow": "9c6336",
+        "base": "d4a557",
+        "light": "f4cf7f"
       },
       {
         "name": "pants",
@@ -87,19 +87,19 @@
       {
         "name": "eye",
         "group": "eye",
-        "shadow": "29262a",
-        "base": "403333",
-        "light": "594038"
+        "shadow": "231e20",
+        "base": "332829",
+        "light": "493638"
       }
     ]
   },
   "rig": {
-    "parts": ["head", "chest", "pelvis", "thigh_R", "shin_R", "boot_R", "upper_R", "fore_R", "hand_R", "thigh_L", "shin_L", "boot_L", "upper_L", "fore_L", "hand_L", "hammer", "ring"],
+    "parts": ["head", "chest", "pelvis", "thigh_R", "shin_R", "boot_R", "upper_R", "fore_R", "hand_R", "thigh_L", "shin_L", "boot_L", "upper_L", "fore_L", "hand_L", "hammer"],
     "rest": {
       "pelvis": [0, 0, 12.35],
       "chest": [0, 0, 17.0],
       "neck": [0, 0, 20.95],
-      "head": [0, 0.2, 23.7],
+      "head": [0, 0.32, 23.75],
       "hip_R": [-2.25, 0, 12.1],
       "knee_R": [-3.05, 0.8, 7.25],
       "ankle_R": [-3.65, 0.5, 1.9],
@@ -107,24 +107,19 @@
       "knee_L": [3.05, 0.65, 7.15],
       "ankle_L": [3.65, -0.15, 1.9],
       "shoulder_R": [-4.65, -0.1, 19.6],
-      "elbow_R": [-6.55, 0.6, 15.7],
-      "hand_R": [-7.35, 2.65, 11.4],
-      "shoulder_L": [4.65, -0.1, 19.6],
-      "elbow_L": [7.85, 1.05, 18.85],
-      "hand_L": [11, 2.2, 25.5],
+      "elbow_R": [-6.16, 0.24, 15.38],
+      "hand_R": [-6.55, 1.48, 11.01],
+      "shoulder_L": [4.61, -0.1, 19.48],
+      "elbow_L": [6.07, -0.05, 15.3],
+      "hand_L": [5.76, 1.36, 11.52],
       "toe_L": [3.65, 0.7, 0],
       "toe_R": [-3.65, 1.35, 0],
-      "hammer_face": [-9.2, 5, 5.8],
-      "ring_crown": [9.8, 2.8, 29.7]
+      "hammer_face": [-7.53, 2.6, 5.64]
     },
     "attachments": {
       "hammer": {
         "hand": "hand_R",
         "marker": "hammer_face"
-      },
-      "ring": {
-        "hand": "hand_L",
-        "marker": "ring_crown"
       }
     }
   },
@@ -158,32 +153,30 @@
   "breathe": {
     "clip": "../../motions/breathe.json",
     "cell": 64,
-    "lift_scale": 0.38,
-    "lean_scale": 1.25,
-    "wrist": {
-      "L": {
-        "axis": [0.25, 1, 0.65],
-        "degrees_per_lift": 12
-      }
-    },
-    "head_follow": 0.16
+    "lift_scale": 0.54,
+    "lean_scale": 1.45,
+    "head_follow": 0.12
   },
   "measurements": {
     "lowest_z": {
       "hammer floor": [8]
     },
     "visibility": {
-      "ring": {
-        "part": "ring",
-        "materials": [8, 9]
+      "eyes": {
+        "part": "head",
+        "materials": [12]
       },
-      "hammer": {
-        "part": "hammer",
-        "materials": [8, 9]
+      "bound beard": {
+        "part": "head",
+        "materials": [2, 3]
       },
       "beard tie": {
         "part": "head",
         "materials": [10]
+      },
+      "hammer": {
+        "part": "hammer",
+        "materials": [8, 9]
       },
       "bib": {
         "part": "chest",

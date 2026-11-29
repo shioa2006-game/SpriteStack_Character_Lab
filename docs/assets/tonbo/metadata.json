@@ -61,8 +61,7 @@
     "upper_L": 13,
     "fore_L": 14,
     "hand_L": 15,
-    "hammer": 16,
-    "ring": 17
+    "hammer": 16
   },
   "animations": {}
 }
