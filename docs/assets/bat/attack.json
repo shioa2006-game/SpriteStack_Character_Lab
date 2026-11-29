@@ -1,0 +1,48 @@
+{
+  "animations": {
+    "attack": {
+      "cell": [
+        80,
+        80
+      ],
+      "anchor": [
+        40,
+        65
+      ],
+      "rgba_sha256": "af581288dbc021b2a0455253888209528c857e27ac7806e3089c81a157960f9c",
+      "fps": 10,
+      "durations_ms": [
+        65,
+        100,
+        85,
+        55,
+        80,
+        85,
+        115,
+        85
+      ],
+      "phase_names": [
+        "hover",
+        "rise",
+        "gather",
+        "dive",
+        "bite",
+        "brake",
+        "climb",
+        "hover"
+      ],
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 8,
+      "loop": false
+    }
+  }
+}

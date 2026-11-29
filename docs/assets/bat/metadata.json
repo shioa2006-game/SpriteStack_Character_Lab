@@ -1,0 +1,39 @@
+{
+  "version": 3,
+  "camera": {
+    "pitch_deg": 24,
+    "pixels_per_unit": 1.5,
+    "base_pivot": [
+      32,
+      57
+    ]
+  },
+  "neutral": {
+    "cell": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      57
+    ],
+    "rgba_sha256": "b1e02fb28aef7bef2d9260febec701f27cd048e5c559460ffe6c65af1e2cda18",
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns"
+  },
+  "animations": {},
+  "altitude": {
+    "body_center_z": 17,
+    "included_in_pixels": true,
+    "anchor": "floor below resting body"
+  }
+}

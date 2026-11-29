@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "model": {
+    "materials": "materials.npz",
+    "part_ids": "part_ids.npz",
+    "origin_xyz": [
+      -18,
+      -10,
+      0
+    ],
+    "voxel_size_xyz": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "palette": [
+      {
+        "name": "joint",
+        "group": "joint",
+        "shadow": "393237",
+        "base": "534743",
+        "light": "716056"
+      },
+      {
+        "name": "stone",
+        "group": "rock",
+        "shadow": "514344",
+        "base": "8d7663",
+        "light": "b9a087"
+      },
+      {
+        "name": "slab",
+        "group": "rock",
+        "shadow": "6a5650",
+        "base": "a58b74",
+        "light": "cfbaa0"
+      },
+      {
+        "name": "edge",
+        "group": "rock",
+        "shadow": "937c66",
+        "base": "c8ab88",
+        "light": "e2cbab"
+      },
+      {
+        "name": "socket",
+        "group": "socket",
+        "shadow": "2c2630",
+        "base": "493b36",
+        "light": "604737"
+      },
+      {
+        "name": "eyes",
+        "group": "eyes",
+        "shadow": "bb561c",
+        "base": "ffad36",
+        "light": "ffe09a"
+      },
+      {
+        "name": "knuckle face",
+        "group": "rock",
+        "shadow": "69534b",
+        "base": "a08771",
+        "light": "c9b098"
+      }
+    ],
+    "shape_zyx": [
+      64,
+      44,
+      72
+    ]
+  },
+  "rig": {
+    "parts": [
+      "head",
+      "chest",
+      "pelvis",
+      "thigh_R",
+      "shin_R",
+      "boot_R",
+      "upper_R",
+      "fore_R",
+      "hand_R",
+      "thigh_L",
+      "shin_L",
+      "boot_L",
+      "upper_L",
+      "fore_L",
+      "hand_L",
+      "knuckles"
+    ],
+    "rest": {
+      "pelvis": [
+        0,
+        -0.65,
+        11.7
+      ],
+      "chest": [
+        0,
+        -0.55,
+        20
+      ],
+      "neck": [
+        0,
+        1.5,
+        24
+      ],
+      "head": [
+        0,
+        2.8,
+        25.2
+      ],
+      "knuckle": [
+        -12.7,
+        5.5,
+        7.3
+      ],
+      "hip_R": [
+        -2.95,
+        -0.65,
+        11.3
+      ],
+      "knee_R": [
+        -5.25,
+        2.7,
+        6.8
+      ],
+      "ankle_R": [
+        -3.85,
+        -0.65,
+        2.1
+      ],
+      "toe_R": [
+        -4.13,
+        3.4,
+        0
+      ],
+      "shoulder_R": [
+        -7.7,
+        -0.45,
+        22.2
+      ],
+      "elbow_R": [
+        -11.7,
+        -1.9,
+        15.1
+      ],
+      "hand_R": [
+        -12.4,
+        2.65,
+        7.65
+      ],
+      "hip_L": [
+        2.95,
+        -0.65,
+        11.3
+      ],
+      "knee_L": [
+        5.25,
+        2.7,
+        6.8
+      ],
+      "ankle_L": [
+        3.85,
+        -0.65,
+        2.1
+      ],
+      "toe_L": [
+        4.13,
+        3.4,
+        0
+      ],
+      "shoulder_L": [
+        7.7,
+        -0.45,
+        22.2
+      ],
+      "elbow_L": [
+        11.7,
+        -1.9,
+        15.1
+      ],
+      "hand_L": [
+        12.4,
+        2.65,
+        7.65
+      ]
+    },
+    "attachments": {
+      "knuckles": {
+        "hand": "hand_R",
+        "marker": "knuckle"
+      }
+    }
+  },
+  "view": {
+    "directions": {
+      "S": 0,
+      "SW": -45,
+      "W": -90,
+      "NW": -135,
+      "N": -180,
+      "NE": -225,
+      "E": -270,
+      "SE": -315
+    },
+    "camera": {
+      "pitch_deg": 24,
+      "pixels_per_unit": 1.5,
+      "base_pivot": [
+        32,
+        57
+      ]
+    },
+    "neutral_cell": 64,
+    "render_cell": 64,
+    "neutral_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "posed_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "outline_rgb": [
+      37,
+      29,
+      41
+    ]
+  },
+  "posed_volume": {
+    "origin_xyz": [
+      -21,
+      -15,
+      -4
+    ],
+    "limit_xyz": [
+      22,
+      28,
+      37
+    ],
+    "voxel_size": 0.5
+  },
+  "walk": {
+    "clip": "../../motions/walk.json",
+    "cell": 64,
+    "tuning": {
+      "hip_yaw_scale": 0.24,
+      "head_lateral_scale": 0.25,
+      "head_forward_offset": 0.12,
+      "head_bob_scale": 0.3,
+      "stance_start_y": 1.9665,
+      "knee_pole": [
+        6,
+        2,
+        0.1
+      ],
+      "arm_swing_scale": {
+        "R": -0.9,
+        "L": 0.9
+      },
+      "hand_outward": 0.4,
+      "hand_lift_scale": 0.29,
+      "hand_lift": 0.65,
+      "wrist_pitch_scale": {
+        "R": 1.1,
+        "L": 2.4
+      },
+      "wrist_pitch": 0,
+      "wrist_yaw_scale": 0.27,
+      "elbow_pole": [
+        6,
+        -4,
+        -1.5
+      ],
+      "stride_scale": 0.69,
+      "swing_lift_scale": 1.1,
+      "root_bob_scale": 2.4,
+      "root_level_offset": 1.25,
+      "torso_lean": 2.8,
+      "root_sway_scale": 2.05,
+      "twist_scale": 0.76
+    },
+    "head": {
+      "follow": [
+        0.42,
+        0.35,
+        0.45
+      ],
+      "snap": 0.5
+    },
+    "fps": 7
+  },
+  "attack": {
+    "clip": "../golem/punch.json",
+    "cell": 80,
+    "follow_cloth": false,
+    "tuning": {
+      "hip_yaw_scale": 0.38,
+      "head_snap": 0.5,
+      "head_yaw_scale": 0.2,
+      "head_lean_scale": 0.27,
+      "step_side": "L",
+      "knee_pole": [
+        2.5,
+        7,
+        0
+      ],
+      "main_hand_side": "R",
+      "weapon_axis": [
+        0,
+        1,
+        0
+      ],
+      "support_yaw_offset": 0,
+      "support_hand_lift": 0,
+      "support_wrist_yaw_scale": 0.35,
+      "support_wrist_pitch": 0,
+      "support_elbow_pole": [
+        6,
+        -3,
+        -1.2
+      ]
+    },
+    "posed_volume": {
+      "origin_xyz": [
+        -25,
+        -17,
+        -4
+      ],
+      "limit_xyz": [
+        24,
+        29,
+        37
+      ],
+      "voxel_size": 0.5
+    }
+  },
+  "measurements": {
+    "lowest_z": {},
+    "visibility": {
+      "fist": {
+        "part": "knuckles",
+        "materials": [
+          2,
+          3,
+          4,
+          7
+        ]
+      },
+      "eyes": {
+        "part": "head",
+        "materials": [
+          6
+        ]
+      }
+    }
+  },
+  "breathe": {
+    "clip": "../golem/settle.json",
+    "cell": 64,
+    "lift_scale": 1,
+    "lean_scale": 1,
+    "head_follow": 0,
+    "lean_axis": [
+      0.25,
+      1,
+      0
+    ]
+  }
+}

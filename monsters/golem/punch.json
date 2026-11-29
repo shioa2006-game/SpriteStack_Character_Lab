@@ -1,0 +1,221 @@
+{
+  "fps": 8,
+  "poses": [
+    "guard",
+    "load",
+    "draw back",
+    "step",
+    "impact",
+    "follow through",
+    "withdraw",
+    "guard"
+  ],
+  "durations_ms": [
+    90,
+    125,
+    165,
+    65,
+    95,
+    120,
+    140,
+    80
+  ],
+  "keys": [
+    {},
+    {
+      "root": [
+        -0.3,
+        -0.2,
+        -0.55
+      ],
+      "yaw": 10,
+      "lean": -2,
+      "front_step": 0.25,
+      "front_lift": 0.55,
+      "hand_R": [
+        -12,
+        -0.65,
+        10
+      ],
+      "elbow_pole_R": [
+        -5,
+        -3,
+        0
+      ],
+      "aim": [
+        0,
+        0.95,
+        0.3
+      ],
+      "support_delta": [
+        0.3,
+        -0.4,
+        1.2
+      ]
+    },
+    {
+      "root": [
+        -0.8,
+        -0.7,
+        -1.2
+      ],
+      "yaw": 28,
+      "lean": -5,
+      "front_step": 0.8,
+      "front_lift": 1.85,
+      "hand_R": [
+        -12.8,
+        -3.2,
+        14.2
+      ],
+      "elbow_pole_R": [
+        -5,
+        -3,
+        0
+      ],
+      "aim": [
+        0,
+        0.95,
+        0.3
+      ],
+      "support_delta": [
+        0.3,
+        -0.4,
+        1.2
+      ]
+    },
+    {
+      "root": [
+        -0.6,
+        0.4,
+        -0.95
+      ],
+      "yaw": 12,
+      "lean": 4,
+      "front_step": 2.6,
+      "front_lift": 1.25,
+      "hand_R": [
+        -12.5,
+        4.8,
+        15.7
+      ],
+      "elbow_pole_R": [
+        -5,
+        -3,
+        0
+      ],
+      "aim": [
+        0,
+        0.95,
+        0.3
+      ],
+      "support_delta": [
+        0.3,
+        -0.4,
+        1.2
+      ]
+    },
+    {
+      "root": [
+        0,
+        2.35,
+        -1.18
+      ],
+      "yaw": -37,
+      "lean": 14,
+      "front_step": 3.6,
+      "front_lift": 0,
+      "hand_R": [
+        -5.0,
+        18.4,
+        26.5
+      ],
+      "elbow_pole_R": [
+        -5,
+        -3,
+        0
+      ],
+      "aim": [
+        0.04,
+        1,
+        -0.14
+      ],
+      "support_delta": [
+        0.3,
+        -0.4,
+        1.2
+      ]
+    },
+    {
+      "root": [
+        0,
+        2.35,
+        -1.18
+      ],
+      "yaw": -41,
+      "lean": 14,
+      "front_step": 3.6,
+      "front_lift": 0,
+      "hand_R": [
+        -4.0,
+        17.75,
+        24.8
+      ],
+      "elbow_pole_R": [
+        -5,
+        -3,
+        0
+      ],
+      "aim": [
+        0.04,
+        1,
+        -0.43
+      ],
+      "support_delta": [
+        0.3,
+        -0.4,
+        1.2
+      ]
+    },
+    {
+      "root": [
+        0.12,
+        0.8,
+        -0.66
+      ],
+      "yaw": -10,
+      "lean": 6,
+      "front_step": 1.7,
+      "front_lift": 0.7,
+      "hand_R": [
+        -10,
+        8,
+        9.6
+      ],
+      "elbow_pole_R": [
+        -5,
+        -3,
+        0
+      ],
+      "aim": [
+        0,
+        1,
+        -0.23
+      ],
+      "support_delta": [
+        0.3,
+        -0.4,
+        1.2
+      ]
+    },
+    {}
+  ],
+  "events": [
+    {
+      "name": "fist_impact",
+      "frame": 4,
+      "marker": "knuckle",
+      "direction_source": "marker_travel"
+    }
+  ]
+}

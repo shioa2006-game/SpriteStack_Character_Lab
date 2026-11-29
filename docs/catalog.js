@@ -10,12 +10,14 @@ const AssetCatalog = (() => {
   const walkGif = { ...walk, gif: "walk.gif" };
   const attack = { id: "attack", label: "攻撃", sheet: "attack.png", metadata: "attack.json", gif: "attack.gif", previewLoop: true };
   const partyAttack = { ...attack, next: "breathe" };
-  const fieldMonster = (id, displayName, role, description) => ({
-    id, name: id.toUpperCase(), displayName, role, description, type: "monster", subtype: "humanoid",
+  const fieldMonster = (id, displayName, role, description, subtype = "humanoid", study = "guildward_monsters") => ({
+    id, name: id.toUpperCase(), displayName, role, description, type: "monster", subtype,
     projects: ["guildward"], status: "published", directory: "assets/"+id+"/", thumbnail: "idle.png",
-    directions: compass, views: [{...still, gif:"idle.gif"}, breathe, walkGif, partyAttack],
+    directions: compass, views: [{...still, gif:"idle.gif"},
+      ...(subtype === "flying" ? [{...breathe,label:"滞空"},{...walkGif,label:"飛行"},{...partyAttack,label:"急襲"}] :
+        [breathe, walkGif, partyAttack])],
     partyPreview: "preview.js", source: "monsters/"+id+"/build_model.py",
-    records: [["原寸比較・動作・再生成", "research/guildward_monsters/README.md"]],
+    records: [["原寸比較・動作・再生成", "research/"+study+"/README.md"]],
   });
   const guildNpc = (id, displayName, role, description, study = "staff", name = id.toUpperCase()) => ({
     id, name, displayName, role, description, type: "character", subtype: "npc",
@@ -46,7 +48,7 @@ const AssetCatalog = (() => {
 
   return {
     repository: "https://github.com/shioa2006-game/SpriteStack_Character_Lab/blob/main/",
-    subtypes: { adventurer: "冒険者", npc: "NPC", humanoid: "人型", cargo: "荷物", treasure: "宝物", terrain: "地形の仕掛け", mechanism: "遺跡と渡り場", interior: "ギルドの内装", landmark:"屋外の建物・目印", alpine:"第二章の仕掛け" },
+    subtypes: { adventurer: "冒険者", npc: "NPC", humanoid: "人型", construct: "構造体", flying: "飛行", cargo: "荷物", treasure: "宝物", terrain: "地形の仕掛け", mechanism: "遺跡と渡り場", interior: "ギルドの内装", landmark:"屋外の建物・目印", alpine:"第二章の仕掛け" },
     projects: [{
       id: "guildward", name: "GUILDWARD",
       description: "ONE PROMPT WORLDSから発展した、BEYOND ONE PROMPTの第2作。",
@@ -58,6 +60,8 @@ const AssetCatalog = (() => {
       fieldPreviews: [["屋外の道と建物","outdoor-study.html?scene=road"],["第二章の雪原と仕掛け","outdoor-study.html?scene=snow"]],
       rescuePreviews: [["ボロとダンの歩行","party.html?scene=quarry"],["ゴヘイとミツの歩行","party.html?scene=lake"],["ロウとキヌの歩行","party.html?scene=wolves"]],
       encounters: [
+        {id:"quarry-enemies", title:"石切り場の岩人形と洞コウモリ", members:["gard","golem","bat"], direction:"SW", targetCellUnits:14},
+        {id:"golem-pair", title:"石床・雪面の岩人形2種", members:["golem","icegolem"], direction:"SE", floors:["stone","snow"]},
         {id:"pass", title:"石床の小鬼と骨の射手", members:["gard","goblin","archer"], direction:"SW"},
         {id:"granary", title:"米倉の小鬼と盗っ人小鬼", members:["goblin","raider","goblin","raider"], direction:"W"},
         {id:"snowfield", title:"雪面の小鬼3種", members:["goblin","raider","snowgob"], direction:"SE"},
@@ -203,6 +207,9 @@ const AssetCatalog = (() => {
       fieldMonster("raider","盗っ人小鬼","米倉を狙う小鬼","黄土色の肌に暗い紫の上衣。小鬼の群れに交じって米倉へ向かう。"),
       fieldMonster("snowgob","雪小鬼","雪原の小鬼","白灰色の耳、青灰色の上衣と氷色の目。雪を踏む足先は濃い灰色。"),
       fieldMonster("archer","骨の射手","高所から狙う弓手","細い肋骨と赤い眼窩。左手の弓を上げ、右手で矢を引き絞る。"),
+      fieldMonster("golem","岩人形","石切り場の重打撃","肩岩に埋まった琥珀色の目。短い脚で踏ん張り、低い右拳を振り出す。","construct","quarry_monsters"),
+      fieldMonster("icegolem","氷の岩人形","雪国の重打撃","青緑の稜と深い青の継ぎ目を持つ氷の体。同じ重い足取りで進む。","construct","quarry_monsters"),
+      fieldMonster("bat","洞コウモリ","石切り場の飛行敵","黒紫の胴と大きな耳。赤紫の翼を畳んで急降下し、翼を開いて滞空に戻る。","flying","quarry_monsters"),
       {
         id: "goblin_brute", name: "GOBLIN BRUTE", displayName: "ゴブリン戦士", role: "鉄帯の棍棒",
         type: "monster", subtype: "humanoid", projects: [],

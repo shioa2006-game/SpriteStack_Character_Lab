@@ -1,0 +1,122 @@
+{
+  "image_size": [
+    1810,
+    1125
+  ],
+  "materials": {
+    "joint": {
+      "coordinates": [
+        [
+          411,
+          660
+        ],
+        [
+          456,
+          606
+        ],
+        [
+          477,
+          637
+        ]
+      ],
+      "shadow": "4e4541",
+      "base": "5f4f4b",
+      "light": "7d685c"
+    },
+    "stone": {
+      "coordinates": [
+        [
+          185,
+          438
+        ],
+        [
+          219,
+          380
+        ],
+        [
+          279,
+          320
+        ]
+      ],
+      "shadow": "58504e",
+      "base": "c5a390",
+      "light": "f2c4a2"
+    },
+    "slab": {
+      "coordinates": [
+        [
+          173,
+          390
+        ],
+        [
+          314,
+          306
+        ],
+        [
+          343,
+          265
+        ]
+      ],
+      "shadow": "796964",
+      "base": "f1d7ba",
+      "light": "eed0bc"
+    },
+    "edge": {
+      "coordinates": [
+        [
+          334,
+          286
+        ],
+        [
+          324,
+          274
+        ],
+        [
+          345,
+          260
+        ]
+      ],
+      "shadow": "e0c9bb",
+      "base": "e1c1aa",
+      "light": "c9ada3"
+    },
+    "socket": {
+      "coordinates": [
+        [
+          573,
+          428
+        ],
+        [
+          551,
+          413
+        ],
+        [
+          609,
+          446
+        ]
+      ],
+      "shadow": "b29074",
+      "base": "56473d",
+      "light": "a98a79"
+    },
+    "eyes": {
+      "coordinates": [
+        [
+          568,
+          405
+        ],
+        [
+          580,
+          407
+        ],
+        [
+          582,
+          405
+        ]
+      ],
+      "shadow": "e38a1e",
+      "base": "fabb4a",
+      "light": "fabf56"
+    }
+  }
+}

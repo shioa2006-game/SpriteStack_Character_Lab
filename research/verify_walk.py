@@ -208,10 +208,11 @@ def check_anchor(report, character, out, frames, poses, quality):
     pivot_y = camera["base_pivot"][1] + (cell - view["neutral_cell"]) // 2
     pitch = np.radians(camera["pitch_deg"])
     boots = [character.parts["boot_R"], character.parts["boot_L"]]
+    stance = character.motions["walk"]["contact"]["inclusive_stance_cyclic"]
     ground_layer = int(round(-grid.origin[2] / grid.spacing[2]))
     with Image.open(out / "walk_part_ids.png") as image:
         atlas = np.asarray(image)
-    offsets, drift = {}, {}
+    offsets, drift, occluded = {}, {}, []
     limit_x = quality.get("max_center_drift_px", 3)
     for row, (direction, yaw) in enumerate(view["directions"].items()):
         theta = np.radians(yaw)
@@ -226,7 +227,19 @@ def check_anchor(report, character, out, frames, poses, quality):
                                        np.full(len(soles), grid.origin[2] + (ground_layer + .5) * grid.spacing[2])])
             expected = int(np.floor(pivot_y - (centers @ up).min() * camera["pixels_per_unit"]))
             tile = atlas[row * cell:(row + 1) * cell, index * cell:(index + 1) * cell]
-            drawn = np.where(np.isin(tile, boots).any(axis=1))[0]
+            # A wide stance can put the raised, nearer foot lower on screen than
+            # the planted far foot. Measure the same support used by the 3-D sole.
+            visible_boots = ([character.parts["boot_"+s] for s in stance if index in stance[s]]
+                             if quality.get("anchor_reference") == "support" else boots)
+            drawn = np.where(np.isin(tile, visible_boots).any(axis=1))[0]
+            if not len(drawn) and quality.get("anchor_reference") == "support":
+                # A raised near foot or a low fist may completely hide the far
+                # support. Its isolated projection must lie behind opaque parts.
+                mask = np.isin(ids, visible_boots).astype(np.uint8)
+                solo = Renderer(character).render(mask, ids, grid, yaw, cell, view["posed_rays"]) > 0
+                if solo.any() and np.all(tile[solo] != 0):
+                    drawn = np.flatnonzero(solo.any(axis=1))
+                    occluded.append((direction,index))
             offsets[direction].append(int(drawn.max() - expected) if len(drawn) else None)
             centres.append(np.argwhere(np.asarray(frame)[..., 3] > 0)[:, 1].mean())
         drift[direction] = round(float(np.ptp(centres)), 2)
@@ -236,7 +249,7 @@ def check_anchor(report, character, out, frames, poses, quality):
     report.add("walk.anchor", "PASS" if ok else "FAIL",
                f"lowest boot row within {worst} px of the projected sole in every frame; horizontal centre "
                f"moves {max(drift.values())} px at most (limit {limit_x})",
-               boot_row_minus_projected_sole_px=offsets, centre_range_px=drift)
+               boot_row_minus_projected_sole_px=offsets, centre_range_px=drift, occluded_support=occluded)
 
 
 def check_visibility(report, character, measurements, quality):

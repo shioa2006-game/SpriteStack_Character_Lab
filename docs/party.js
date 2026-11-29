@@ -19,6 +19,7 @@ const rescueScenes = {
 const rescue = Object.hasOwn(rescueScenes, scene);
 const encounter = project?.encounters?.find(entry => entry.id === scene);
 let relief;
+let snowFloor;
 const roster = encounter ? [...new Set(encounter.members)].map(id=>Lab.members(project).find(a=>a.id===id)) :
   project ? Lab.members(project).filter(a => a.partyPreview &&
   (rescue ? a.rescueScene === scene : a.subtype === "adventurer")) : [];
@@ -59,6 +60,15 @@ if (encounter) {
   field.setAttribute("aria-label",encounter.title);
   zoom.value = "1";
   travel.checked = true;
+  if (encounter.floors) {
+    const label = document.createElement("label");
+    snowFloor = document.createElement("input");
+    snowFloor.type = "checkbox";
+    snowFloor.checked = new URLSearchParams(location.search).get("floor") === "snow";
+    snowFloor.onchange = () => { lastDraw = ""; draw(); };
+    label.append(snowFloor, " 雪面を表示");
+    travel.closest(".transport").prepend(label);
+  }
   if (scene === "pass") {
     const label = document.createElement("label");
     relief = document.createElement("input");
@@ -145,14 +155,15 @@ function changeMotion(value, restart = false) {
       if (actor.mode !== value) {
         const start = (rescue || encounter) && actor.clips.walk.stopping_poses?.find(p => p.support === "R");
         if (start && travel.checked) shiftRoot(actor, start.root_delta_xyz, -1);
-        begin(actor, value, start ? start.after_frame : actor.clips.walk.stance.R[0]);
+        begin(actor, value, start ? start.after_frame : (actor.clips.walk.stance?.R[0] ?? 0));
       }
       actor.stopAt = null;
       actor.brakeDelta = null;
     } else if (playing && actor.mode === "walk") {
       const walk = actor.clips.walk;
       const stops = rescue || encounter || value === "attack" ? walk.stopping_poses : null;
-      const bothFeet = walk.stance.R.filter(i => walk.stance.L.includes(i));
+      // A flyer can finish its wingbeat at the open-wing boundary without a foot correction.
+      const bothFeet = walk.stance ? walk.stance.R.filter(i => walk.stance.L.includes(i)) : [0];
       const phase = (time-actor.start)*walk.fps + actor.startFrame;
       let next = Math.floor(phase);
       actor.brakeDelta = null;
@@ -274,16 +285,20 @@ for (let y=0; y<96; y+=12) {
     }
   }
 }
-if (scene === "snowfield") {
-  stones.fillStyle="#d4dfe0";
-  stones.fillRect(0,0,192,96);
+const pattern = ctx.createPattern(paving, "repeat");
+let snowPattern;
+if (scene === "snowfield" || snowFloor) {
+  const snow = paving.cloneNode();
+  const surface = snow.getContext("2d");
+  surface.fillStyle="#d4dfe0";
+  surface.fillRect(0,0,192,96);
   for (let i=0;i<65;i++) {
     const x=Math.floor(random()*192), y=Math.floor(random()*96);
-    stones.fillStyle=i%2 ? "#c6d8dc" : "#e7eded";
-    stones.fillRect(x,y,2+Math.floor(random()*8),1);
+    surface.fillStyle=i%2 ? "#c6d8dc" : "#e7eded";
+    surface.fillRect(x,y,2+Math.floor(random()*8),1);
   }
+  snowPattern = ctx.createPattern(snow, "repeat");
 }
-const pattern = ctx.createPattern(paving, "repeat");
 let granary;
 if (scene === "granary") {
   Lab.loadImage("assets/rice_granary/idle.png").then(image=>{granary=image;lastDraw="";});
@@ -291,7 +306,7 @@ if (scene === "granary") {
 function ground(w, h, dx, dy) {
   ctx.save();
   ctx.translate(-dx, -dy);
-  ctx.fillStyle = pattern;
+  ctx.fillStyle = scene === "snowfield" || snowFloor?.checked ? snowPattern : pattern;
   ctx.fillRect(dx, dy, w+1, h+1);
   ctx.restore();
   if (relief?.checked) {
@@ -327,6 +342,23 @@ function paintActor(actor, column, x, y) {
   ctx.fillRect(x-9, y-1, 18, 3);
   ctx.fillRect(x-6, y+2, 12, 1);
   ctx.drawImage(clip.sheet, column*w, row*h, w, h, x-ax, y-ay, w, h);
+}
+
+function paintTarget(actor, x, y, units) {
+  const d = facing(actor), k = actor.camera.pixels_per_unit;
+  const vertical = k * Math.sin(actor.camera.pitch_deg * Math.PI / 180);
+  const corners = [[-.5,.5],[.5,.5],[.5,1.5],[-.5,1.5]];
+  ctx.beginPath();
+  for (const [i,[a,b]] of corners.entries()) {
+    const px = Math.round(x + units*k*(a*south[d] + b*east[d]));
+    const py = Math.round(y + units*vertical*(-a*east[d] + b*south[d]));
+    if (i === 0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+  ctx.fillStyle = "#d3ad724c";
+  ctx.fill();
+  ctx.strokeStyle = "#77694f";
+  ctx.stroke();
 }
 
 function advance(actor, until) {
@@ -394,14 +426,20 @@ function draw() {
   ground(w,h,camX,camY);
   const edge = Math.min(44, w/4);
   const spacing = Math.min(scene==="granary" ? 29 : 87, (w-2*edge)/Math.max(1, shown.length-1));
-  shown.map((actor,i) => {
+  const placed = shown.map((actor,i) => {
     const x = w/2 + (i-(shown.length-1)/2)*spacing + positions[i][0]-camX;
     const lane = scene==="granary" && member==="all" ? (i%2)*6 : 0;
     const elevation = relief?.checked ? Math.min(14,Math.max(0,
       (x-w/2+camX-1.5*(lane+positions[i][1])-20)/3)) : 0;
     const y = Math.min(h-3, h/2+25) + lane + positions[i][1]-camY-elevation;
     return {actor, frame:frames[i], x:Math.round(wrap(x,w,32)), y:Math.round(wrap(y,h,64))};
-  }).sort((a,b)=>a.y-b.y).forEach(p=>paintActor(p.actor,p.frame,p.x,p.y));
+  }).sort((a,b)=>a.y-b.y);
+  if (encounter?.targetCellUnits) {
+    for (const p of placed.filter(p=>p.actor.mode==="attack")) {
+      paintTarget(p.actor,p.x,p.y,encounter.targetCellUnits);
+    }
+  }
+  placed.forEach(p=>paintActor(p.actor,p.frame,p.x,p.y));
   document.querySelector("#frame").textContent = shown.map((a,i) => {
     const clip = a.clips[a.mode];
     return (encounter ? "" : a.name)+(rescue ? " "+facing(a) : "")+" "+(frames[i]+1)+"/"+clip.columns+(clip.phase_names ? " "+clip.phase_names[frames[i]] : "");

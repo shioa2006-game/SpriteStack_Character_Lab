@@ -1,0 +1,39 @@
+{
+  "materials": {
+    "joint": {
+      "source": "joint",
+      "method": "adjusted",
+      "note": "Reference rock planes; ice uses the same material slots."
+    },
+    "stone": {
+      "source": "stone",
+      "method": "adjusted",
+      "note": "Reference rock planes; ice uses the same material slots."
+    },
+    "slab": {
+      "source": "slab",
+      "method": "adjusted",
+      "note": "Reference rock planes; ice uses the same material slots."
+    },
+    "edge": {
+      "source": "edge",
+      "method": "adjusted",
+      "note": "Reference rock planes; ice uses the same material slots."
+    },
+    "socket": {
+      "source": "socket",
+      "method": "adjusted",
+      "note": "Reference rock planes; ice uses the same material slots."
+    },
+    "eyes": {
+      "source": "eyes",
+      "method": "adjusted",
+      "note": "Reference rock planes; ice uses the same material slots."
+    },
+    "knuckle face": {
+      "source": "stone",
+      "method": "adjusted",
+      "note": "Reference rock planes; ice uses the same material slots."
+    }
+  }
+}

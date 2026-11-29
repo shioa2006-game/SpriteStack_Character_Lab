@@ -1,0 +1,27 @@
+{
+  "fps": 3,
+  "poses": [
+    "settled",
+    "shift forward",
+    "loaded",
+    "settle back"
+  ],
+  "keys": [
+    {
+      "lift": 0,
+      "lean": 0
+    },
+    {
+      "lift": -0.32,
+      "lean": 1.5
+    },
+    {
+      "lift": -0.65,
+      "lean": 2.6
+    },
+    {
+      "lift": -0.18,
+      "lean": 0.7
+    }
+  ]
+}

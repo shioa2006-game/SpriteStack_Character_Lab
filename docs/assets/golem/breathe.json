@@ -1,0 +1,34 @@
+{
+  "animations": {
+    "breathe": {
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 4,
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        57
+      ],
+      "fps": 3,
+      "loop": true,
+      "rgba_sha256": "cc3078a9bce7b11b6c2b723f744d0f0575a0eab7eef13436e4f9f24a60519db6",
+      "poses": [
+        "settled",
+        "shift forward",
+        "loaded",
+        "settle back"
+      ]
+    }
+  }
+}

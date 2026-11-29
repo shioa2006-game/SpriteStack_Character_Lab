@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "cells": [
+    64
+  ],
+  "model_builder": "monsters.golem.build_model:build",
+  "published": "../../docs/assets/icegolem",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../golem/reference_palette.json"
+  },
+  "items": {
+    "main": {
+      "part": "knuckles",
+      "hand": "hand_R",
+      "marker": "knuckle"
+    }
+  },
+  "visibility": [
+    {
+      "label": "fist",
+      "part": "knuckles",
+      "materials": [
+        "stone",
+        "slab",
+        "edge",
+        "knuckle face"
+      ],
+      "min_px": 1,
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ]
+    },
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": [
+        "eyes"
+      ],
+      "min_px": 2,
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ]
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": [
+        "S"
+      ],
+      "min_px": 2,
+      "stable_mask": true
+    }
+  ],
+  "walk": {
+    "arm_swing": "contralateral",
+    "anchor_reference": "support",
+    "visibility_min_px": {
+      "fist": 1
+    }
+  },
+  "attack": {
+    "feature": "fist",
+    "phase": "impact",
+    "minimum_visible_px": 15,
+    "path_materials": [
+      7
+    ],
+    "visibility": [
+      {
+        "feature": "fist",
+        "phases": [
+          "impact",
+          "follow through"
+        ],
+        "rows": [
+          "NW",
+          "NE"
+        ],
+        "min_px": 18
+      }
+    ]
+  },
+  "motions": {
+    "walk": {
+      "clip": "../../motions/walk.json"
+    },
+    "attack": {
+      "clip": "../golem/punch.json"
+    },
+    "breathe": {
+      "clip": "../golem/settle.json"
+    }
+  }
+}

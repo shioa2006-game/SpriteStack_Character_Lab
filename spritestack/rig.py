@@ -193,7 +193,8 @@ class Biped:
             pivot = self.rest["pelvis"]
             lift = key["lift"] * self.config[mode]["lift_scale"]
             lean = key["lean"] * self.config[mode]["lean_scale"]
-            upper = about(rotate([1, 0, 0], lean), pivot, pivot + vec([0, 0, lift]))
+            lean_axis = self.config[mode].get("lean_axis", [1, 0, 0])
+            upper = about(rotate(lean_axis, lean), pivot, pivot + vec([0, 0, lift]))
             # Rib cage, neck, arms and grips rise together over the resting hips.
             for part in ("chest", "head", "upper_R", "fore_R", "hand_R", "upper_L", "fore_L", "hand_L"):
                 transforms[part] = upper
@@ -202,7 +203,7 @@ class Biped:
                 joints[name] = transform(upper, self.rest[name])
             if "head_follow" in self.config[mode]:
                 gain = self.config[mode]["head_follow"]
-                head = about(rotate([1, 0, 0], lean * gain), pivot, pivot + vec([0, 0, lift * gain]))
+                head = about(rotate(lean_axis, lean * gain), pivot, pivot + vec([0, 0, lift * gain]))
                 transforms["head"] = head
                 joints["head"] = transform(head, self.rest["head"])
             for side, wrist in self.config[mode].get("wrist", {}).items():

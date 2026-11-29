@@ -1,0 +1,11 @@
+{
+  "minimum_margin": 1,
+  "minimum_front_eye_pixels": 1,
+  "minimum_membrane_pixels": 3,
+  "minimum_clearance": 4,
+  "maximum_hover_body_travel": 1.5,
+  "minimum_dive_forward": 12,
+  "minimum_dive_drop": 4,
+  "minimum_recovery_span_gain": 8,
+  "maximum_loop_tip_step": 16
+}
