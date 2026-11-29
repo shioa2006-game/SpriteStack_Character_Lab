@@ -5,21 +5,50 @@ import numpy as np
 from characters.voxel_shapes import Volume, model_cli
 
 
+def sturdy_legs(v, inner="mail", outer="plate", trim="bright steel"):
+    oval, rod, paint, j = v.oval, v.rod, v.paint, v.joints
+    for side in ("R", "L"):
+        thigh, shin = "thigh_" + side, "shin_" + side
+        v.limb(side, "hip", "knee", 1.95, 1.44, inner, "thigh")
+        v.limb(side, "knee", "ankle", 1.55, 1.19, outer, "shin")
+        k = j["knee_" + side]
+        paint(oval(k + [0, .75, -.24], (1.58, 1.48, 1.24), 1.65), trim, shin)
+        paint(rod(k + [0, 1.0, -1.2], j["ankle_" + side] + [0, 1.0, .3], .68, .47), trim, shin)
+        h = j["hip_" + side]
+        paint(rod(h + [0, .75, .2], k + [0, .85, 1.6], 1.62, 1.3), outer, thigh)
+        v.shoe(side, 1.65, 2.37, outer, inner)
+
+
+def bearded_face(v):
+    oval, rod, paint = v.oval, v.rod, v.paint
+    # A mass of white hair under an open nasal helm, with overlapping beard locks.
+    paint(oval((0, -.7, 26.5), (3.83, 3.0, 3.4)), "silver hair", "head")
+    paint(oval((0, .43, 27.6), (3.30, 3.02, 3.48), 2.35), "skin", "head")
+    for s in (-1, 1):
+        paint(rod((s*2.83, .66, 27.5), (s*3.14, 1.35, 24.6), .99, .50), "silver hair", "head")
+    v.eyes((1.38, 3.1, 28.30), (1.20, 2.98, 28.30), (.61, .50, .52))
+    for s in (-1, 1):
+        paint(rod((s*.82, 3.16, 28.83), (s*2.18, 2.70, 29.20), .46), "silver hair", "head")
+    paint(oval((0, 2.18, 25.45), (3.58, 2.32, 2.42)), "silver hair", "head")
+    for dx in (-2.5, -1.15, .10, 1.42, 2.54):
+        paint(rod((dx, 3.42, 25.35), (dx*1.12, 3.65, 21.75+.56*abs(dx)), .97, .36),
+              "beard light" if abs(dx) < 1.5 else "silver hair", "head")
+    # Swept white moustache in front of the darker beard, just below the nose.
+    for s in (-1, 1):
+        paint(rod((s*.35, 4.26, 26.36), (s*2.64, 3.48, 25.63), .73, .48),
+              "beard light", "head")
+    paint(oval((0, 3.55, 27.28), (.88, .81, .77)), "skin", "head")
+
+
+def broad_chest(v):
+    return v.oval((0, 0, 19.15), (5.95, 3.55, 5.9), 2.35) & (v.z > 14.8)
+
+
 def build(config):
     v = Volume(config)
     x, y, z = v.x, v.y, v.z
     oval, rod, paint, j = v.oval, v.rod, v.paint, v.joints
-    for side in ("R", "L"):
-        thigh, shin = "thigh_" + side, "shin_" + side
-        v.limb(side, "hip", "knee", 1.95, 1.44, "mail", "thigh")
-        v.limb(side, "knee", "ankle", 1.55, 1.19, "plate", "shin")
-        k = j["knee_" + side]
-        paint(oval(k + [0, .75, -.24], (1.58, 1.48, 1.24), 1.65), "bright steel", shin)
-        paint(rod(k + [0, 1.0, -1.2], j["ankle_" + side] + [0, 1.0, .3], .68, .47), "bright steel", shin)
-        h = j["hip_" + side]
-        paint(rod(h + [0, .75, .2], k + [0, .85, 1.6], 1.62, 1.3), "plate", thigh)
-        v.shoe(side, 1.65, 2.37, "plate", "mail")
-
+    sturdy_legs(v)
     paint(oval((0, 0, 13.4), (4.6, 2.9, 2.8)), "mail", "pelvis")
     tabard_hem = 8.1 + .24*np.abs(x)
     tabard = (oval((0, 1.65, 12), (3.8, 1.65, 4.1), 3) & (z > tabard_hem)
@@ -34,7 +63,7 @@ def build(config):
             owner = "thigh_"+side if level == 11.1 else "pelvis"
             paint(panel, "plate", owner)
             paint(panel & (z < level - .6), "bright steel", owner)
-    torso = oval((0, 0, 19.15), (5.95, 3.55, 5.9), 2.35) & (z > 14.8)
+    torso = broad_chest(v)
     paint(torso, "plate", "chest")
     paint(torso & (y > 1) & (np.abs(z - 18 - .35*np.abs(x)) < .60), "bright steel", "chest")
     paint(torso & (np.abs(x) + .76*np.abs(z - 21.1) < 1.4) & (y > 2), "gold", "chest")
@@ -53,23 +82,7 @@ def build(config):
         # The two cape fastenings meet at the brooch on his right collarbone.
         paint(rod((s*5.4, -.95, 23.65), (-2.4, 2.45, 22.6), 1.18), "crimson", "chest")
     paint(oval((-2.6, 2.72, 22.75), (1.12, .61, 1.12)), "gold", "chest")
-    # A mass of white hair under an open nasal helm, with overlapping beard locks.
-    paint(oval((0, -.7, 26.5), (3.83, 3.0, 3.4)), "silver hair", "head")
-    paint(oval((0, .43, 27.6), (3.30, 3.02, 3.48), 2.35), "skin", "head")
-    for s in (-1, 1):
-        paint(rod((s*2.83, .66, 27.5), (s*3.14, 1.35, 24.6), .99, .50), "silver hair", "head")
-    v.eyes((1.38, 3.1, 28.30), (1.20, 2.98, 28.30), (.61, .50, .52))
-    for s in (-1, 1):
-        paint(rod((s*.82, 3.16, 28.83), (s*2.18, 2.70, 29.20), .46), "silver hair", "head")
-    paint(oval((0, 2.18, 25.45), (3.58, 2.32, 2.42)), "silver hair", "head")
-    for dx in (-2.5, -1.15, .10, 1.42, 2.54):
-        paint(rod((dx, 3.42, 25.35), (dx*1.12, 3.65, 21.75+.56*abs(dx)), .97, .36),
-              "beard light" if abs(dx) < 1.5 else "silver hair", "head")
-    # Swept white moustache in front of the darker beard, just below the nose.
-    for s in (-1, 1):
-        paint(rod((s*.35, 4.26, 26.36), (s*2.64, 3.48, 25.63), .73, .48),
-              "beard light", "head")
-    paint(oval((0, 3.55, 27.28), (.88, .81, .77)), "skin", "head")
+    bearded_face(v)
     helm = oval((0, -.28, 29.47), (4.0, 3.58, 3.63), 2.0)
     brow = 28.6 + .32*y - .13*np.abs(x)
     paint(helm & (z >= brow), "plate", "head")

@@ -9,6 +9,7 @@ import sys
 
 RESIDENTS = ("hans", "kid", "miner", "elder", "turu")
 CHAPTER_TWO = ("fisher", "mitsu", "hiba", "otane", "hanzo", "dan")
+GREY_WOLVES = ("rou", "kinu")
 PUBLIC = ("idle.png", "idle.gif", "metadata.json", "breathe.png", "breathe.gif", "breathe.json")
 
 
@@ -26,7 +27,7 @@ def build(name, stage, work):
         run(f"characters.{name}.build_model", "--out", out/"model")
         for filename in ("materials.npz", "part_ids.npz"):
             shutil.copyfile(out/"model"/filename, source/filename)
-        if name in CHAPTER_TWO:
+        if name in CHAPTER_TWO + GREY_WOLVES:
             for filename in ("character.json", "quality.json", "palette_provenance.json"):
                 shutil.copyfile(out/"model"/filename, source/filename)
         run("spritestack", "--character", config, "--modes", "idle", "--out", out/"idle")
@@ -58,7 +59,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("still", "motion", "publish"))
     parser.add_argument("work", type=Path)
-    parser.add_argument("--ids", nargs="+", choices=RESIDENTS + CHAPTER_TWO, default=RESIDENTS)
+    parser.add_argument("--ids", nargs="+", choices=RESIDENTS + CHAPTER_TWO + GREY_WOLVES, default=RESIDENTS)
     args = parser.parse_args()
     with ThreadPoolExecutor(max_workers=3) as executor:
         jobs = [executor.submit(build, name, args.stage, args.work) for name in args.ids]

@@ -49,7 +49,7 @@ const AssetCatalog = (() => {
       fixturePreview: "chapter1.html",
       interiorPreview: "guildhall.html",
       fieldPreviews: [["屋外の道と建物","outdoor-study.html?scene=road"],["第二章の雪原と仕掛け","outdoor-study.html?scene=snow"]],
-      rescuePreviews: [["ボロとダンの歩行","party.html?scene=quarry"],["ゴヘイとミツの歩行","party.html?scene=lake"]],
+      rescuePreviews: [["ボロとダンの歩行","party.html?scene=quarry"],["ゴヘイとミツの歩行","party.html?scene=lake"],["ロウとキヌの歩行","party.html?scene=wolves"]],
     }],
     assets: [
       {
@@ -127,6 +127,8 @@ const AssetCatalog = (() => {
       guildNpc("otane", "オタネ", "漁師の女房", "くすんだ紫の手ぬぐいに青灰の仕事着。前掛けの前で手を休め、湖から帰る家族を迎える。", "chapter2_residents"),
       guildNpc("hanzo", "ハンゾウ", "関所の番頭", "短いひげに灰褐色の合わせ上着。太い腕を下ろし、関所で旅人を待つ。", "chapter2_residents"),
       rescueNpc("quarry", "dan", "ダン", "石切り場の鉱夫", "ボロと同じ黄色い作業帽と灰色の仕事着で石切り場に立つ。", "chapter2_residents"),
+      rescueNpc("wolves", "rou", "ロウ", "「灰色の狼」の頭", "肩から背に灰色の毛皮をまとい、重い革靴で雪道を踏みしめる。", "grey_wolves"),
+      rescueNpc("wolves", "kinu", "キヌ", "「灰色の狼」の若手", "灰色の頭巾をかぶり、短い肩掛けと軽い旅靴で護衛の道を進む。", "grey_wolves"),
       {
         id: "maren", name: "MAREN", displayName: "マレン", role: "青髪の剣士",
         type: "character", subtype: "humanoid", projects: [],

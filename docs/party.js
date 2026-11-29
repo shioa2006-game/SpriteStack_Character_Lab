@@ -11,7 +11,12 @@ const state = document.querySelector("#view-state");
 const project = Lab.queryId ? AssetCatalog.projects.find(p => p.id === Lab.queryId)
   : AssetCatalog.projects.find(p => p.party === "party.html");
 const scene = new URLSearchParams(location.search).get("scene");
-const rescue = ["quarry", "lake"].includes(scene);
+const rescueScenes = {
+  quarry: ["石切り場のボロとダン", "異なる方向から荷馬車へ向かう2人の歩行", "SE"],
+  lake: ["鏡の湖のゴヘイとミツ", "同じ道を渡る父子の歩幅を比較", "W"],
+  wolves: ["灰色の狼のロウとキヌ", "毛皮の外套と頭巾をまとった2人の歩幅を石畳で比較", "SW"],
+};
+const rescue = Object.hasOwn(rescueScenes, scene);
 const roster = project ? Lab.members(project).filter(a => a.partyPreview &&
   (rescue ? a.rescueScene === scene : a.subtype === "adventurer")) : [];
 if (project) {
@@ -31,18 +36,17 @@ const directions = ["S", "SW", "W", "NW", "N", "NE", "E", "SE"];
 const east = {S: 0, SW: -Math.SQRT1_2, W: -1, NW: -Math.SQRT1_2, N: 0, NE: Math.SQRT1_2, E: 1, SE: Math.SQRT1_2};
 const south = {S: 1, SW: Math.SQRT1_2, W: 0, NW: -Math.SQRT1_2, N: -1, NE: -Math.SQRT1_2, E: 0, SE: Math.SQRT1_2};
 let actors = [];
-let member = "all", dir = rescue ? (scene === "quarry" ? "SE" : "W") : "S", motion = "breathe", playing = true;
+let member = "all", dir = rescue ? rescueScenes[scene][2] : "S", motion = "breathe", playing = true;
 let time = 0, previous = null, lastDraw = "";
 if (matchMedia("(max-width: 680px)").matches) {
   zoom.value = matchMedia("(max-width: 460px)").matches ? "1" : "2";
 }
 if (rescue) {
-  const title = scene === "quarry" ? "石切り場のボロとダン" : "鏡の湖のゴヘイとミツ";
+  const [title, description] = rescueScenes[scene];
   document.title = title + " | SpriteStack Asset Lab";
   document.querySelector(".intro h1").textContent = title;
-  document.querySelector(".intro p").textContent = scene === "quarry"
-    ? "異なる方向から荷馬車へ向かう2人の歩行" : "同じ道を渡る父子の歩幅を比較";
-  document.querySelector("#party-label").textContent = "救助する住民";
+  document.querySelector(".intro p").textContent = description;
+  document.querySelector("#party-label").textContent = scene === "wolves" ? "護衛対象" : "救助する住民";
   field.setAttribute("aria-label", title + "の床面歩行");
   document.querySelector('[data-motion="attack"]').remove();
   document.querySelector(".attack-controls").remove();

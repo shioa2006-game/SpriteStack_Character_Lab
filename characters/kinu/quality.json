@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "model_builder": "characters.kinu.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../rico/reference_palette.json"
+  },
+  "motions": {
+    "walk": {
+      "clip": "../../motions/walk.json"
+    },
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {},
+  "cells": [
+    64
+  ],
+  "loop_visibility": [
+    {
+      "feature": "right eye",
+      "rows": [
+        "S"
+      ],
+      "min_px": 1,
+      "stable_mask": true
+    },
+    {
+      "feature": "left eye",
+      "rows": [
+        "S"
+      ],
+      "min_px": 1,
+      "stable_mask": true
+    },
+    {
+      "feature": "hood",
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "min_px": 8,
+      "stable_mask": false
+    }
+  ],
+  "continuous": [],
+  "visibility": [
+    {
+      "label": "right eye",
+      "part": "head",
+      "materials": [
+        "right eye"
+      ],
+      "directions": [
+        "S"
+      ],
+      "min_px": 1
+    },
+    {
+      "label": "left eye",
+      "part": "head",
+      "materials": [
+        "left eye"
+      ],
+      "directions": [
+        "S"
+      ],
+      "min_px": 1
+    },
+    {
+      "label": "hood",
+      "part": "head",
+      "materials": [
+        "moss",
+        "forest",
+        "binding"
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "min_px": 8
+    }
+  ],
+  "walk": {
+    "arm_swing": "contralateral",
+    "max_center_drift_px": 3,
+    "head": {
+      "features": [
+        "right eye",
+        "left eye"
+      ]
+    },
+    "visibility_min_px": {
+      "hood": 8
+    }
+  },
+  "published": "../../docs/assets/kinu",
+  "contacts": [
+    [
+      "hand_R",
+      "fore_R"
+    ],
+    [
+      "hand_L",
+      "fore_L"
+    ]
+  ]
+}

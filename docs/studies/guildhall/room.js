@@ -26,9 +26,10 @@
   const sprites = {};
   const scene = new URLSearchParams(location.search).get("scene");
   let people = layout.people;
-  if (scene === "residents" || scene === "chapter2") {
+  if (["residents", "chapter2", "wolves"].includes(scene)) {
     people = scene === "chapter2" ? layout.chapter2_comparison :
-      [...layout.people.filter(person => record(person.id).subtype === "npc"), ...layout.resident_comparison];
+      [...layout.people.filter(person => record(person.id).subtype === "npc"),
+       ...(scene === "wolves" ? layout.wolves_comparison : layout.resident_comparison)];
     byId(scene).href = "guildhall.html";
     byId(scene).textContent = "通常の広間に戻る";
     zoom.value = "1";

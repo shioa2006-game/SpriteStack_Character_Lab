@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "model_builder": "characters.rou.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../gard/reference_palette.json"
+  },
+  "motions": {
+    "walk": {
+      "clip": "../../motions/walk.json"
+    },
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {},
+  "cells": [
+    64
+  ],
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": [
+        "S"
+      ],
+      "min_px": 2,
+      "stable_mask": true
+    },
+    {
+      "feature": "shoulder fur",
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "min_px": 10,
+      "stable_mask": false
+    }
+  ],
+  "continuous": [],
+  "visibility": [
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": [
+        "eyes"
+      ],
+      "directions": [
+        "S"
+      ],
+      "min_px": 2
+    },
+    {
+      "label": "shoulder fur",
+      "part": "chest",
+      "materials": [
+        "pelt",
+        "underfur",
+        "guard hair"
+      ],
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "min_px": 10
+    }
+  ],
+  "walk": {
+    "arm_swing": "contralateral",
+    "max_center_drift_px": 3,
+    "head": {
+      "features": [
+        "eyes"
+      ]
+    },
+    "visibility_min_px": {
+      "shoulder fur": 10
+    }
+  },
+  "published": "../../docs/assets/rou",
+  "contacts": [
+    [
+      "hand_R",
+      "fore_R"
+    ],
+    [
+      "hand_L",
+      "fore_L"
+    ]
+  ]
+}

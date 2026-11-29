@@ -1,0 +1,64 @@
+{
+  "materials": {
+    "moss": {
+      "method": "adjusted",
+      "source": "kinu.g",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "forest": {
+      "method": "adjusted",
+      "source": "kinu.G",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "copper": {
+      "method": "adjusted",
+      "source": "kinu.h",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "linen": {
+      "method": "adjusted",
+      "source": "kinu.u",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "skin": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "膝下と空いた手が、ブーツの革から読める暖色を残した。"
+    },
+    "right eye": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "肌に対して小さくても読める濃褐色。左右は同じ3色で、各瞳の可視画素を個別に測る。"
+    },
+    "shorts": {
+      "source": "leather",
+      "method": "adjusted",
+      "note": "短パンをブーツより暗くして、露出した膝を挟んだ。"
+    },
+    "leather": {
+      "source": "leather",
+      "method": "adjusted",
+      "note": "ブーツ、手甲、矢筒に共通の革色を使った。"
+    },
+    "suede": {
+      "source": "leather",
+      "method": "adjusted",
+      "note": "短パンの折り返しと鞄の縁を革本体より明るくした。"
+    },
+    "brass": {
+      "source": "rope",
+      "method": "adjusted",
+      "note": "矢筒の口と弓の握りに、縄より深い真鍮色を使った。"
+    },
+    "left eye": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "右目と同じ濃褐色の3階調。"
+    },
+    "binding": {
+      "method": "adjusted",
+      "source": "kinu.j",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    }
+  }
+}

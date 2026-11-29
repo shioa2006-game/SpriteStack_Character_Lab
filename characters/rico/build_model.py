@@ -5,10 +5,9 @@ import numpy as np
 from characters.voxel_shapes import Volume, model_cli
 
 
-def build(config):
-    v = Volume(config)
+def travel_clothes(v):
     oval, rod, paint, j = v.oval, v.rod, v.paint, v.joints
-    x, y, z = v.x, v.y, v.z
+    x, z = v.x, v.z
     for side in ("R", "L"):
         knee, ankle = j["knee_"+side], j["ankle_"+side]
         v.limb(side, "hip", "knee", 1.34, 1.02, "shorts", "thigh")
@@ -25,7 +24,10 @@ def build(config):
     paint(oval((0, .03, 11.25), (2.98, 2.22, .75), 3), "leather", "pelvis")
     paint(oval((.23, 2.1, 11.24), (.75, .40, .57), 4), "brass", "pelvis")
     paint(oval((-2.66, .52, 10.92), (1.27, 1.07, 1.32), 3.1), "suede", "pelvis")
-    v.cloak(17.6, 7.25, 3.45, 4.52, -1.90, "moss", "forest")
+
+
+def sleeves(v):
+    oval, rod, paint, j = v.oval, v.rod, v.paint, v.joints
     for side in ("R", "L"):
         sh, el, ha = (j[k+"_"+side] for k in ("shoulder", "elbow", "hand"))
         v.limb(side, "shoulder", "elbow", 1.16, .94, "linen", "upper")
@@ -33,6 +35,47 @@ def build(config):
         v.limb(side, "elbow", "hand", .82, .59, "skin", "fore")
         paint(rod(el+.47*(ha-el), ha, .85, .68), "leather", "fore_"+side)
         paint(oval(ha, (.83, .84, .86)), "skin", "hand_"+side)
+
+
+def scout_face(v):
+    oval, rod, paint = v.oval, v.rod, v.paint
+    x, y, z = v.x, v.y, v.z
+    paint(oval((0, .15, 20.62), (2.98, 2.66, 3.02), 2.25), "skin", "head")
+    for s in (-1, 1):
+        paint(oval((s*2.66, .36, 20.55), (.71, .83, 1.03)), "skin", "head")
+    hair = oval((0, -.10, 21.8), (3.27, 2.87, 3.0), 2.1)
+    fringe = 22.24 + .19*x + .48*np.cos(x*2.1)
+    paint(hair & ((y < .70) | (z > fringe)), "copper", "head")
+    for s in (-1, 1):
+        paint(rod((s*2.65, .75, 22.1), (s*3.46, .90, 19.9), .80, .33), "copper", "head")
+    paint(oval((0, 2.62, 20.15), (.47, .47, .55)), "skin", "head")
+    for sign, iris in ((-1, "right eye"), (1, "left eye")):
+        paint(oval((sign*.75, 3.00, 21.65), (.76, .58, .85), 2.5), "skin", "head")
+        # Round the outer corner so the side of the iris recedes into the cheek.
+        cheek = oval((sign*1.75, 2.80, 21.25), (.50, .90, 1.10), 2.5)
+        paint(cheek & (v.material == 0), "skin", "head")
+        # Keep each iris one pixel wide and two pixels tall from the front.
+        paint(oval((sign, 3.05, 21.20), (.38, .60, .70), 2.5), iris, "head")
+
+
+def travel_hood(v, binding="brass"):
+    oval, rod, paint = v.oval, v.rod, v.paint
+    x, y, z = v.x, v.y, v.z
+    # The hood has an open, asymmetric front arch and a folded point at the nape.
+    hood = oval((0, -.52, 22.02), (3.65, 3.30, 3.22), 2.25)
+    opening = (y > .22) & (z < 23.08 + .47*y - .19*x)
+    paint(hood & ~opening, "moss", "head")
+    paint(hood & ~opening & (y > .65) & (z < 23.65 + .47*y - .19*x), binding, "head")
+    paint(rod((0, -2.25, 23.30), (.65, -4.0, 20.40), 1.77, .47), "forest", "head")
+
+
+def build(config):
+    v = Volume(config)
+    oval, rod, paint, j = v.oval, v.rod, v.paint, v.joints
+    x, y, z = v.x, v.y, v.z
+    travel_clothes(v)
+    v.cloak(17.6, 7.25, 3.45, 4.52, -1.90, "moss", "forest")
+    sleeves(v)
     # A loop on the belt faces forwards. A two-tined iron hook hangs from its knot.
     loop = (np.sqrt(((x+2.5)/1.53)**2 + ((z-9.20)/2.0)**2)-1)**2 + ((y-2.28)/1.6)**2 <= .34**2
     paint(loop, "rope", "pelvis")
@@ -56,29 +99,8 @@ def build(config):
     paint(oval((0, .76, 17.45), (2.69, 2.55, 1.19)), "saffron", "chest")
     v.path([(.62, 2.18, 17.45), (1.85, 2.75, 16.1), (2.85, 3.35, 14.7),
             (3.15, 3.55, 13.7)], .78, "saffron", "chest")
-    paint(oval((0, .15, 20.62), (2.98, 2.66, 3.02), 2.25), "skin", "head")
-    for s in (-1, 1):
-        paint(oval((s*2.66, .36, 20.55), (.71, .83, 1.03)), "skin", "head")
-    hair = oval((0, -.10, 21.8), (3.27, 2.87, 3.0), 2.1)
-    fringe = 22.24 + .19*x + .48*np.cos(x*2.1)
-    paint(hair & ((y < .70) | (z > fringe)), "copper", "head")
-    for s in (-1, 1):
-        paint(rod((s*2.65, .75, 22.1), (s*3.46, .90, 19.9), .80, .33), "copper", "head")
-    paint(oval((0, 2.62, 20.15), (.47, .47, .55)), "skin", "head")
-    for sign, iris in ((-1, "right eye"), (1, "left eye")):
-        paint(oval((sign*.75, 3.00, 21.65), (.76, .58, .85), 2.5), "skin", "head")
-        # Round the outer corner so the side of the iris recedes into the cheek.
-        cheek = oval((sign*1.75, 2.80, 21.25), (.50, .90, 1.10), 2.5)
-        paint(cheek & (v.material == 0), "skin", "head")
-        # Keep each iris one pixel wide and two pixels tall from the front.
-        paint(oval((sign, 3.05, 21.20), (.38, .60, .70), 2.5), iris, "head")
-    # The hood has an open, asymmetric front arch and a folded point at the nape.
-    hood = oval((0, -.52, 22.02), (3.65, 3.30, 3.22), 2.25)
-    opening = (y > .22) & (z < 23.08 + .47*y - .19*x)
-    paint(hood & ~opening, "moss", "head")
-    paint(hood & ~opening & (y > .65) & (z < 23.65 + .47*y - .19*x), "brass", "head")
-    paint(rod((0, -2.25, 23.30), (.65, -4.0, 20.40), 1.77, .47), "forest", "head")
-
+    scout_face(v)
+    travel_hood(v)
     grip = j["hand_L"]
     # The limb tips sweep backwards. The string lies inside the bow's side profile.
     points = [grip + offset for offset in [(2.90, -2.75, -7.30), (1.55, -.75, -6.55),
