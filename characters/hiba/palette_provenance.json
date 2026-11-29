@@ -1,0 +1,59 @@
+{
+  "materials": {
+    "skin": {
+      "method": "adjusted",
+      "source": "s"
+    },
+    "eye": {
+      "method": "adjusted",
+      "source": "e"
+    },
+    "mouth": {
+      "method": "adjusted",
+      "source": "@"
+    },
+    "boots": {
+      "method": "adjusted",
+      "source": "B"
+    },
+    "leather": {
+      "method": "adjusted",
+      "source": "b"
+    },
+    "hair": {
+      "method": "adjusted",
+      "source": "%"
+    },
+    "silver": {
+      "method": "adjusted",
+      "source": "w"
+    },
+    "robe": {
+      "method": "adjusted",
+      "source": "PAL.V",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "border": {
+      "method": "adjusted",
+      "source": "PAL.V",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "shawl": {
+      "method": "adjusted",
+      "source": "PAL.K",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "wood": {
+      "method": "adjusted",
+      "source": "&"
+    },
+    "ferrule": {
+      "method": "adjusted",
+      "source": "b"
+    },
+    "crease": {
+      "method": "adjusted",
+      "source": "s"
+    }
+  }
+}

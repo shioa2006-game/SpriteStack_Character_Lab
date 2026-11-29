@@ -4,8 +4,7 @@ from characters.resident_tailoring import face, jacket, long_skirt
 from characters.voxel_shapes import Volume, model_cli
 
 
-def build(config):
-    v = Volume(config)
+def dress_and_kerchief(v):
     legs(v,"coat","coat","boots","leather",(1.22,1.03,.91,.72),(1.19,1.64),.19)
     angle, radius = long_skirt(v,12.2,3.90,(3.10,2.04),(4.05,2.72),"coat","collar")
     apron = (abs(angle)<1.08) & (radius>.78) & (radius<1.14)
@@ -34,6 +33,12 @@ def build(config):
     ell(h,(1.03,-3.37,.29),(1.07,1.00,.87),"selvedge","head")
     for tip in ((2.91,-3.35,-1.77),(.31,-3.78,-2.65)):
         bar(h,(1.05,-3.34,.17),tip,.63,"scarf","head",.43)
+    return h
+
+
+def build(config):
+    v = Volume(config)
+    dress_and_kerchief(v)
     return v.material, v.part
 
 

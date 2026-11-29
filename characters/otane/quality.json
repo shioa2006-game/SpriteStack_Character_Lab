@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "model_builder": "characters.otane.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../../research/guildhall/residents/source_palette.json"
+  },
+  "motions": {
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {},
+  "cells": [
+    64
+  ],
+  "visibility": [
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": [
+        "eye"
+      ],
+      "min_px": 2,
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ]
+    },
+    {
+      "label": "kerchief",
+      "part": "head",
+      "materials": [
+        "scarf",
+        "selvedge"
+      ],
+      "min_px": 12,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ]
+    },
+    {
+      "label": "apron",
+      "part": "pelvis",
+      "materials": [
+        "apron"
+      ],
+      "min_px": 8,
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ]
+    },
+    {
+      "label": "back ties",
+      "part": "pelvis",
+      "materials": [
+        "tie",
+        "apron"
+      ],
+      "min_px": 4,
+      "directions": [
+        "NW",
+        "N",
+        "NE"
+      ]
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": [
+        "S",
+        "SW",
+        "SE"
+      ],
+      "min_px": 2,
+      "stable_mask": true
+    },
+    {
+      "feature": "kerchief",
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "min_px": 12,
+      "stable_mask": true
+    },
+    {
+      "feature": "apron",
+      "rows": [
+        "S",
+        "SW",
+        "SE"
+      ],
+      "min_px": 8
+    },
+    {
+      "feature": "back ties",
+      "rows": [
+        "NW",
+        "N",
+        "NE"
+      ],
+      "min_px": 4
+    }
+  ],
+  "published": "../../docs/assets/otane"
+}

@@ -1,0 +1,54 @@
+{
+  "materials": {
+    "skin": {
+      "method": "adjusted",
+      "source": "s"
+    },
+    "eye": {
+      "method": "adjusted",
+      "source": "e"
+    },
+    "mouth": {
+      "method": "adjusted",
+      "source": "@"
+    },
+    "boots": {
+      "method": "adjusted",
+      "source": "B"
+    },
+    "leather": {
+      "method": "adjusted",
+      "source": "b"
+    },
+    "hair": {
+      "method": "adjusted",
+      "source": "mitsu.h",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "cap": {
+      "method": "adjusted",
+      "source": "mitsu.r",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "capband": {
+      "method": "adjusted",
+      "source": "mitsu.r",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "jacket": {
+      "method": "adjusted",
+      "source": "mitsu.u",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "edging": {
+      "method": "adjusted",
+      "source": "mitsu.u",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "trousers": {
+      "method": "adjusted",
+      "source": "mitsu.v",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    }
+  }
+}

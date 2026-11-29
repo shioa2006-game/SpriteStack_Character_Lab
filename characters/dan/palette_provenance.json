@@ -1,0 +1,52 @@
+{
+  "materials": {
+    "skin": {
+      "method": "adjusted",
+      "source": "s"
+    },
+    "eye": {
+      "method": "adjusted",
+      "source": "e"
+    },
+    "mouth": {
+      "method": "adjusted",
+      "source": "@"
+    },
+    "boots": {
+      "method": "adjusted",
+      "source": "B"
+    },
+    "leather": {
+      "method": "adjusted",
+      "source": "b"
+    },
+    "hair": {
+      "method": "adjusted",
+      "source": "B"
+    },
+    "helmet": {
+      "method": "adjusted",
+      "source": "u"
+    },
+    "ridge": {
+      "method": "adjusted",
+      "source": "3"
+    },
+    "rim": {
+      "method": "adjusted",
+      "source": "m"
+    },
+    "jacket": {
+      "method": "adjusted",
+      "source": "%"
+    },
+    "yoke": {
+      "method": "adjusted",
+      "source": "n"
+    },
+    "trousers": {
+      "method": "adjusted",
+      "source": "b"
+    }
+  }
+}

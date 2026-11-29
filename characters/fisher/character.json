@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "model": {
+    "materials": "materials.npz",
+    "part_ids": "part_ids.npz",
+    "origin_xyz": [
+      -16,
+      -7,
+      0
+    ],
+    "shape_zyx": [
+      72,
+      40,
+      64
+    ],
+    "voxel_size_xyz": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "palette": [
+      {
+        "name": "skin",
+        "group": "skin",
+        "shadow": "bd8968",
+        "base": "e7b58e",
+        "light": "f8d2a5"
+      },
+      {
+        "name": "eye",
+        "group": "eye",
+        "shadow": "29232b",
+        "base": "363036",
+        "light": "4a3d3e"
+      },
+      {
+        "name": "mouth",
+        "group": "mouth",
+        "shadow": "884f48",
+        "base": "a76454",
+        "light": "c7866c"
+      },
+      {
+        "name": "boots",
+        "group": "boots",
+        "shadow": "3c3333",
+        "base": "5e493e",
+        "light": "84684e"
+      },
+      {
+        "name": "leather",
+        "group": "leather",
+        "shadow": "504034",
+        "base": "806043",
+        "light": "a48256"
+      },
+      {
+        "name": "hair",
+        "group": "hair",
+        "shadow": "55412e",
+        "base": "795535",
+        "light": "9b7147"
+      },
+      {
+        "name": "straw",
+        "group": "hat",
+        "shadow": "233a56",
+        "base": "395673",
+        "light": "607f97"
+      },
+      {
+        "name": "weave",
+        "group": "hat",
+        "shadow": "394f68",
+        "base": "58748d",
+        "light": "7893a4"
+      },
+      {
+        "name": "hatband",
+        "group": "hatband",
+        "shadow": "242d40",
+        "base": "333d50",
+        "light": "495369"
+      },
+      {
+        "name": "jacket",
+        "group": "jacket",
+        "shadow": "9b8b70",
+        "base": "c8b890",
+        "light": "e5d9ba"
+      },
+      {
+        "name": "trim",
+        "group": "jacket",
+        "shadow": "81705b",
+        "base": "a09174",
+        "light": "c4b396"
+      },
+      {
+        "name": "trousers",
+        "group": "trousers",
+        "shadow": "504138",
+        "base": "7a5a3a",
+        "light": "967751"
+      },
+      {
+        "name": "underbrim",
+        "group": "hat",
+        "shadow": "203247",
+        "base": "2d425a",
+        "light": "425a71"
+      },
+      {
+        "name": "cheek",
+        "group": "skin",
+        "shadow": "c28d73",
+        "base": "e2aa8b",
+        "light": "f4c8a6"
+      }
+    ]
+  },
+  "rig": {
+    "parts": [
+      "head",
+      "chest",
+      "pelvis",
+      "thigh_R",
+      "shin_R",
+      "boot_R",
+      "upper_R",
+      "fore_R",
+      "hand_R",
+      "thigh_L",
+      "shin_L",
+      "boot_L",
+      "upper_L",
+      "fore_L",
+      "hand_L"
+    ],
+    "rest": {
+      "pelvis": [
+        0,
+        0,
+        12.4
+      ],
+      "chest": [
+        0,
+        0,
+        17
+      ],
+      "neck": [
+        0,
+        0.18,
+        20.98
+      ],
+      "head": [
+        0,
+        0.23,
+        24.04
+      ],
+      "hip_R": [
+        -1.65,
+        0,
+        12.1
+      ],
+      "knee_R": [
+        -2.01,
+        0.44,
+        7.02
+      ],
+      "ankle_R": [
+        -2.17,
+        0.35,
+        1.7
+      ],
+      "toe_R": [
+        -2.17,
+        1.2,
+        0
+      ],
+      "shoulder_R": [
+        -3.4,
+        0,
+        19.83
+      ],
+      "elbow_R": [
+        -4.35,
+        0.36,
+        15.34
+      ],
+      "hand_R": [
+        -4.32,
+        1.11,
+        11.75
+      ],
+      "hip_L": [
+        1.65,
+        0,
+        12.1
+      ],
+      "knee_L": [
+        2.01,
+        0.44,
+        7.02
+      ],
+      "ankle_L": [
+        2.17,
+        -0.1,
+        1.7
+      ],
+      "toe_L": [
+        2.17,
+        0.75,
+        0
+      ],
+      "shoulder_L": [
+        3.4,
+        -0.1,
+        19.74
+      ],
+      "elbow_L": [
+        4.48,
+        0.09,
+        15.18
+      ],
+      "hand_L": [
+        4.58,
+        0.89,
+        11.53
+      ]
+    },
+    "attachments": {}
+  },
+  "posed_volume": {
+    "origin_xyz": [
+      -16,
+      -7,
+      -2
+    ],
+    "limit_xyz": [
+      18,
+      15,
+      36
+    ],
+    "voxel_size": 0.5
+  },
+  "view": {
+    "directions": {
+      "S": 0,
+      "SW": -45,
+      "W": -90,
+      "NW": -135,
+      "N": -180,
+      "NE": -225,
+      "E": -270,
+      "SE": -315
+    },
+    "camera": {
+      "pitch_deg": 24,
+      "pixels_per_unit": 1.5,
+      "base_pivot": [
+        32,
+        57
+      ]
+    },
+    "neutral_cell": 64,
+    "render_cell": 64,
+    "neutral_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "posed_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "outline_rgb": [
+      37,
+      29,
+      41
+    ]
+  },
+  "breathe": {
+    "clip": "../../motions/breathe.json",
+    "cell": 64,
+    "lift_scale": 0.84,
+    "lean_scale": 2.25,
+    "head_follow": 0.06
+  },
+  "measurements": {
+    "lowest_z": {},
+    "visibility": {
+      "eyes": {
+        "part": "head",
+        "materials": [
+          2
+        ]
+      },
+      "brim": {
+        "part": "head",
+        "materials": [
+          7,
+          8,
+          13
+        ]
+      },
+      "brim underside": {
+        "part": "head",
+        "materials": [
+          13
+        ]
+      },
+      "cheek": {
+        "part": "head",
+        "materials": [
+          14
+        ]
+      },
+      "linen shirt": {
+        "part": "chest",
+        "materials": [
+          10,
+          11
+        ]
+      }
+    }
+  }
+}

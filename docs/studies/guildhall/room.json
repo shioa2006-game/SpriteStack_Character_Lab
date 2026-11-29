@@ -56,5 +56,15 @@
     {"id":"miner","xy":[5.31,7.63],"heading":0,"motion":"breathe"},
     {"id":"elder","xy":[8.24,8.57],"heading":1,"motion":"breathe"},
     {"id":"turu","xy":[11.05,6.08],"heading":1,"motion":"breathe"}
+  ],
+  "chapter2_comparison": [
+    {"id":"fisher","xy":[2.50,8.50],"heading":1,"motion":"breathe"},
+    {"id":"mitsu","xy":[3.93,8.08],"heading":1,"motion":"breathe"},
+    {"id":"hiba","xy":[9.30,8.75],"heading":1,"motion":"breathe"},
+    {"id":"otane","xy":[11.05,6.08],"heading":1,"motion":"breathe"},
+    {"id":"hanzo","xy":[6.55,4.00],"heading":1,"motion":"breathe"},
+    {"id":"tonbo","xy":[8.75,4.62],"heading":1,"motion":"breathe"},
+    {"id":"miner","xy":[5.31,7.63],"heading":0,"motion":"breathe"},
+    {"id":"dan","xy":[6.54,7.48],"heading":3,"motion":"breathe"}
   ]
 }

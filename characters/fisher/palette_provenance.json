@@ -1,0 +1,67 @@
+{
+  "materials": {
+    "skin": {
+      "method": "adjusted",
+      "source": "s"
+    },
+    "eye": {
+      "method": "adjusted",
+      "source": "e"
+    },
+    "mouth": {
+      "method": "adjusted",
+      "source": "@"
+    },
+    "boots": {
+      "method": "adjusted",
+      "source": "B"
+    },
+    "leather": {
+      "method": "adjusted",
+      "source": "b"
+    },
+    "hair": {
+      "method": "adjusted",
+      "source": "b"
+    },
+    "straw": {
+      "method": "adjusted",
+      "source": "fisher.$",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "weave": {
+      "method": "adjusted",
+      "source": "fisher.$",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "hatband": {
+      "method": "adjusted",
+      "source": "fisher.$",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "jacket": {
+      "method": "adjusted",
+      "source": "fisher.g",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "trim": {
+      "method": "adjusted",
+      "source": "fisher.g",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "trousers": {
+      "method": "adjusted",
+      "source": "fisher.v",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "underbrim": {
+      "method": "adjusted",
+      "source": "fisher.$",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "cheek": {
+      "method": "adjusted",
+      "source": "s"
+    }
+  }
+}

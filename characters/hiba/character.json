@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "model": {
+    "materials": "materials.npz",
+    "part_ids": "part_ids.npz",
+    "origin_xyz": [
+      -16,
+      -7,
+      0
+    ],
+    "shape_zyx": [
+      72,
+      40,
+      64
+    ],
+    "voxel_size_xyz": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "palette": [
+      {
+        "name": "skin",
+        "group": "skin",
+        "shadow": "bd8968",
+        "base": "e7b58e",
+        "light": "f8d2a5"
+      },
+      {
+        "name": "eye",
+        "group": "eye",
+        "shadow": "29232b",
+        "base": "363036",
+        "light": "4a3d3e"
+      },
+      {
+        "name": "mouth",
+        "group": "mouth",
+        "shadow": "884f48",
+        "base": "a76454",
+        "light": "c7866c"
+      },
+      {
+        "name": "boots",
+        "group": "boots",
+        "shadow": "3c3333",
+        "base": "5e493e",
+        "light": "84684e"
+      },
+      {
+        "name": "leather",
+        "group": "leather",
+        "shadow": "504034",
+        "base": "806043",
+        "light": "a48256"
+      },
+      {
+        "name": "hair",
+        "group": "hair",
+        "shadow": "77757a",
+        "base": "aaa6a3",
+        "light": "d0ccc1"
+      },
+      {
+        "name": "silver",
+        "group": "hair",
+        "shadow": "989298",
+        "base": "c7c3bc",
+        "light": "e0dfce"
+      },
+      {
+        "name": "robe",
+        "group": "robe",
+        "shadow": "293955",
+        "base": "415987",
+        "light": "657ca2"
+      },
+      {
+        "name": "border",
+        "group": "robe",
+        "shadow": "303c59",
+        "base": "526986",
+        "light": "7990aa"
+      },
+      {
+        "name": "shawl",
+        "group": "shawl",
+        "shadow": "bb8836",
+        "base": "e6b348",
+        "light": "f9d57b"
+      },
+      {
+        "name": "wood",
+        "group": "staff",
+        "shadow": "624733",
+        "base": "936b43",
+        "light": "bb915c"
+      },
+      {
+        "name": "ferrule",
+        "group": "staff",
+        "shadow": "493b37",
+        "base": "6a5343",
+        "light": "927657"
+      },
+      {
+        "name": "crease",
+        "group": "skin",
+        "shadow": "b78370",
+        "base": "cf9a81",
+        "light": "e1af94"
+      }
+    ]
+  },
+  "rig": {
+    "parts": [
+      "head",
+      "chest",
+      "pelvis",
+      "thigh_R",
+      "shin_R",
+      "boot_R",
+      "upper_R",
+      "fore_R",
+      "hand_R",
+      "thigh_L",
+      "shin_L",
+      "boot_L",
+      "upper_L",
+      "fore_L",
+      "hand_L",
+      "staff"
+    ],
+    "rest": {
+      "pelvis": [
+        0,
+        0,
+        10.85
+      ],
+      "chest": [
+        0,
+        0,
+        14.53
+      ],
+      "neck": [
+        0,
+        0.18,
+        18.47
+      ],
+      "head": [
+        0,
+        0.23,
+        22.62
+      ],
+      "hip_R": [
+        -1.38,
+        0,
+        10.549999999999999
+      ],
+      "knee_R": [
+        -1.65,
+        0.44,
+        6.47
+      ],
+      "ankle_R": [
+        -1.86,
+        0.35,
+        1.53
+      ],
+      "toe_R": [
+        -1.86,
+        1.2,
+        0
+      ],
+      "shoulder_R": [
+        -2.85,
+        0.0,
+        17.56
+      ],
+      "elbow_R": [
+        -4.6,
+        0.75,
+        14.05
+      ],
+      "hand_R": [
+        -7.35,
+        1.84,
+        15.7
+      ],
+      "hip_L": [
+        1.38,
+        0,
+        10.549999999999999
+      ],
+      "knee_L": [
+        1.65,
+        0.44,
+        6.47
+      ],
+      "ankle_L": [
+        1.86,
+        -0.1,
+        1.53
+      ],
+      "toe_L": [
+        1.86,
+        0.75,
+        0
+      ],
+      "shoulder_L": [
+        2.84,
+        0,
+        17.53
+      ],
+      "elbow_L": [
+        3.68,
+        0.32,
+        13.55
+      ],
+      "hand_L": [
+        3.78,
+        1.38,
+        10.58
+      ],
+      "staff_tip": [
+        -8.55,
+        2.29,
+        0
+      ]
+    },
+    "attachments": {
+      "staff": {
+        "hand": "hand_R",
+        "marker": "staff_tip"
+      }
+    }
+  },
+  "posed_volume": {
+    "origin_xyz": [
+      -16,
+      -7,
+      -2
+    ],
+    "limit_xyz": [
+      18,
+      15,
+      36
+    ],
+    "voxel_size": 0.5
+  },
+  "view": {
+    "directions": {
+      "S": 0,
+      "SW": -45,
+      "W": -90,
+      "NW": -135,
+      "N": -180,
+      "NE": -225,
+      "E": -270,
+      "SE": -315
+    },
+    "camera": {
+      "pitch_deg": 24,
+      "pixels_per_unit": 1.5,
+      "base_pivot": [
+        32,
+        57
+      ]
+    },
+    "neutral_cell": 64,
+    "render_cell": 64,
+    "neutral_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "posed_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "outline_rgb": [
+      37,
+      29,
+      41
+    ]
+  },
+  "breathe": {
+    "clip": "../../motions/breathe.json",
+    "cell": 64,
+    "lift_scale": 0.84,
+    "lean_scale": 2.3,
+    "head_follow": 0.06,
+    "planted_hands": [
+      "R"
+    ]
+  },
+  "measurements": {
+    "lowest_z": {},
+    "visibility": {
+      "eyes": {
+        "part": "head",
+        "materials": [
+          2
+        ]
+      },
+      "staff": {
+        "part": "staff",
+        "materials": [
+          11,
+          12
+        ]
+      },
+      "grey hair": {
+        "part": "head",
+        "materials": [
+          6,
+          7
+        ]
+      },
+      "robe": {
+        "part": "pelvis",
+        "materials": [
+          8
+        ]
+      },
+      "back shawl": {
+        "part": "chest",
+        "materials": [
+          10
+        ]
+      }
+    }
+  }
+}

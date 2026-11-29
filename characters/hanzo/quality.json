@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "model_builder": "characters.hanzo.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../tonbo/reference_palette.json"
+  },
+  "motions": {
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {},
+  "cells": [
+    64
+  ],
+  "visibility": [
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": [
+        "eye"
+      ],
+      "min_px": 2,
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ]
+    },
+    {
+      "label": "trimmed beard",
+      "part": "head",
+      "materials": [
+        "beard"
+      ],
+      "min_px": 7,
+      "directions": [
+        "S",
+        "SW",
+        "SE",
+        "W",
+        "E"
+      ]
+    },
+    {
+      "label": "work coat",
+      "part": "chest",
+      "materials": [
+        "coat"
+      ],
+      "min_px": 25,
+      "directions": [
+        "S",
+        "SW",
+        "SE",
+        "W",
+        "E",
+        "NW",
+        "N",
+        "NE"
+      ]
+    },
+    {
+      "label": "sash",
+      "part": "pelvis",
+      "materials": [
+        "sash"
+      ],
+      "min_px": 4,
+      "directions": [
+        "S",
+        "SW",
+        "SE",
+        "W",
+        "E"
+      ]
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": [
+        "S",
+        "SW",
+        "SE"
+      ],
+      "min_px": 2,
+      "stable_mask": true
+    },
+    {
+      "feature": "trimmed beard",
+      "rows": [
+        "S",
+        "SW",
+        "SE",
+        "W",
+        "E"
+      ],
+      "min_px": 7
+    },
+    {
+      "feature": "work coat",
+      "rows": [
+        "S",
+        "SW",
+        "SE",
+        "W",
+        "E",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "min_px": 25
+    },
+    {
+      "feature": "sash",
+      "rows": [
+        "S",
+        "SW",
+        "SE",
+        "W",
+        "E"
+      ],
+      "min_px": 4
+    },
+    {
+      "feature": "trimmed beard",
+      "rows": [
+        "S"
+      ],
+      "min_px": 18,
+      "stable_mask": true
+    }
+  ],
+  "published": "../../docs/assets/hanzo",
+  "contacts": [
+    [
+      "fore_R",
+      "hand_R"
+    ],
+    [
+      "fore_L",
+      "hand_L"
+    ]
+  ]
+}

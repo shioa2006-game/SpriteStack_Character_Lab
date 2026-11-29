@@ -24,13 +24,13 @@
   const name = id => record(id)?.displayName || id;
   options(inspect, furniture.map(id=>[id,name(id)]));
   const sprites = {};
-  const compareResidents = new URLSearchParams(location.search).get("scene") === "residents";
-  const people = compareResidents
-    ? [...layout.people.filter(person => record(person.id).subtype === "npc"), ...layout.resident_comparison]
-    : layout.people;
-  if (compareResidents) {
-    byId("residents").href = "guildhall.html";
-    byId("residents").textContent = "通常の広間に戻る";
+  const scene = new URLSearchParams(location.search).get("scene");
+  let people = layout.people;
+  if (scene === "residents" || scene === "chapter2") {
+    people = scene === "chapter2" ? layout.chapter2_comparison :
+      [...layout.people.filter(person => record(person.id).subtype === "npc"), ...layout.resident_comparison];
+    byId(scene).href = "guildhall.html";
+    byId(scene).textContent = "通常の広間に戻る";
     zoom.value = "1";
   }
   await Promise.all(people.map(async ({id, motion}) => {

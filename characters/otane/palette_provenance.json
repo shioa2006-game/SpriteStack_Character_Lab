@@ -1,0 +1,59 @@
+{
+  "materials": {
+    "skin": {
+      "method": "adjusted",
+      "source": "s"
+    },
+    "eye": {
+      "method": "adjusted",
+      "source": "e"
+    },
+    "mouth": {
+      "method": "adjusted",
+      "source": "@"
+    },
+    "boots": {
+      "method": "adjusted",
+      "source": "B"
+    },
+    "leather": {
+      "method": "adjusted",
+      "source": "b"
+    },
+    "hair": {
+      "method": "adjusted",
+      "source": "otane.%",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "scarf": {
+      "method": "adjusted",
+      "source": "otane.r",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "selvedge": {
+      "method": "adjusted",
+      "source": "otane.R",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "coat": {
+      "method": "adjusted",
+      "source": "otane.V",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "collar": {
+      "method": "adjusted",
+      "source": "otane.V",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "apron": {
+      "method": "adjusted",
+      "source": "otane.0",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "tie": {
+      "method": "adjusted",
+      "source": "otane.0",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    }
+  }
+}

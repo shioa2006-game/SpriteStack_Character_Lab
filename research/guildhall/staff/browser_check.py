@@ -49,7 +49,7 @@ PLAYBACK = """async ({id, mode, directions}) => {
 }"""
 
 
-def check(url, executable, out, room_only, residents=False):
+def check(url, executable, out, room_only, residents=False, chapter2=False):
     out.mkdir(parents=True, exist_ok=True)
     errors = []
     with sync_playwright() as pw:
@@ -58,12 +58,28 @@ def check(url, executable, out, room_only, residents=False):
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
         page.goto(url+"/guildhall.html")
-        if residents:
+        if chapter2:
+            page.locator("#chapter2").click()
+        elif residents:
             page.locator("#residents").click()
         page.wait_for_function("document.querySelector('#status').textContent.includes('32×16')")
         assert not page.is_checked("#labels") and page.is_checked("#breathing")
         scene = page.locator("#room")
         page.uncheck("#breathing")
+        if chapter2:
+            # Observe both actual draw calls during one redraw of the entrance.
+            miners = scene.evaluate("""canvas => {
+                const ctx = canvas.getContext('2d'), draw = ctx.drawImage, seen = {};
+                ctx.drawImage = function(image, ...args) {
+                    const match = image.src?.match(/assets\\/(miner|dan)\\/breathe\\.png$/);
+                    if (match) seen[match[1]] = {row:args[1]/64, xy:args.slice(4,6)};
+                    return draw.call(this, image, ...args);
+                };
+                try { document.querySelector('#yaw').dispatchEvent(new Event('change')); }
+                finally { delete ctx.drawImage; }
+                return seen;
+            }""")
+            assert miners["miner"]["row"] != miners["dan"]["row"] and miners["miner"]["xy"] != miners["dan"]["xy"]
         page.select_option("#zoom", "2")
         def capture_room(filename):
             scene.scroll_into_view_if_needed()
@@ -103,8 +119,9 @@ def check(url, executable, out, room_only, residents=False):
         pictures[0].save(out/"guildhall-loop.png", save_all=True, append_images=pictures[1:],
                          duration=[333, 334, 333, 333], loop=0)
         if not room_only:
-            from research.guildhall.residents.build import RESIDENTS
-            for name in (RESIDENTS if residents else STAFF):
+            from research.guildhall.residents.build import CHAPTER_TWO, RESIDENTS
+            names = CHAPTER_TWO if chapter2 else (RESIDENTS if residents else STAFF)
+            for name in names:
                 page.goto(url+"/projects.html?id=guildward")
                 section = page.locator(".project-section").filter(has=page.get_by_role("heading", name="NPC", exact=True))
                 assert section.locator(f'a.asset-card[href="viewer.html?id={name}"]').count() == 1
@@ -129,6 +146,8 @@ if __name__ == "__main__":
     parser.add_argument("--browser",required=True)
     parser.add_argument("--out",required=True,type=Path)
     parser.add_argument("--room-only",action="store_true")
-    parser.add_argument("--residents",action="store_true",help="check the five residents in the comparison scene")
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument("--residents",action="store_true",help="check the five residents in the comparison scene")
+    group.add_argument("--chapter2",action="store_true",help="check the lake family, Hiba, Hanzo and Dan")
     args=parser.parse_args()
-    check(args.url.rstrip("/"),args.browser,args.out,args.room_only,args.residents)
+    check(args.url.rstrip("/"),args.browser,args.out,args.room_only,args.residents,args.chapter2)

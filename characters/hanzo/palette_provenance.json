@@ -1,0 +1,54 @@
+{
+  "materials": {
+    "skin": {
+      "source": "skin",
+      "method": "adjusted",
+      "note": "Shaved scalp and rolled-up forearms."
+    },
+    "beard": {
+      "method": "adjusted",
+      "source": "hanzo.5",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "lock": {
+      "method": "adjusted",
+      "source": "hanzo.5",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "welt": {
+      "source": "apron",
+      "method": "adjusted",
+      "note": "Stitched apron edging and pocket."
+    },
+    "hide": {
+      "source": "hide",
+      "method": "adjusted",
+      "note": "Leather belt, wristbands and boots."
+    },
+    "linen": {
+      "method": "adjusted",
+      "source": "hanzo.m",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "pants": {
+      "source": "hide",
+      "method": "adjusted",
+      "note": "Work trousers between the apron and boots."
+    },
+    "eye": {
+      "source": "beard",
+      "method": "adjusted",
+      "note": "Steady gaze towards the visitor."
+    },
+    "coat": {
+      "method": "adjusted",
+      "source": "hanzo.c",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    },
+    "sash": {
+      "method": "adjusted",
+      "source": "hanzo.5",
+      "note": "GUILDWARD sprites.js; three tones at the common Lab scale."
+    }
+  }
+}

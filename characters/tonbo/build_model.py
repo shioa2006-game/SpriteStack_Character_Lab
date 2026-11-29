@@ -5,11 +5,20 @@ from characters.guild_tailoring import bar, ell, legs, local_space, sleeve
 from characters.voxel_shapes import Volume, model_cli
 
 
-def apron(v):
-    x,y,z=v.x,v.y,v.z
+def stocky_legs(v):
+    legs(v,"pants","pants","hide","welt",(2.10,1.63,1.34,1.04),(1.65,2.16),.58)
+
+
+def stocky_body(v, shirt):
     ell(v,(0,-.10,12.46),(4.38,2.93,2.76),"pants","pelvis",2.5)
     chest=v.oval((0,-.12,16.96),(5.19,3.13,4.88),2.5)
-    v.paint(chest,"linen","chest")
+    v.paint(chest,shirt,"chest")
+    return chest
+
+
+def apron(v):
+    x,y,z=v.x,v.y,v.z
+    stocky_body(v, "linen")
     # A bent leather slab follows the belly round to his flanks.
     front=3.10-.063*x*x-.034*(z-16.55)**2
     width=3.73+.13*(19.5-z)
@@ -35,7 +44,7 @@ def apron(v):
         bar(v,(xo,2.43,10.6),(xo-.19,2.59,13.5),.35,"iron","pelvis",.42)
 
 
-def smith_head(v):
+def stocky_face(v):
     h = local_space(v, (0, .32, 23.75), 0, -3)
     ell(h, (0, -.10, .38), (3.47, 2.98, 3.57), "skin", "head", 2.15)
     for sign in (-1, 1):
@@ -45,6 +54,11 @@ def smith_head(v):
         bar(h, (sign*.80, 2.72, 2.01), (sign*2.12, 2.30, 2.23),
             .46, "lock", "head", .38)
     ell(h, (0, 2.98, -.10), (.95, 1.02, .80), "skin", "head")
+    return h
+
+
+def smith_head(v):
+    h = stocky_face(v)
 
     # Wide cheek fans converge into a single bound tail ahead of the leather bib.
     ell(h, (0, 1.35, -2.29), (3.67, 2.49, 2.70), "beard", "head")
@@ -77,7 +91,7 @@ def lowered_hammer(v):
 
 def build(config):
     v=Volume(config)
-    legs(v,"pants","pants","hide","welt",(2.10,1.63,1.34,1.04),(1.65,2.16),.58)
+    stocky_legs(v)
     apron(v)
     for side in ("R","L"):
         sleeve(v,side,"linen","linen",2.17,1.83,.21)

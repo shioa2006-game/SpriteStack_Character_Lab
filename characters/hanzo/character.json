@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "model": {
+    "materials": "materials.npz",
+    "part_ids": "part_ids.npz",
+    "origin_xyz": [
+      -16,
+      -7,
+      0
+    ],
+    "shape_zyx": [
+      72,
+      40,
+      64
+    ],
+    "voxel_size_xyz": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "palette": [
+      {
+        "name": "skin",
+        "group": "skin",
+        "shadow": "b57656",
+        "base": "e4a779",
+        "light": "f8c69a"
+      },
+      {
+        "name": "beard",
+        "group": "beard",
+        "shadow": "333337",
+        "base": "484247",
+        "light": "605950"
+      },
+      {
+        "name": "lock",
+        "group": "beard",
+        "shadow": "454046",
+        "base": "5b5350",
+        "light": "746963"
+      },
+      {
+        "name": "welt",
+        "group": "hide",
+        "shadow": "714832",
+        "base": "97643d",
+        "light": "c38b52"
+      },
+      {
+        "name": "hide",
+        "group": "hide",
+        "shadow": "473332",
+        "base": "69503d",
+        "light": "946f48"
+      },
+      {
+        "name": "linen",
+        "group": "linen",
+        "shadow": "a69d92",
+        "base": "c8c0b0",
+        "light": "e8ddc5"
+      },
+      {
+        "name": "pants",
+        "group": "pants",
+        "shadow": "433b3c",
+        "base": "625049",
+        "light": "876c58"
+      },
+      {
+        "name": "eye",
+        "group": "eye",
+        "shadow": "231e20",
+        "base": "332829",
+        "light": "493638"
+      },
+      {
+        "name": "coat",
+        "group": "coat",
+        "shadow": "655a4c",
+        "base": "8a7a60",
+        "light": "ac9c81"
+      },
+      {
+        "name": "sash",
+        "group": "sash",
+        "shadow": "33404d",
+        "base": "485b69",
+        "light": "677986"
+      }
+    ]
+  },
+  "rig": {
+    "parts": [
+      "head",
+      "chest",
+      "pelvis",
+      "thigh_R",
+      "shin_R",
+      "boot_R",
+      "upper_R",
+      "fore_R",
+      "hand_R",
+      "thigh_L",
+      "shin_L",
+      "boot_L",
+      "upper_L",
+      "fore_L",
+      "hand_L"
+    ],
+    "rest": {
+      "pelvis": [
+        0,
+        0,
+        12.35
+      ],
+      "chest": [
+        0,
+        0,
+        17.0
+      ],
+      "neck": [
+        0,
+        0,
+        20.95
+      ],
+      "head": [
+        0,
+        0.32,
+        23.75
+      ],
+      "hip_R": [
+        -2.25,
+        0,
+        12.1
+      ],
+      "knee_R": [
+        -3.05,
+        0.8,
+        7.25
+      ],
+      "ankle_R": [
+        -3.65,
+        0.5,
+        1.9
+      ],
+      "hip_L": [
+        2.25,
+        0,
+        12.1
+      ],
+      "knee_L": [
+        3.05,
+        0.65,
+        7.15
+      ],
+      "ankle_L": [
+        3.65,
+        -0.15,
+        1.9
+      ],
+      "shoulder_R": [
+        -4.65,
+        -0.1,
+        19.6
+      ],
+      "elbow_R": [
+        -6.16,
+        0.24,
+        15.38
+      ],
+      "hand_R": [
+        -5.88,
+        1.1,
+        11.2
+      ],
+      "shoulder_L": [
+        4.61,
+        -0.1,
+        19.48
+      ],
+      "elbow_L": [
+        6.07,
+        -0.05,
+        15.3
+      ],
+      "hand_L": [
+        5.76,
+        1.36,
+        11.52
+      ],
+      "toe_L": [
+        3.65,
+        0.7,
+        0
+      ],
+      "toe_R": [
+        -3.65,
+        1.35,
+        0
+      ]
+    },
+    "attachments": {}
+  },
+  "posed_volume": {
+    "origin_xyz": [
+      -16,
+      -7,
+      -2
+    ],
+    "limit_xyz": [
+      18,
+      15,
+      36
+    ],
+    "voxel_size": 0.5
+  },
+  "view": {
+    "directions": {
+      "S": 0,
+      "SW": -45,
+      "W": -90,
+      "NW": -135,
+      "N": -180,
+      "NE": -225,
+      "E": -270,
+      "SE": -315
+    },
+    "camera": {
+      "pitch_deg": 24,
+      "pixels_per_unit": 1.5,
+      "base_pivot": [
+        32,
+        57
+      ]
+    },
+    "neutral_cell": 64,
+    "render_cell": 64,
+    "neutral_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "posed_rays": [
+      46,
+      -32,
+      -0.18
+    ],
+    "outline_rgb": [
+      37,
+      29,
+      41
+    ]
+  },
+  "breathe": {
+    "clip": "../../motions/breathe.json",
+    "cell": 64,
+    "lift_scale": 0.54,
+    "lean_scale": 1.45,
+    "head_follow": 0.12
+  },
+  "measurements": {
+    "lowest_z": {},
+    "visibility": {
+      "eyes": {
+        "part": "head",
+        "materials": [
+          8
+        ]
+      },
+      "trimmed beard": {
+        "part": "head",
+        "materials": [
+          2
+        ]
+      },
+      "work coat": {
+        "part": "chest",
+        "materials": [
+          9
+        ]
+      },
+      "sash": {
+        "part": "pelvis",
+        "materials": [
+          10
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "model_builder": "characters.dan.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../../research/guildhall/residents/source_palette.json"
+  },
+  "motions": {
+    "breathe": {
+      "clip": "../../motions/breathe.json"
+    }
+  },
+  "items": {},
+  "cells": [
+    64
+  ],
+  "visibility": [
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": [
+        "eye"
+      ],
+      "min_px": 2,
+      "directions": [
+        "S",
+        "SW",
+        "SE"
+      ]
+    },
+    {
+      "label": "helmet",
+      "part": "head",
+      "materials": [
+        "helmet",
+        "ridge"
+      ],
+      "min_px": 17,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ]
+    },
+    {
+      "label": "iron rim",
+      "part": "head",
+      "materials": [
+        "rim"
+      ],
+      "min_px": 3,
+      "directions": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ]
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": [
+        "S",
+        "SW",
+        "SE"
+      ],
+      "min_px": 2,
+      "stable_mask": true
+    },
+    {
+      "feature": "helmet",
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "min_px": 17,
+      "stable_mask": true
+    },
+    {
+      "feature": "iron rim",
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "min_px": 3,
+      "stable_mask": true
+    }
+  ],
+  "published": "../../docs/assets/dan"
+}
