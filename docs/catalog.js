@@ -208,6 +208,20 @@ const AssetCatalog = (() => {
           ["造形・検証記録", "research/IMAGE_TO_CHARACTER_05.md"],
         ],
       },
+      {
+        id: "harabo", name: "HARABO", displayName: "ハラボー", role: "3形態の人物",
+        type: "character", subtype: "humanoid", projects: [], status: "published",
+        description: "灰色の上着に横一文字の口。ヅラ化では額に短い髪がそろい、キム化では前髪が斜めに流れて上着も紺色に変わる。",
+        directory: "assets/harabo/", thumbnail: "idle.png", directions: compass,
+        appearance: { label: "形態", standard: "ハラボー" },
+        views: [{ ...still, gif: "idle.gif" }, breathe, walkGif].map(view => ({
+          ...view, variants: [["ヅラ化", "wig"], ["キム化", "kim"]].map(([label, folder]) => ({
+            label, sheet: folder + "/" + view.sheet, metadata: folder + "/" + view.metadata, gif: folder + "/" + view.gif,
+          })),
+        })),
+        source: "characters/harabo/build_model.py",
+        records: [["3形態の造形・配色と再生成", "research/harabo/README.md"]],
+      },
       fieldMonster("goblin","小鬼","棍棒を持つ近接敵","緑の耳と短い脚。右手の棍棒を引き、一歩踏み込んで振り抜く。"),
       fieldMonster("raider","盗っ人小鬼","米倉を狙う小鬼","黄土色の肌に暗い紫の上衣。小鬼の群れに交じって米倉へ向かう。"),
       fieldMonster("snowgob","雪小鬼","雪原の小鬼","白灰色の耳、青灰色の上衣と氷色の目。雪を踏む足先は濃い灰色。"),

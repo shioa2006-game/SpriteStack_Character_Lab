@@ -1,0 +1,60 @@
+{
+  "animations": {
+    "walk": {
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 6,
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        57
+      ],
+      "fps": 8,
+      "loop": true,
+      "rgba_sha256": "dd90285d5a632b1d6da4ee59b6ec72009a6d137cf9ea4b2e3906b815dcb6cdfc",
+      "suggested_forward_per_frame_model_units": 1.197,
+      "poses": [
+        "left heel contact",
+        "left loading",
+        "right passing",
+        "right heel contact",
+        "right loading",
+        "left passing"
+      ],
+      "contact": {
+        "index_base": 0,
+        "cycle_frames": 6,
+        "inclusive_stance_cyclic": {
+          "L": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "R": [
+            3,
+            4,
+            5,
+            0
+          ]
+        },
+        "sole_markers": {
+          "L": "toe_L",
+          "R": "toe_R"
+        },
+        "stance_note": "Advance by suggested_forward_per_frame_model_units per frame during each inclusive stance interval."
+      }
+    }
+  }
+}

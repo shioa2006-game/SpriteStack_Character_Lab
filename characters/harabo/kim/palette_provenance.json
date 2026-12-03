@@ -1,0 +1,52 @@
+{
+  "materials": {
+    "skin": {
+      "method": "adjusted",
+      "source": "skin"
+    },
+    "eyes": {
+      "method": "adjusted",
+      "source": "eyes"
+    },
+    "nose": {
+      "method": "adjusted",
+      "source": "nose"
+    },
+    "mouth": {
+      "method": "adjusted",
+      "source": "mouth"
+    },
+    "shoes": {
+      "method": "adjusted",
+      "source": "shoes"
+    },
+    "trousers": {
+      "method": "adjusted",
+      "source": "blue_trousers"
+    },
+    "jacket": {
+      "method": "adjusted",
+      "source": "navy_jacket"
+    },
+    "lapel": {
+      "method": "derived",
+      "source": "navy_jacket"
+    },
+    "shirt": {
+      "method": "adjusted",
+      "source": "ivory_shirt"
+    },
+    "hair": {
+      "method": "adjusted",
+      "source": "hair"
+    },
+    "chestnut": {
+      "method": "adjusted",
+      "source": "chestnut"
+    },
+    "strand": {
+      "method": "adjusted",
+      "source": "strand"
+    }
+  }
+}

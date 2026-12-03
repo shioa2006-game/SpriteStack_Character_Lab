@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "model_builder": "characters.harabo.build_model:build",
+  "provenance": {
+    "palette": "palette_provenance.json",
+    "samples": "../reference_palette.json"
+  },
+  "motions": {
+    "walk": {
+      "clip": "../../../motions/walk.json"
+    },
+    "breathe": {
+      "clip": "../../../motions/breathe.json"
+    }
+  },
+  "items": {},
+  "cells": [64],
+  "visibility": [
+    {
+      "label": "eyes",
+      "part": "head",
+      "materials": ["eyes"],
+      "directions": ["S", "SW", "SE"],
+      "min_px": 2
+    },
+    {
+      "label": "mouth",
+      "part": "head",
+      "materials": ["mouth"],
+      "directions": ["S"],
+      "min_px": 2
+    },
+    {
+      "label": "shirt",
+      "part": "chest",
+      "materials": ["shirt"],
+      "directions": ["S", "SW", "SE"],
+      "min_px": 6
+    },
+    {
+      "label": "hair",
+      "part": "head",
+      "materials": ["hair", "chestnut", "strand"],
+      "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "min_px": 4
+    },
+    {
+      "label": "crown",
+      "part": "head",
+      "materials": ["chestnut"],
+      "directions": ["S", "SW", "SE", "N"],
+      "min_px": 3
+    }
+  ],
+  "loop_visibility": [
+    {
+      "feature": "eyes",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 2,
+      "stable_mask": true,
+      "mirror_rows": ["S"]
+    },
+    {
+      "feature": "mouth",
+      "rows": ["S"],
+      "min_px": 2
+    },
+    {
+      "feature": "shirt",
+      "rows": ["S", "SW", "SE"],
+      "min_px": 6
+    },
+    {
+      "feature": "hair",
+      "rows": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+      "min_px": 4
+    },
+    {
+      "feature": "crown",
+      "rows": ["S", "SW", "SE", "N"],
+      "min_px": 3
+    }
+  ],
+  "published": "../../../docs/assets/harabo/kim",
+  "walk": {
+    "arm_swing": "contralateral",
+    "anchor_reference": "support",
+    "visibility_min_px": {
+      "hair": 4
+    },
+    "head": {
+      "features": ["eyes", "mouth"],
+      "min_moving_directions": 0
+    }
+  }
+}

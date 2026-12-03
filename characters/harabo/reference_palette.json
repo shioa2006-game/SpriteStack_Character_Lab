@@ -1,0 +1,89 @@
+{
+  "source_sha256": "a46ff1971481fdf1a9880b9b8c44845d4b262765392097d80906c9167e3b5c57",
+  "materials": {
+    "skin": {
+      "shadow": "f6bd91",
+      "base": "f6bd91",
+      "light": "f6bd91",
+      "pixels": 285
+    },
+    "eyes": {
+      "shadow": "1a1c33",
+      "base": "242337",
+      "light": "6c5856",
+      "pixels": 70
+    },
+    "nose": {
+      "shadow": "d88b72",
+      "base": "d88b72",
+      "light": "e9a884",
+      "pixels": 80
+    },
+    "mouth": {
+      "shadow": "964b47",
+      "base": "a45c52",
+      "light": "bf7c67",
+      "pixels": 102
+    },
+    "hair": {
+      "shadow": "3a2930",
+      "base": "3a2930",
+      "light": "3a2930",
+      "pixels": 370
+    },
+    "chestnut": {
+      "shadow": "795049",
+      "base": "795049",
+      "light": "7d524b",
+      "pixels": 276
+    },
+    "strand": {
+      "shadow": "795049",
+      "base": "b47b60",
+      "light": "b77d61",
+      "pixels": 45
+    },
+    "grey_jacket": {
+      "shadow": "79849b",
+      "base": "79849b",
+      "light": "79849b",
+      "pixels": 495
+    },
+    "pale_shirt": {
+      "shadow": "e0e9ee",
+      "base": "e0e9ee",
+      "light": "e0e9ee",
+      "pixels": 239
+    },
+    "slate_trousers": {
+      "shadow": "414859",
+      "base": "414859",
+      "light": "414859",
+      "pixels": 357
+    },
+    "shoes": {
+      "shadow": "242337",
+      "base": "242337",
+      "light": "242337",
+      "pixels": 270
+    },
+    "navy_jacket": {
+      "shadow": "303c55",
+      "base": "303c55",
+      "light": "303c55",
+      "pixels": 335
+    },
+    "ivory_shirt": {
+      "shadow": "faf0d9",
+      "base": "faf0d9",
+      "light": "faf0d9",
+      "pixels": 185
+    },
+    "blue_trousers": {
+      "shadow": "324b77",
+      "base": "324b77",
+      "light": "324b77",
+      "pixels": 330
+    }
+  }
+}
