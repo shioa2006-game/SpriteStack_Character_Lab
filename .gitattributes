@@ -1,3 +1,7 @@
 # Keep the original ZIP's bytes when Git checks out an imported file.
 /experiments/lark_stage3/** -text
 /docs/assets/** -text
+/guildward-lab/gw30/**/*.json text eol=lf
+/guildward-lab/gw30/*.json text eol=lf
+/guildward-lab/gw30/*.md text eol=lf
+/guildward-lab/gw30/SHA256SUMS text eol=lf
