@@ -1,0 +1,99 @@
+{
+  "id": "stone_block",
+  "cell": 104,
+  "anchor": [
+    52,
+    75
+  ],
+  "source_grid": {
+    "origin_xyz": [
+      -13,
+      -13,
+      -1
+    ],
+    "limit_xyz": [
+      13,
+      13,
+      10
+    ],
+    "voxel_size": 0.5
+  },
+  "parts": [
+    "stone"
+  ],
+  "palette": {
+    "ash": [
+      "474454",
+      "827f8a",
+      "b4adb5"
+    ],
+    "joint": [
+      "342f3b",
+      "514c5c",
+      "776d78"
+    ],
+    "wear": [
+      "686172",
+      "a19aaa",
+      "c4bdc6"
+    ]
+  },
+  "geometry": {
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "floor_z": 0,
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "tile_pitch_model": 14,
+    "game_kind": "stone_block",
+    "rest_dimensions_xyz": [
+      14.0,
+      14.0,
+      8.0
+    ]
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [
+        0
+      ],
+      "placement": {
+        "occupied_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "walkable_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "points_xyz": {
+          "origin": [
+            0,
+            0,
+            0
+          ]
+        },
+        "support_center_xyz": [
+          0,
+          0,
+          8
+        ],
+        "support_half_extents_xy": [
+          6.5,
+          6.5
+        ],
+        "game_support_steps": 1
+      }
+    }
+  }
+}

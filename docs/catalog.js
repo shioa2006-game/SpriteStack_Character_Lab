@@ -73,6 +73,24 @@ const AssetCatalog = (() => {
       ],
     }],
     assets: [
+      ...[
+        ["stone_block","石ブロック","terrain","踏み台","切石の継ぎ目が走る、1段の平天板。"],
+        ["cracked_rock","ひび岩","terrain","破砕前","割れ目が側面を走る岩。2段と3段の状態を持つ。",true],
+        ["rock_rubble","がれき","terrain","破砕後の足場","低い側石に囲まれた中央の踏面。1段と2段。",true],
+        ["sleeping_windstone","眠る風の石","mechanism","雪原の祠","波形の刻線と苔色の基壇を持つ石。"],
+        ["snowy_conifer","雪の針葉樹","landmark","雪原の目印","枝先に常緑色を残した四層の雪冠。"],
+        ["field_pumpkin","畑のかぼちゃ","landmark","畑の障害物","畝のある橙色の実と曲がった茎。"],
+        ["field_fence","柵","landmark","畑の境界","二本の杭に釘で留めた横桟。"],
+        ["road_rock","動かせない小岩","landmark","街道の障害物","土に埋まった扁平な三つの石。"],
+        ["quarry_cart","鉱石車","landmark","採石場の目印","鉄輪、帯金、青灰色の鉱石を積む小車。"],
+        ["guild_desk","ギルドの執務机","interior","ドーラの机","帳面と羽根ペンを置いた引き出し付きの長机。"],
+        ["guild_banner","ギルドのランク旗","interior","ランク表示","青布と金縁の吊旗。星の座標は別途提供。"],
+      ].map(([id, label, subtype, role, description, high]) => ({
+        ...prop(id, id.toUpperCase(), label, subtype, role, description,
+          [objectState("idle", "標準"), ...(high ? [objectState("high", "高い状態")] : [])],
+          "research/gw09/OBJECTS.md"),
+        projects: ["guildward"], candidateProjects: [],
+      })),
       {
         id: "gard", name: "GARD", displayName: "ガルド", role: "重戦士",
         type: "character", subtype: "adventurer", projects: ["guildward"],

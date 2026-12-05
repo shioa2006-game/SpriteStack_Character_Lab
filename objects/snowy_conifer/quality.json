@@ -1,0 +1,14 @@
+{
+  "minimum_margin_px": 1,
+  "visible": [
+    {
+      "state": "idle",
+      "material": "snow",
+      "min_pixels": 1,
+      "directions": [
+        "SW"
+      ]
+    }
+  ],
+  "support_states": []
+}

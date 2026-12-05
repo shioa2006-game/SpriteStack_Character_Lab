@@ -1,0 +1,30 @@
+{
+  "freestanding": {
+    "source_state": "idle",
+    "post_bounds": [
+      [
+        -2.25,
+        -3.5,
+        0
+      ],
+      [
+        2.25,
+        0,
+        16.5
+      ]
+    ],
+    "base_bounds": [
+      [
+        -4,
+        -5,
+        0
+      ],
+      [
+        4,
+        2,
+        2
+      ]
+    ],
+    "mount": "freestanding post"
+  }
+}

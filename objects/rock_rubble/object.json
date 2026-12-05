@@ -1,0 +1,144 @@
+{
+  "id": "rock_rubble",
+  "cell": 104,
+  "anchor": [
+    52,
+    75
+  ],
+  "source_grid": {
+    "origin_xyz": [
+      -13,
+      -13,
+      -1
+    ],
+    "limit_xyz": [
+      13,
+      13,
+      18
+    ],
+    "voxel_size": 0.5
+  },
+  "parts": [
+    "course",
+    "upper"
+  ],
+  "palette": {
+    "ash": [
+      "474454",
+      "827f8a",
+      "b4adb5"
+    ],
+    "mauve": [
+      "494350",
+      "87798a",
+      "b6a0b1"
+    ],
+    "wear": [
+      "686172",
+      "a19aaa",
+      "c4bdc6"
+    ]
+  },
+  "geometry": {
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "floor_z": 0,
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "tile_pitch_model": 14,
+    "game_kind": "rock_rubble",
+    "rest_dimensions_xyz": [
+      18.0,
+      16.0,
+      16.0
+    ]
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [
+        0
+      ],
+      "placement": {
+        "occupied_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "walkable_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "points_xyz": {
+          "origin": [
+            0,
+            0,
+            0
+          ]
+        },
+        "support_center_xyz": [
+          0,
+          0,
+          8
+        ],
+        "support_half_extents_xy": [
+          3,
+          3
+        ],
+        "game_support_steps": 1
+      },
+      "include": [
+        "course"
+      ],
+      "offset_xyz": [
+        0,
+        0,
+        0
+      ]
+    },
+    "high": {
+      "angles_deg": [
+        0
+      ],
+      "placement": {
+        "occupied_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "walkable_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "points_xyz": {
+          "origin": [
+            0,
+            0,
+            0
+          ]
+        },
+        "support_center_xyz": [
+          0,
+          0,
+          16
+        ],
+        "support_half_extents_xy": [
+          3,
+          3
+        ],
+        "game_support_steps": 2
+      }
+    }
+  }
+}

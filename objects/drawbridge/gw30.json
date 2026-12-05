@@ -1,0 +1,25 @@
+{
+  "lowering": {
+    "source_state": "idle",
+    "angles_deg": [
+      90,
+      84,
+      68,
+      45,
+      22,
+      6,
+      0
+    ],
+    "durations_ms": [
+      85,
+      85,
+      85,
+      90,
+      85,
+      85,
+      85
+    ],
+    "loop": false,
+    "next": "lowered"
+  }
+}

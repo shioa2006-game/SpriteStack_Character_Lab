@@ -1,0 +1,91 @@
+{
+  "id": "sleeping_windstone",
+  "cell": 104,
+  "anchor": [
+    52,
+    75
+  ],
+  "source_grid": {
+    "origin_xyz": [
+      -13,
+      -13,
+      -1
+    ],
+    "limit_xyz": [
+      13,
+      13,
+      18
+    ],
+    "voxel_size": 0.5
+  },
+  "parts": [
+    "plinth",
+    "idol"
+  ],
+  "palette": {
+    "ash": [
+      "474454",
+      "827f8a",
+      "b4adb5"
+    ],
+    "joint": [
+      "342f3b",
+      "514c5c",
+      "776d78"
+    ],
+    "sage": [
+      "454f55",
+      "758889",
+      "a3b1aa"
+    ],
+    "moss": [
+      "455241",
+      "677447",
+      "92a261"
+    ]
+  },
+  "geometry": {
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "floor_z": 0,
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "tile_pitch_model": 14,
+    "game_kind": "sleeping_windstone",
+    "rest_dimensions_xyz": [
+      14.0,
+      10.0,
+      16.0
+    ]
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [
+        0
+      ],
+      "placement": {
+        "occupied_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "walkable_tiles": [],
+        "points_xyz": {
+          "origin": [
+            0,
+            0,
+            0
+          ]
+        },
+        "obstacle_steps": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "snowy_conifer",
+  "cell": 104,
+  "anchor": [
+    52,
+    75
+  ],
+  "source_grid": {
+    "origin_xyz": [
+      -13,
+      -13,
+      -1
+    ],
+    "limit_xyz": [
+      13,
+      13,
+      44
+    ],
+    "voxel_size": 0.5
+  },
+  "parts": [
+    "trunk",
+    "needles"
+  ],
+  "palette": {
+    "oak": [
+      "594032",
+      "94623f",
+      "be8a56"
+    ],
+    "pine": [
+      "283f45",
+      "41635d",
+      "648679"
+    ],
+    "snow": [
+      "9aa8bc",
+      "d4dce2",
+      "f4eee5"
+    ],
+    "frost": [
+      "68809a",
+      "9cb9ca",
+      "d1e5df"
+    ]
+  },
+  "geometry": {
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "floor_z": 0,
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "tile_pitch_model": 14,
+    "game_kind": "snowy_conifer",
+    "rest_dimensions_xyz": [
+      22.0,
+      22.0,
+      41.0
+    ]
+  },
+  "views": {
+    "idle": {
+      "angles_deg": [
+        0
+      ],
+      "placement": {
+        "occupied_tiles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "walkable_tiles": [],
+        "points_xyz": {
+          "origin": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}
