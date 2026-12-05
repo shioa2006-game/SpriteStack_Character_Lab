@@ -1,0 +1,52 @@
+{
+  "animations": {
+    "breathe": {
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 4,
+      "cell": [
+        64,
+        47
+      ],
+      "anchor": [
+        32,
+        38
+      ],
+      "fps": 3,
+      "loop": true,
+      "rgba_sha256": "bb65fd1f4a2a1de501f4d20e8d6c851fd99275138e69d1beee05da622868eef2",
+      "poses": [
+        "rest",
+        "inhaling",
+        "full breath",
+        "exhaling"
+      ]
+    }
+  },
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      32,
+      38
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  }
+}

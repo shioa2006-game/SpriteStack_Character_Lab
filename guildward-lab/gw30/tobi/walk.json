@@ -1,0 +1,78 @@
+{
+  "animations": {
+    "walk": {
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 6,
+      "cell": [
+        48,
+        42
+      ],
+      "anchor": [
+        24,
+        35
+      ],
+      "fps": 9,
+      "loop": true,
+      "rgba_sha256": "6e095a5264c9ed8515289e73c38102adc11daa5d0f7840f21581dbe1c0f784b7",
+      "suggested_forward_per_frame_model_units": 1.824,
+      "poses": [
+        "left heel contact",
+        "left loading",
+        "right passing",
+        "right heel contact",
+        "right loading",
+        "left passing"
+      ],
+      "contact": {
+        "index_base": 0,
+        "cycle_frames": 6,
+        "inclusive_stance_cyclic": {
+          "L": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "R": [
+            3,
+            4,
+            5,
+            0
+          ]
+        },
+        "sole_markers": {
+          "L": "toe_L",
+          "R": "toe_R"
+        },
+        "stance_note": "Advance the root by suggested_forward_per_frame_model_units each frame."
+      }
+    }
+  },
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      24,
+      35
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  }
+}

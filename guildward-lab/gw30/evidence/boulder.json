@@ -1,0 +1,8 @@
+{
+  "idle": {
+    "atlas_key": "boulder/idle"
+  },
+  "roll": {
+    "atlas_key": "boulder/roll"
+  }
+}

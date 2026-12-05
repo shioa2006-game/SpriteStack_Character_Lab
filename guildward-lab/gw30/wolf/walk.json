@@ -1,0 +1,80 @@
+{
+  "animations": {
+    "walk": {
+      "fps": 10,
+      "locomotion": "trot",
+      "suggested_forward_per_frame_model_units": 1.85,
+      "contact": {
+        "index_base": 0,
+        "cycle_frames": 6,
+        "inclusive_stance_cyclic": {
+          "L": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "R": [
+            3,
+            4,
+            5,
+            0
+          ]
+        },
+        "sole_markers": {
+          "L": "fore_L",
+          "R": "fore_R"
+        },
+        "diagonal_pairs": {
+          "L": [
+            "fore_L",
+            "hind_R"
+          ],
+          "R": [
+            "fore_R",
+            "hind_L"
+          ]
+        }
+      },
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 6,
+      "loop": true,
+      "cell": [
+        64,
+        41
+      ],
+      "anchor": [
+        32,
+        31
+      ],
+      "rgba_sha256": "508ba2cfd7bedd4d25c0d7e33a567e32197945b5914d3414bea87b059bbde051"
+    }
+  },
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      32,
+      31
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  }
+}

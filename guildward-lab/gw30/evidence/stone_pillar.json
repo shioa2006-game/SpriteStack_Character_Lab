@@ -1,0 +1,14 @@
+{
+  "idle": {
+    "atlas_key": "stone_pillar/idle"
+  },
+  "topple": {
+    "atlas_key": "stone_pillar/topple"
+  },
+  "fallen": {
+    "atlas_key": "stone_pillar/fallen"
+  },
+  "beam": {
+    "atlas_key": "stone_pillar/beam"
+  }
+}

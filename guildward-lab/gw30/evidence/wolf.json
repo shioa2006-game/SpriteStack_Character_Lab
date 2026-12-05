@@ -1,0 +1,3212 @@
+{
+  "idle": {
+    "frames": [
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ],
+          "nose": [
+            0,
+            13.95,
+            15.229999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.25
+          ],
+          "tail_tip": [
+            2.1,
+            -18.0,
+            11.9
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 42,
+              "chest": 41,
+              "brush": 25,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 40,
+              "fore_L": 48,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 95,
+              "brush": 70,
+              "head": 93,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 26,
+              "fore_L": 63,
+              "hind_R": 22,
+              "hind_L": 59
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 129,
+              "chest": 129,
+              "brush": 84,
+              "head": 78,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 6,
+              "fore_L": 60,
+              "hind_R": 19,
+              "hind_L": 65
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 124,
+              "brush": 78,
+              "head": 56,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 14,
+              "fore_L": 51,
+              "hind_R": 7,
+              "hind_L": 62
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 102,
+              "brush": 71,
+              "head": 40,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 2,
+              "fore_L": 0,
+              "hind_R": 29,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 134,
+              "chest": 123,
+              "brush": 87,
+              "head": 56,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 53,
+              "fore_L": 10,
+              "hind_R": 60,
+              "hind_L": 29
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 128,
+              "chest": 128,
+              "brush": 79,
+              "head": 78,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 57,
+              "fore_L": 23,
+              "hind_R": 68,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 82,
+              "chest": 96,
+              "brush": 51,
+              "head": 93,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 59,
+              "fore_L": 37,
+              "hind_R": 61,
+              "hind_L": 16
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      }
+    ]
+  },
+  "breathe": {
+    "frames": [
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ],
+          "nose": [
+            0,
+            13.95,
+            15.229999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.25
+          ],
+          "tail_tip": [
+            2.1,
+            -18.0,
+            11.9
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 42,
+              "chest": 41,
+              "brush": 25,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 40,
+              "fore_L": 48,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 95,
+              "brush": 70,
+              "head": 93,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 26,
+              "fore_L": 63,
+              "hind_R": 22,
+              "hind_L": 59
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 129,
+              "chest": 129,
+              "brush": 84,
+              "head": 78,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 6,
+              "fore_L": 60,
+              "hind_R": 19,
+              "hind_L": 65
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 124,
+              "brush": 78,
+              "head": 56,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 14,
+              "fore_L": 51,
+              "hind_R": 7,
+              "hind_L": 62
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 102,
+              "brush": 71,
+              "head": 40,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 2,
+              "fore_L": 0,
+              "hind_R": 29,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 134,
+              "chest": 123,
+              "brush": 87,
+              "head": 56,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 53,
+              "fore_L": 10,
+              "hind_R": 60,
+              "hind_L": 29
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 128,
+              "chest": 128,
+              "brush": 79,
+              "head": 78,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 57,
+              "fore_L": 23,
+              "hind_R": 68,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 82,
+              "chest": 96,
+              "brush": 51,
+              "head": 93,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 59,
+              "fore_L": 37,
+              "hind_R": 61,
+              "hind_L": 16
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ],
+          "nose": [
+            0,
+            14.05,
+            15.709999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.73
+          ],
+          "tail_tip": [
+            2.9775,
+            -18.0,
+            12.1275
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 36,
+              "chest": 40,
+              "brush": 27,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 42,
+              "fore_L": 49,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 82,
+              "chest": 100,
+              "brush": 75,
+              "head": 96,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 27,
+              "fore_L": 62,
+              "hind_R": 22,
+              "hind_L": 60
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 133,
+              "chest": 126,
+              "brush": 85,
+              "head": 83,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 7,
+              "fore_L": 61,
+              "hind_R": 19,
+              "hind_L": 66
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 138,
+              "chest": 129,
+              "brush": 78,
+              "head": 51,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 15,
+              "fore_L": 53,
+              "hind_R": 7,
+              "hind_L": 64
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 121,
+              "chest": 106,
+              "brush": 72,
+              "head": 38,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 4,
+              "fore_L": 2,
+              "hind_R": 30,
+              "hind_L": 11
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 138,
+              "chest": 128,
+              "brush": 89,
+              "head": 51,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 53,
+              "fore_L": 14,
+              "hind_R": 60,
+              "hind_L": 28
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 132,
+              "chest": 123,
+              "brush": 83,
+              "head": 83,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 61,
+              "fore_L": 23,
+              "hind_R": 66,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 81,
+              "chest": 99,
+              "brush": 51,
+              "head": 96,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 59,
+              "fore_L": 39,
+              "hind_R": 61,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ],
+          "nose": [
+            0,
+            13.899999999999999,
+            15.37
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.39
+          ],
+          "tail_tip": [
+            2.3025,
+            -18.0,
+            11.9525
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 42,
+              "chest": 40,
+              "brush": 29,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 40,
+              "fore_L": 47,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 84,
+              "chest": 97,
+              "brush": 72,
+              "head": 92,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 25,
+              "fore_L": 64,
+              "hind_R": 22,
+              "hind_L": 60
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 129,
+              "chest": 128,
+              "brush": 85,
+              "head": 79,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 6,
+              "fore_L": 60,
+              "hind_R": 19,
+              "hind_L": 66
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 126,
+              "brush": 77,
+              "head": 56,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 14,
+              "fore_L": 51,
+              "hind_R": 8,
+              "hind_L": 63
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 100,
+              "brush": 73,
+              "head": 40,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 3,
+              "fore_L": 1,
+              "hind_R": 29,
+              "hind_L": 11
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 125,
+              "brush": 87,
+              "head": 56,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 52,
+              "fore_L": 11,
+              "hind_R": 60,
+              "hind_L": 29
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 128,
+              "chest": 129,
+              "brush": 81,
+              "head": 79,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 55,
+              "fore_L": 23,
+              "hind_R": 66,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 99,
+              "brush": 51,
+              "head": 92,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 59,
+              "fore_L": 37,
+              "hind_R": 61,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ],
+          "nose": [
+            0,
+            13.850000000000001,
+            14.87
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            12.89
+          ],
+          "tail_tip": [
+            1.425,
+            -18.0,
+            11.725
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 46,
+              "chest": 38,
+              "brush": 20,
+              "head": 98,
+              "eyes": 8,
+              "jaw": 0,
+              "fore_R": 38,
+              "fore_L": 45,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 93,
+              "brush": 67,
+              "head": 101,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 24,
+              "fore_L": 59,
+              "hind_R": 21,
+              "hind_L": 59
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 123,
+              "chest": 122,
+              "brush": 83,
+              "head": 79,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 5,
+              "fore_L": 59,
+              "hind_R": 19,
+              "hind_L": 67
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 133,
+              "chest": 122,
+              "brush": 81,
+              "head": 52,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 14,
+              "fore_L": 46,
+              "hind_R": 6,
+              "hind_L": 63
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 119,
+              "chest": 94,
+              "brush": 65,
+              "head": 42,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 2,
+              "fore_L": 0,
+              "hind_R": 30,
+              "hind_L": 16
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 133,
+              "chest": 122,
+              "brush": 85,
+              "head": 52,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 47,
+              "fore_L": 10,
+              "hind_R": 61,
+              "hind_L": 28
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 119,
+              "brush": 82,
+              "head": 79,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 57,
+              "fore_L": 22,
+              "hind_R": 68,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 82,
+              "chest": 92,
+              "brush": 49,
+              "head": 101,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 57,
+              "fore_L": 35,
+              "hind_R": 60,
+              "hind_L": 16
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      }
+    ]
+  },
+  "walk": {
+    "frames": [
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -1.5249999999999995,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            1.0749999999999993,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -8.975000000000001,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            8.625,
+            0.0
+          ],
+          "nose": [
+            0,
+            14.100000000000001,
+            15.389999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.41
+          ],
+          "tail_tip": [
+            1.6275000000000002,
+            -18.0,
+            11.7775
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 40,
+              "chest": 41,
+              "brush": 22,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 31,
+              "fore_L": 55,
+              "hind_R": 3,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 97,
+              "brush": 65,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 1,
+              "fore_R": 5,
+              "fore_L": 72,
+              "hind_R": 21,
+              "hind_L": 61
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 123,
+              "chest": 132,
+              "brush": 84,
+              "head": 82,
+              "eyes": 2,
+              "jaw": 1,
+              "fore_R": 23,
+              "fore_L": 66,
+              "hind_R": 24,
+              "hind_L": 74
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 132,
+              "chest": 131,
+              "brush": 78,
+              "head": 56,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 5,
+              "fore_L": 46,
+              "hind_R": 6,
+              "hind_L": 69
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 102,
+              "brush": 66,
+              "head": 38,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 6,
+              "fore_L": 1,
+              "hind_R": 23,
+              "hind_L": 22
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 131,
+              "chest": 126,
+              "brush": 86,
+              "head": 56,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 58,
+              "fore_L": 6,
+              "hind_R": 58,
+              "hind_L": 24
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 121,
+              "chest": 128,
+              "brush": 83,
+              "head": 82,
+              "eyes": 2,
+              "jaw": 1,
+              "fore_R": 61,
+              "fore_L": 29,
+              "hind_R": 68,
+              "hind_L": 39
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 78,
+              "chest": 102,
+              "brush": 48,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 1,
+              "fore_R": 56,
+              "fore_L": 49,
+              "hind_R": 57,
+              "hind_L": 5
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -3.375,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            2.1849999999999996,
+            2.65
+          ],
+          "hind_L": [
+            2.02,
+            -7.865,
+            2.65
+          ],
+          "fore_L": [
+            2.77,
+            6.7749999999999995,
+            0.0
+          ],
+          "nose": [
+            0,
+            14.170000000000002,
+            14.979999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.0
+          ],
+          "tail_tip": [
+            1.1550000000000002,
+            -18.0,
+            11.655000000000001
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 2.5,
+          "hind_L": 2.5,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 44,
+              "chest": 44,
+              "brush": 21,
+              "head": 96,
+              "eyes": 8,
+              "jaw": 0,
+              "fore_R": 23,
+              "fore_L": 47,
+              "hind_R": 1,
+              "hind_L": 0
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 85,
+              "chest": 99,
+              "brush": 69,
+              "head": 96,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 9,
+              "fore_L": 64,
+              "hind_R": 26,
+              "hind_L": 46
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 132,
+              "chest": 130,
+              "brush": 86,
+              "head": 80,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 5,
+              "fore_L": 61,
+              "hind_R": 23,
+              "hind_L": 51
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 134,
+              "chest": 126,
+              "brush": 80,
+              "head": 54,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 5,
+              "fore_L": 42,
+              "hind_R": 4,
+              "hind_L": 51
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 118,
+              "chest": 98,
+              "brush": 67,
+              "head": 44,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 0,
+              "fore_L": 0,
+              "hind_R": 27,
+              "hind_L": 13
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 134,
+              "chest": 123,
+              "brush": 83,
+              "head": 54,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 38,
+              "fore_L": 2,
+              "hind_R": 61,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 128,
+              "chest": 128,
+              "brush": 82,
+              "head": 80,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 46,
+              "fore_L": 25,
+              "hind_R": 67,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 82,
+              "chest": 101,
+              "brush": 51,
+              "head": 96,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 43,
+              "fore_L": 36,
+              "hind_R": 64,
+              "hind_L": 0
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -5.225,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            5.515,
+            2.15
+          ],
+          "hind_L": [
+            2.02,
+            -4.535,
+            2.15
+          ],
+          "fore_L": [
+            2.77,
+            4.925,
+            0.0
+          ],
+          "nose": [
+            0,
+            14.309999999999999,
+            15.469999999999997
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.49
+          ],
+          "tail_tip": [
+            1.803,
+            -18.0,
+            11.823
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 2.0,
+          "hind_L": 2.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 38,
+              "chest": 44,
+              "brush": 23,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 37,
+              "fore_L": 44,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 105,
+              "brush": 70,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 2,
+              "fore_R": 27,
+              "fore_L": 59,
+              "hind_R": 19,
+              "hind_L": 51
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 131,
+              "chest": 131,
+              "brush": 86,
+              "head": 82,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 12,
+              "fore_L": 58,
+              "hind_R": 7,
+              "hind_L": 55
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 130,
+              "brush": 77,
+              "head": 58,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 5,
+              "fore_L": 47,
+              "hind_R": 17,
+              "hind_L": 49
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 121,
+              "chest": 104,
+              "brush": 69,
+              "head": 36,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 1,
+              "fore_L": 2,
+              "hind_R": 33,
+              "hind_L": 11
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 136,
+              "chest": 130,
+              "brush": 87,
+              "head": 58,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 40,
+              "fore_L": 14,
+              "hind_R": 62,
+              "hind_L": 10
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 131,
+              "chest": 131,
+              "brush": 84,
+              "head": 82,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 51,
+              "fore_L": 5,
+              "hind_R": 65,
+              "hind_L": 10
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 105,
+              "brush": 50,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 2,
+              "fore_R": 52,
+              "fore_L": 33,
+              "hind_R": 57,
+              "hind_L": 11
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -7.075,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            6.625,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -3.425,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            3.0749999999999993,
+            0.0
+          ],
+          "nose": [
+            0,
+            14.100000000000001,
+            15.389999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.41
+          ],
+          "tail_tip": [
+            2.5725000000000002,
+            -18.0,
+            12.0225
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 40,
+              "chest": 40,
+              "brush": 27,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 48,
+              "fore_L": 38,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 79,
+              "chest": 100,
+              "brush": 67,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 1,
+              "fore_R": 41,
+              "fore_L": 57,
+              "hind_R": 9,
+              "hind_L": 63
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 130,
+              "brush": 82,
+              "head": 82,
+              "eyes": 2,
+              "jaw": 1,
+              "fore_R": 25,
+              "fore_L": 61,
+              "hind_R": 25,
+              "hind_L": 70
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 130,
+              "chest": 127,
+              "brush": 81,
+              "head": 56,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 2,
+              "fore_L": 52,
+              "hind_R": 11,
+              "hind_L": 62
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 102,
+              "brush": 70,
+              "head": 38,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 1,
+              "fore_L": 3,
+              "hind_R": 37,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 133,
+              "chest": 131,
+              "brush": 90,
+              "head": 56,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 46,
+              "fore_L": 11,
+              "hind_R": 65,
+              "hind_L": 9
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 130,
+              "brush": 82,
+              "head": 82,
+              "eyes": 2,
+              "jaw": 1,
+              "fore_R": 65,
+              "fore_L": 14,
+              "hind_R": 71,
+              "hind_L": 19
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 82,
+              "chest": 98,
+              "brush": 50,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 1,
+              "fore_R": 67,
+              "fore_L": 24,
+              "hind_R": 57,
+              "hind_L": 22
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -5.965,
+            2.65
+          ],
+          "fore_R": [
+            -2.77,
+            4.7749999999999995,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -5.275,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            4.185,
+            2.65
+          ],
+          "nose": [
+            0,
+            14.170000000000002,
+            14.979999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.0
+          ],
+          "tail_tip": [
+            3.045,
+            -18.0,
+            12.145
+          ]
+        },
+        "sole_z": {
+          "fore_L": 2.5,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 2.5
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 44,
+              "chest": 44,
+              "brush": 27,
+              "head": 96,
+              "eyes": 8,
+              "jaw": 0,
+              "fore_R": 42,
+              "fore_L": 30,
+              "hind_R": 0,
+              "hind_L": 0
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 100,
+              "brush": 74,
+              "head": 96,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 30,
+              "fore_L": 45,
+              "hind_R": 10,
+              "hind_L": 59
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 129,
+              "chest": 130,
+              "brush": 87,
+              "head": 80,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 11,
+              "fore_L": 46,
+              "hind_R": 9,
+              "hind_L": 67
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 125,
+              "brush": 79,
+              "head": 54,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 14,
+              "fore_L": 34,
+              "hind_R": 7,
+              "hind_L": 63
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 119,
+              "chest": 98,
+              "brush": 73,
+              "head": 44,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 2,
+              "fore_L": 0,
+              "hind_R": 27,
+              "hind_L": 11
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 125,
+              "brush": 91,
+              "head": 54,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 44,
+              "fore_L": 5,
+              "hind_R": 50,
+              "hind_L": 20
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 132,
+              "chest": 128,
+              "brush": 84,
+              "head": 80,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 57,
+              "fore_L": 6,
+              "hind_R": 52,
+              "hind_L": 4
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 99,
+              "brush": 51,
+              "head": 96,
+              "eyes": 5,
+              "jaw": 0,
+              "fore_R": 58,
+              "fore_L": 19,
+              "hind_R": 49,
+              "hind_L": 24
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -2.635,
+            2.15
+          ],
+          "fore_R": [
+            -2.77,
+            2.925,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -7.125,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            7.515,
+            2.15
+          ],
+          "nose": [
+            0,
+            14.309999999999999,
+            15.469999999999997
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.49
+          ],
+          "tail_tip": [
+            2.3970000000000002,
+            -18.0,
+            11.977
+          ]
+        },
+        "sole_z": {
+          "fore_L": 2.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 2.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 38,
+              "chest": 44,
+              "brush": 28,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 37,
+              "fore_L": 44,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 84,
+              "chest": 102,
+              "brush": 71,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 2,
+              "fore_R": 17,
+              "fore_L": 60,
+              "hind_R": 11,
+              "hind_L": 57
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 131,
+              "chest": 131,
+              "brush": 86,
+              "head": 82,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 21,
+              "fore_L": 53,
+              "hind_R": 15,
+              "hind_L": 69
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 136,
+              "chest": 131,
+              "brush": 77,
+              "head": 58,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 11,
+              "fore_L": 37,
+              "hind_R": 2,
+              "hind_L": 66
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 121,
+              "chest": 104,
+              "brush": 73,
+              "head": 36,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 4,
+              "fore_L": 1,
+              "hind_R": 20,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 127,
+              "brush": 88,
+              "head": 58,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 52,
+              "fore_L": 0,
+              "hind_R": 49,
+              "hind_L": 27
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 129,
+              "chest": 128,
+              "brush": 82,
+              "head": 82,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 59,
+              "fore_L": 19,
+              "hind_R": 53,
+              "hind_L": 34
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 81,
+              "chest": 104,
+              "brush": 51,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 2,
+              "fore_R": 57,
+              "fore_L": 34,
+              "hind_R": 54,
+              "hind_L": 5
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      }
+    ]
+  },
+  "attack": {
+    "frames": [
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ],
+          "nose": [
+            0,
+            13.95,
+            15.229999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.25
+          ],
+          "tail_tip": [
+            2.1,
+            -18.0,
+            11.9
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 42,
+              "chest": 41,
+              "brush": 25,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 40,
+              "fore_L": 48,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 95,
+              "brush": 70,
+              "head": 93,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 26,
+              "fore_L": 63,
+              "hind_R": 22,
+              "hind_L": 59
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 129,
+              "chest": 129,
+              "brush": 84,
+              "head": 78,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 6,
+              "fore_L": 60,
+              "hind_R": 19,
+              "hind_L": 65
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 124,
+              "brush": 78,
+              "head": 56,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 14,
+              "fore_L": 51,
+              "hind_R": 7,
+              "hind_L": 62
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 102,
+              "brush": 71,
+              "head": 40,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 2,
+              "fore_L": 0,
+              "hind_R": 29,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 134,
+              "chest": 123,
+              "brush": 87,
+              "head": 56,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 53,
+              "fore_L": 10,
+              "hind_R": 60,
+              "hind_L": 29
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 128,
+              "chest": 128,
+              "brush": 79,
+              "head": 78,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 57,
+              "fore_L": 23,
+              "hind_R": 68,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 82,
+              "chest": 96,
+              "brush": 51,
+              "head": 93,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 59,
+              "fore_L": 37,
+              "hind_R": 61,
+              "hind_L": 16
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ],
+          "nose": [
+            0,
+            13.45,
+            14.129999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            12.15
+          ],
+          "tail_tip": [
+            1.6275000000000002,
+            -18.0,
+            11.7775
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 52,
+              "chest": 43,
+              "brush": 22,
+              "head": 90,
+              "eyes": 6,
+              "jaw": 2,
+              "fore_R": 36,
+              "fore_L": 44,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 89,
+              "brush": 64,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 2,
+              "fore_R": 23,
+              "fore_L": 58,
+              "hind_R": 19,
+              "hind_L": 60
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 124,
+              "chest": 121,
+              "brush": 85,
+              "head": 72,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 5,
+              "fore_L": 54,
+              "hind_R": 17,
+              "hind_L": 66
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 129,
+              "chest": 121,
+              "brush": 76,
+              "head": 50,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 12,
+              "fore_L": 41,
+              "hind_R": 6,
+              "hind_L": 61
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 92,
+              "brush": 65,
+              "head": 34,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 0,
+              "fore_L": 0,
+              "hind_R": 28,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 133,
+              "chest": 121,
+              "brush": 84,
+              "head": 50,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 43,
+              "fore_L": 7,
+              "hind_R": 59,
+              "hind_L": 23
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 124,
+              "chest": 121,
+              "brush": 83,
+              "head": 72,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 52,
+              "fore_L": 20,
+              "hind_R": 66,
+              "hind_L": 14
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 82,
+              "chest": 90,
+              "brush": 48,
+              "head": 95,
+              "eyes": 5,
+              "jaw": 2,
+              "fore_R": 53,
+              "fore_L": 31,
+              "hind_R": 61,
+              "hind_L": 16
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ],
+          "nose": [
+            0,
+            12.7,
+            13.379999999999999
+          ],
+          "shoulder": [
+            0,
+            2.984,
+            11.4
+          ],
+          "tail_tip": [
+            1.29,
+            -18.035,
+            11.69
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 50,
+              "chest": 46,
+              "brush": 26,
+              "head": 90,
+              "eyes": 8,
+              "jaw": 2,
+              "fore_R": 32,
+              "fore_L": 39,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 84,
+              "chest": 86,
+              "brush": 64,
+              "head": 94,
+              "eyes": 7,
+              "jaw": 2,
+              "fore_R": 22,
+              "fore_L": 53,
+              "hind_R": 15,
+              "hind_L": 61
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 124,
+              "chest": 117,
+              "brush": 85,
+              "head": 77,
+              "eyes": 1,
+              "jaw": 4,
+              "fore_R": 2,
+              "fore_L": 52,
+              "hind_R": 16,
+              "hind_L": 64
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 125,
+              "chest": 113,
+              "brush": 77,
+              "head": 51,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 9,
+              "fore_L": 40,
+              "hind_R": 6,
+              "hind_L": 60
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 110,
+              "chest": 88,
+              "brush": 65,
+              "head": 38,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 0,
+              "fore_L": 0,
+              "hind_R": 28,
+              "hind_L": 13
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 126,
+              "chest": 112,
+              "brush": 83,
+              "head": 51,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 40,
+              "fore_L": 4,
+              "hind_R": 61,
+              "hind_L": 21
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 115,
+              "brush": 83,
+              "head": 77,
+              "eyes": 1,
+              "jaw": 4,
+              "fore_R": 50,
+              "fore_L": 19,
+              "hind_R": 66,
+              "hind_L": 13
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 85,
+              "brush": 47,
+              "head": 94,
+              "eyes": 7,
+              "jaw": 2,
+              "fore_R": 48,
+              "fore_L": 31,
+              "hind_R": 61,
+              "hind_L": 14
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            5.05,
+            2.25
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            7.05,
+            2.25
+          ],
+          "nose": [
+            0,
+            18.55,
+            15.479999999999999
+          ],
+          "shoulder": [
+            0,
+            4.694,
+            13.5
+          ],
+          "tail_tip": [
+            0.9525000000000001,
+            -17.81,
+            11.602500000000001
+          ]
+        },
+        "sole_z": {
+          "fore_L": 2.0,
+          "fore_R": 2.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 54,
+              "chest": 62,
+              "brush": 19,
+              "head": 96,
+              "eyes": 8,
+              "jaw": 6,
+              "fore_R": 24,
+              "fore_L": 29,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 87,
+              "chest": 132,
+              "brush": 72,
+              "head": 98,
+              "eyes": 6,
+              "jaw": 7,
+              "fore_R": 19,
+              "fore_L": 50,
+              "hind_R": 24,
+              "hind_L": 57
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 133,
+              "chest": 167,
+              "brush": 87,
+              "head": 83,
+              "eyes": 2,
+              "jaw": 7,
+              "fore_R": 1,
+              "fore_L": 47,
+              "hind_R": 18,
+              "hind_L": 73
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 137,
+              "chest": 153,
+              "brush": 89,
+              "head": 60,
+              "eyes": 2,
+              "jaw": 1,
+              "fore_R": 10,
+              "fore_L": 38,
+              "hind_R": 8,
+              "hind_L": 63
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 127,
+              "chest": 112,
+              "brush": 69,
+              "head": 50,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 1,
+              "fore_L": 1,
+              "hind_R": 35,
+              "hind_L": 20
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 139,
+              "chest": 152,
+              "brush": 88,
+              "head": 60,
+              "eyes": 2,
+              "jaw": 1,
+              "fore_R": 43,
+              "fore_L": 3,
+              "hind_R": 65,
+              "hind_L": 29
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 132,
+              "chest": 165,
+              "brush": 89,
+              "head": 83,
+              "eyes": 2,
+              "jaw": 7,
+              "fore_R": 43,
+              "fore_L": 16,
+              "hind_R": 69,
+              "hind_L": 20
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 86,
+              "chest": 132,
+              "brush": 59,
+              "head": 98,
+              "eyes": 6,
+              "jaw": 7,
+              "fore_R": 48,
+              "fore_L": 25,
+              "hind_R": 64,
+              "hind_L": 15
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            6.3999999999999995,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            8.399999999999999,
+            0.0
+          ],
+          "nose": [
+            0,
+            21.65,
+            14.679999999999998
+          ],
+          "shoulder": [
+            0,
+            5.986000000000001,
+            12.7
+          ],
+          "tail_tip": [
+            0.6824999999999999,
+            -17.64,
+            11.5325
+          ],
+          "jaw_front": [
+            0.0,
+            20.75,
+            13.25
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 68,
+              "chest": 80,
+              "brush": 23,
+              "head": 94,
+              "eyes": 4,
+              "jaw": 2,
+              "fore_R": 26,
+              "fore_L": 33,
+              "hind_R": 0,
+              "hind_L": 0
+            },
+            "marker_to_visible_part_px": {
+              "bite_impact": 0.5
+            }
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 95,
+              "chest": 160,
+              "brush": 69,
+              "head": 103,
+              "eyes": 2,
+              "jaw": 3,
+              "fore_R": 26,
+              "fore_L": 51,
+              "hind_R": 20,
+              "hind_L": 63
+            },
+            "marker_to_visible_part_px": {
+              "bite_impact": 0.786
+            }
+          },
+          "W": {
+            "visible_px": {
+              "loin": 133,
+              "chest": 193,
+              "brush": 99,
+              "head": 86,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 3,
+              "fore_L": 51,
+              "hind_R": 21,
+              "hind_L": 70
+            },
+            "marker_to_visible_part_px": {
+              "bite_impact": null
+            }
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 137,
+              "chest": 171,
+              "brush": 93,
+              "head": 71,
+              "eyes": 1,
+              "jaw": 1,
+              "fore_R": 17,
+              "fore_L": 42,
+              "hind_R": 10,
+              "hind_L": 68
+            },
+            "marker_to_visible_part_px": {
+              "bite_impact": 0.607
+            }
+          },
+          "N": {
+            "visible_px": {
+              "loin": 118,
+              "chest": 128,
+              "brush": 71,
+              "head": 54,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 0,
+              "fore_L": 0,
+              "hind_R": 39,
+              "hind_L": 25
+            },
+            "marker_to_visible_part_px": {
+              "bite_impact": null
+            }
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 137,
+              "chest": 170,
+              "brush": 94,
+              "head": 71,
+              "eyes": 1,
+              "jaw": 1,
+              "fore_R": 41,
+              "fore_L": 8,
+              "hind_R": 69,
+              "hind_L": 28
+            },
+            "marker_to_visible_part_px": {
+              "bite_impact": 0.607
+            }
+          },
+          "E": {
+            "visible_px": {
+              "loin": 134,
+              "chest": 193,
+              "brush": 93,
+              "head": 86,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 53,
+              "fore_L": 20,
+              "hind_R": 71,
+              "hind_L": 23
+            },
+            "marker_to_visible_part_px": {
+              "bite_impact": null
+            }
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 94,
+              "chest": 160,
+              "brush": 62,
+              "head": 103,
+              "eyes": 2,
+              "jaw": 3,
+              "fore_R": 47,
+              "fore_L": 32,
+              "hind_R": 61,
+              "hind_L": 13
+            },
+            "marker_to_visible_part_px": {
+              "bite_impact": 0.786
+            }
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -3.5,
+            1.25
+          ],
+          "fore_R": [
+            -2.77,
+            6.3999999999999995,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -5.4,
+            1.25
+          ],
+          "fore_L": [
+            2.77,
+            8.399999999999999,
+            0.0
+          ],
+          "nose": [
+            0,
+            18.3,
+            14.129999999999999
+          ],
+          "shoulder": [
+            0,
+            5.226,
+            12.15
+          ],
+          "tail_tip": [
+            1.56,
+            -17.74,
+            11.76
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 1.0,
+          "hind_R": 1.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 64,
+              "chest": 66,
+              "brush": 26,
+              "head": 88,
+              "eyes": 6,
+              "jaw": 0,
+              "fore_R": 33,
+              "fore_L": 40,
+              "hind_R": 0,
+              "hind_L": 0
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 97,
+              "chest": 121,
+              "brush": 73,
+              "head": 100,
+              "eyes": 5,
+              "jaw": 1,
+              "fore_R": 26,
+              "fore_L": 54,
+              "hind_R": 15,
+              "hind_L": 54
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 138,
+              "chest": 160,
+              "brush": 95,
+              "head": 83,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 3,
+              "fore_L": 45,
+              "hind_R": 14,
+              "hind_L": 63
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 134,
+              "chest": 141,
+              "brush": 89,
+              "head": 64,
+              "eyes": 1,
+              "jaw": 1,
+              "fore_R": 14,
+              "fore_L": 39,
+              "hind_R": 4,
+              "hind_L": 61
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 118,
+              "chest": 106,
+              "brush": 72,
+              "head": 48,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 0,
+              "fore_L": 0,
+              "hind_R": 28,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 136,
+              "chest": 141,
+              "brush": 96,
+              "head": 64,
+              "eyes": 1,
+              "jaw": 1,
+              "fore_R": 39,
+              "fore_L": 5,
+              "hind_R": 58,
+              "hind_L": 18
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 137,
+              "chest": 159,
+              "brush": 92,
+              "head": 83,
+              "eyes": 3,
+              "jaw": 1,
+              "fore_R": 49,
+              "fore_L": 20,
+              "hind_R": 61,
+              "hind_L": 13
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 95,
+              "chest": 123,
+              "brush": 58,
+              "head": 100,
+              "eyes": 5,
+              "jaw": 1,
+              "fore_R": 50,
+              "fore_L": 33,
+              "hind_R": 57,
+              "hind_L": 11
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            5.35,
+            1.35
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            7.35,
+            1.35
+          ],
+          "nose": [
+            0,
+            15.0,
+            14.679999999999998
+          ],
+          "shoulder": [
+            0,
+            3.706,
+            12.7
+          ],
+          "tail_tip": [
+            2.7075,
+            -17.94,
+            12.057500000000001
+          ]
+        },
+        "sole_z": {
+          "fore_L": 1.5,
+          "fore_R": 1.5,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 52,
+              "chest": 46,
+              "brush": 26,
+              "head": 94,
+              "eyes": 6,
+              "jaw": 0,
+              "fore_R": 35,
+              "fore_L": 43,
+              "hind_R": 0,
+              "hind_L": 0
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 84,
+              "chest": 102,
+              "brush": 72,
+              "head": 101,
+              "eyes": 4,
+              "jaw": 1,
+              "fore_R": 27,
+              "fore_L": 56,
+              "hind_R": 23,
+              "hind_L": 58
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 126,
+              "chest": 131,
+              "brush": 86,
+              "head": 84,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 1,
+              "fore_L": 52,
+              "hind_R": 18,
+              "hind_L": 72
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 131,
+              "chest": 125,
+              "brush": 79,
+              "head": 61,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 10,
+              "fore_L": 38,
+              "hind_R": 6,
+              "hind_L": 65
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 119,
+              "chest": 106,
+              "brush": 73,
+              "head": 36,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 0,
+              "fore_L": 0,
+              "hind_R": 30,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 133,
+              "chest": 125,
+              "brush": 90,
+              "head": 61,
+              "eyes": 2,
+              "jaw": 0,
+              "fore_R": 41,
+              "fore_L": 2,
+              "hind_R": 60,
+              "hind_L": 28
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 128,
+              "chest": 130,
+              "brush": 84,
+              "head": 84,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 49,
+              "fore_L": 18,
+              "hind_R": 70,
+              "hind_L": 15
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 84,
+              "chest": 103,
+              "brush": 51,
+              "head": 101,
+              "eyes": 4,
+              "jaw": 1,
+              "fore_R": 52,
+              "fore_L": 34,
+              "hind_R": 60,
+              "hind_L": 15
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      },
+      {
+        "points": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ],
+          "nose": [
+            0,
+            13.95,
+            15.229999999999999
+          ],
+          "shoulder": [
+            0,
+            3.25,
+            13.25
+          ],
+          "tail_tip": [
+            2.1,
+            -18.0,
+            11.9
+          ]
+        },
+        "sole_z": {
+          "fore_L": 0.0,
+          "fore_R": 0.0,
+          "hind_L": 0.0,
+          "hind_R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "loin": 42,
+              "chest": 41,
+              "brush": 25,
+              "head": 98,
+              "eyes": 4,
+              "jaw": 0,
+              "fore_R": 40,
+              "fore_L": 48,
+              "hind_R": 1,
+              "hind_L": 1
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "loin": 83,
+              "chest": 95,
+              "brush": 70,
+              "head": 93,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 26,
+              "fore_L": 63,
+              "hind_R": 22,
+              "hind_L": 59
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "loin": 129,
+              "chest": 129,
+              "brush": 84,
+              "head": 78,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 6,
+              "fore_L": 60,
+              "hind_R": 19,
+              "hind_L": 65
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "loin": 135,
+              "chest": 124,
+              "brush": 78,
+              "head": 56,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 14,
+              "fore_L": 51,
+              "hind_R": 7,
+              "hind_L": 62
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "loin": 122,
+              "chest": 102,
+              "brush": 71,
+              "head": 40,
+              "eyes": 0,
+              "jaw": 0,
+              "fore_R": 2,
+              "fore_L": 0,
+              "hind_R": 29,
+              "hind_L": 12
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "loin": 134,
+              "chest": 123,
+              "brush": 87,
+              "head": 56,
+              "eyes": 1,
+              "jaw": 0,
+              "fore_R": 53,
+              "fore_L": 10,
+              "hind_R": 60,
+              "hind_L": 29
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "loin": 128,
+              "chest": 128,
+              "brush": 79,
+              "head": 78,
+              "eyes": 3,
+              "jaw": 2,
+              "fore_R": 57,
+              "fore_L": 23,
+              "hind_R": 68,
+              "hind_L": 17
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "loin": 82,
+              "chest": 96,
+              "brush": 51,
+              "head": 93,
+              "eyes": 7,
+              "jaw": 1,
+              "fore_R": 59,
+              "fore_L": 37,
+              "hind_R": 61,
+              "hind_L": 16
+            },
+            "marker_to_visible_part_px": {}
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "neutral": {
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "cell": [
+      44,
+      41
+    ],
+    "anchor": [
+      22,
+      36
+    ],
+    "rgba_sha256": "be05741bb49ba0ed271e70a8fd60822326d3a6cbd030a7e108d8a30dccdd7d84"
+  },
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      22,
+      36
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  }
+}

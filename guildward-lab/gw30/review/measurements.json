@@ -1,0 +1,1071 @@
+{
+  "world_support_error_px": 0,
+  "sheets": {
+    "wooden_crate/idle": {
+      "cell": [
+        34,
+        28
+      ],
+      "anchor": [
+        17,
+        18
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 2123,
+      "json": 1385,
+      "rgba": 30464
+    },
+    "rico/idle": {
+      "cell": [
+        34,
+        37
+      ],
+      "anchor": [
+        17,
+        32
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 6169,
+      "json": 615,
+      "rgba": 40256
+    },
+    "rico/breathe": {
+      "cell": [
+        34,
+        38
+      ],
+      "anchor": [
+        17,
+        33
+      ],
+      "frames": 4,
+      "margin": 1,
+      "pixels": 32,
+      "png": 16849,
+      "json": 799,
+      "rgba": 165376
+    },
+    "rico/walk": {
+      "cell": [
+        36,
+        38
+      ],
+      "anchor": [
+        18,
+        31
+      ],
+      "frames": 6,
+      "margin": 1,
+      "pixels": 48,
+      "png": 28689,
+      "json": 1417,
+      "rgba": 262656
+    },
+    "rico/attack": {
+      "cell": [
+        78,
+        44
+      ],
+      "anchor": [
+        39,
+        39
+      ],
+      "frames": 9,
+      "margin": 1,
+      "pixels": 72,
+      "png": 48224,
+      "json": 3120,
+      "rgba": 988416
+    },
+    "gard/idle": {
+      "cell": [
+        64,
+        46
+      ],
+      "anchor": [
+        32,
+        37
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 9330,
+      "json": 615,
+      "rgba": 94208
+    },
+    "gard/breathe": {
+      "cell": [
+        64,
+        47
+      ],
+      "anchor": [
+        32,
+        38
+      ],
+      "frames": 4,
+      "margin": 1,
+      "pixels": 32,
+      "png": 23825,
+      "json": 799,
+      "rgba": 385024
+    },
+    "gard/walk": {
+      "cell": [
+        66,
+        47
+      ],
+      "anchor": [
+        33,
+        36
+      ],
+      "frames": 6,
+      "margin": 1,
+      "pixels": 48,
+      "png": 43960,
+      "json": 1416,
+      "rgba": 595584
+    },
+    "gard/attack": {
+      "cell": [
+        104,
+        67
+      ],
+      "anchor": [
+        52,
+        52
+      ],
+      "frames": 9,
+      "margin": 1,
+      "pixels": 72,
+      "png": 77668,
+      "json": 2933,
+      "rgba": 2006784
+    },
+    "tobi/idle": {
+      "cell": [
+        44,
+        41
+      ],
+      "anchor": [
+        22,
+        36
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 7125,
+      "json": 615,
+      "rgba": 57728
+    },
+    "tobi/breathe": {
+      "cell": [
+        44,
+        42
+      ],
+      "anchor": [
+        22,
+        37
+      ],
+      "frames": 4,
+      "margin": 1,
+      "pixels": 32,
+      "png": 16709,
+      "json": 799,
+      "rgba": 236544
+    },
+    "tobi/walk": {
+      "cell": [
+        48,
+        42
+      ],
+      "anchor": [
+        24,
+        35
+      ],
+      "frames": 6,
+      "margin": 1,
+      "pixels": 48,
+      "png": 32950,
+      "json": 1416,
+      "rgba": 387072
+    },
+    "tobi/attack": {
+      "cell": [
+        80,
+        71
+      ],
+      "anchor": [
+        40,
+        64
+      ],
+      "frames": 10,
+      "margin": 1,
+      "pixels": 80,
+      "png": 59046,
+      "json": 3256,
+      "rgba": 1817600
+    },
+    "wolf/idle": {
+      "cell": [
+        64,
+        39
+      ],
+      "anchor": [
+        32,
+        31
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 6061,
+      "json": 615,
+      "rgba": 79872
+    },
+    "wolf/breathe": {
+      "cell": [
+        64,
+        40
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "margin": 1,
+      "pixels": 32,
+      "png": 16579,
+      "json": 697,
+      "rgba": 327680
+    },
+    "wolf/walk": {
+      "cell": [
+        64,
+        41
+      ],
+      "anchor": [
+        32,
+        31
+      ],
+      "frames": 6,
+      "margin": 1,
+      "pixels": 48,
+      "png": 23374,
+      "json": 1350,
+      "rgba": 503808
+    },
+    "wolf/attack": {
+      "cell": [
+        74,
+        47
+      ],
+      "anchor": [
+        37,
+        37
+      ],
+      "frames": 8,
+      "margin": 1,
+      "pixels": 64,
+      "png": 32688,
+      "json": 1353,
+      "rgba": 890368
+    },
+    "boulder/idle": {
+      "cell": [
+        32,
+        21
+      ],
+      "anchor": [
+        16,
+        15
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 2869,
+      "json": 1572,
+      "rgba": 21504
+    },
+    "boulder/roll": {
+      "cell": [
+        32,
+        22
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 12,
+      "margin": 1,
+      "pixels": 96,
+      "png": 29786,
+      "json": 4086,
+      "rgba": 270336
+    },
+    "stone_pillar/idle": {
+      "cell": [
+        32,
+        42
+      ],
+      "anchor": [
+        16,
+        33
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 2295,
+      "json": 1445,
+      "rgba": 43008
+    },
+    "stone_pillar/topple": {
+      "cell": [
+        162,
+        94
+      ],
+      "anchor": [
+        81,
+        52
+      ],
+      "frames": 9,
+      "margin": 1,
+      "pixels": 72,
+      "png": 61017,
+      "json": 3299,
+      "rgba": 4385664
+    },
+    "stone_pillar/fallen": {
+      "cell": [
+        162,
+        92
+      ],
+      "anchor": [
+        81,
+        50
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 7326,
+      "json": 1740,
+      "rgba": 476928
+    },
+    "stone_pillar/beam": {
+      "cell": [
+        36,
+        26
+      ],
+      "anchor": [
+        18,
+        17
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 2262,
+      "json": 1673,
+      "rgba": 29952
+    },
+    "treasure_chest/idle": {
+      "cell": [
+        34,
+        24
+      ],
+      "anchor": [
+        17,
+        15
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 2762,
+      "json": 1403,
+      "rgba": 26112
+    },
+    "treasure_chest/opening": {
+      "cell": [
+        48,
+        30
+      ],
+      "anchor": [
+        24,
+        21
+      ],
+      "frames": 8,
+      "margin": 1,
+      "pixels": 64,
+      "png": 20640,
+      "json": 2952,
+      "rgba": 368640
+    },
+    "treasure_chest/open": {
+      "cell": [
+        48,
+        30
+      ],
+      "anchor": [
+        24,
+        21
+      ],
+      "frames": 1,
+      "margin": 1,
+      "pixels": 8,
+      "png": 4131,
+      "json": 1404,
+      "rgba": 46080
+    }
+  },
+  "attacks": {
+    "rico": {
+      "event": "arrow_release",
+      "frame": 5,
+      "time_ms": 360,
+      "point": [
+        4.855982199593998,
+        22.37787422170936,
+        18.37709211651464
+      ],
+      "handoff": [
+        4.855982199593998,
+        22.37787422170936,
+        18.37709211651464
+      ],
+      "handoff_ms": 400,
+      "handoff_voxel_delta_px": {
+        "S": 0,
+        "SW": 0,
+        "W": 0,
+        "NW": 0,
+        "N": 0,
+        "NE": 0,
+        "E": 0,
+        "SE": 0
+      },
+      "spatial": {
+        "rest_soles_xyz": {
+          "L": [
+            1.9642857142857142,
+            0.44047619047619047,
+            0
+          ],
+          "R": [
+            -1.9318181818181819,
+            1.0,
+            0
+          ]
+        },
+        "equipment": {
+          "bow": {
+            "hand": "hand_L",
+            "center_xyz": [
+              7.113076923076923,
+              2.833076923076923,
+              12.322307692307692
+            ],
+            "visible_px": {
+              "S": 74,
+              "SW": 90,
+              "W": 63,
+              "NW": 54,
+              "N": 74,
+              "NE": 47,
+              "E": 41,
+              "SE": 55
+            }
+          }
+        },
+        "directions": {
+          "S": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.378,
+            "walk_marker_to_alpha_px": 0.482
+          },
+          "SW": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.241,
+            "walk_marker_to_alpha_px": 0.495
+          },
+          "W": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.212,
+            "walk_marker_to_alpha_px": 0.465
+          },
+          "NW": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.435,
+            "walk_marker_to_alpha_px": 0.495
+          },
+          "N": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.378,
+            "walk_marker_to_alpha_px": 0.482
+          },
+          "NE": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.241,
+            "walk_marker_to_alpha_px": 0.495
+          },
+          "E": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.212,
+            "walk_marker_to_alpha_px": 0.465
+          },
+          "SE": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.435,
+            "walk_marker_to_alpha_px": 0.495
+          }
+        }
+      }
+    },
+    "gard": {
+      "event": "hammer_impact",
+      "frame": 5,
+      "time_ms": 540,
+      "point": [
+        -8.501075136899319,
+        22.89640101094881,
+        17.671174757793512
+      ],
+      "handoff": null,
+      "handoff_ms": null,
+      "handoff_voxel_delta_px": {},
+      "spatial": {
+        "rest_soles_xyz": {
+          "L": [
+            2.75,
+            0.40789473684210525,
+            0
+          ],
+          "R": [
+            -2.75,
+            1.0,
+            0
+          ]
+        },
+        "equipment": {
+          "hammer": {
+            "hand": "hand_R",
+            "center_xyz": [
+              -12.917611622962438,
+              -3.6610559886605243,
+              9.814138908575478
+            ],
+            "visible_px": {
+              "S": 111,
+              "SW": 51,
+              "W": 66,
+              "NW": 121,
+              "N": 131,
+              "NE": 143,
+              "E": 128,
+              "SE": 122
+            }
+          },
+          "shield": {
+            "hand": "hand_L",
+            "center_xyz": [
+              9.182481751824817,
+              4.624315693430657,
+              16.18042883211679
+            ],
+            "visible_px": {
+              "S": 253,
+              "SW": 284,
+              "W": 190,
+              "NW": 111,
+              "N": 172,
+              "NE": 68,
+              "E": 109,
+              "SE": 116
+            }
+          }
+        },
+        "directions": {
+          "S": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.308,
+            "walk_marker_to_alpha_px": 0.49
+          },
+          "SW": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.5,
+            "walk_marker_to_alpha_px": 0.487
+          },
+          "W": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.278,
+            "walk_marker_to_alpha_px": 0.354
+          },
+          "NW": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.5,
+            "walk_marker_to_alpha_px": 0.487
+          },
+          "N": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.308,
+            "walk_marker_to_alpha_px": 0.49
+          },
+          "NE": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.5,
+            "walk_marker_to_alpha_px": 0.487
+          },
+          "E": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.278,
+            "walk_marker_to_alpha_px": 0.354
+          },
+          "SE": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.5,
+            "walk_marker_to_alpha_px": 0.487
+          }
+        }
+      }
+    },
+    "tobi": {
+      "event": "bomb_release",
+      "frame": 5,
+      "time_ms": 470,
+      "point": [
+        -8.95540157987083,
+        8.210963057568106,
+        28.80534828059535
+      ],
+      "handoff": [
+        -8.670138530432208,
+        21.036253075076388,
+        41.43192980369286
+      ],
+      "handoff_ms": 530,
+      "handoff_voxel_delta_px": {
+        "S": 0,
+        "SW": 0,
+        "W": 0,
+        "NW": 0,
+        "N": 0,
+        "NE": 0,
+        "E": 0,
+        "SE": 0
+      },
+      "spatial": {
+        "rest_soles_xyz": {
+          "L": [
+            2.25,
+            0.39705882352941174,
+            0
+          ],
+          "R": [
+            -2.25,
+            1.0,
+            0
+          ]
+        },
+        "equipment": {
+          "bomb": {
+            "hand": "hand_R",
+            "center_xyz": [
+              -10.243788819875776,
+              4.066770186335404,
+              17.25
+            ],
+            "visible_px": {
+              "S": 33,
+              "SW": 34,
+              "W": 20,
+              "NW": 16,
+              "N": 35,
+              "NE": 37,
+              "E": 37,
+              "SE": 37
+            }
+          }
+        },
+        "directions": {
+          "S": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.308,
+            "walk_marker_to_alpha_px": 0.349
+          },
+          "SW": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.382,
+            "walk_marker_to_alpha_px": 0.499
+          },
+          "W": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.318,
+            "walk_marker_to_alpha_px": 0.407
+          },
+          "NW": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.475,
+            "walk_marker_to_alpha_px": 0.499
+          },
+          "N": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.308,
+            "walk_marker_to_alpha_px": 0.349
+          },
+          "NE": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.382,
+            "walk_marker_to_alpha_px": 0.499
+          },
+          "E": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.318,
+            "walk_marker_to_alpha_px": 0.407
+          },
+          "SE": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.475,
+            "walk_marker_to_alpha_px": 0.499
+          }
+        }
+      }
+    },
+    "wolf": {
+      "event": "bite_impact",
+      "frame": 4,
+      "time_ms": 330,
+      "point": [
+        0.0,
+        20.75,
+        13.25
+      ],
+      "handoff": null,
+      "handoff_ms": null,
+      "handoff_voxel_delta_px": {},
+      "spatial": {
+        "rest_soles_xyz": {
+          "hind_R": [
+            -2.02,
+            -4.3,
+            0.0
+          ],
+          "fore_R": [
+            -2.77,
+            3.8499999999999996,
+            0.0
+          ],
+          "hind_L": [
+            2.02,
+            -6.2,
+            0.0
+          ],
+          "fore_L": [
+            2.77,
+            5.85,
+            0.0
+          ]
+        },
+        "equipment": {},
+        "directions": {
+          "S": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.49,
+            "walk_marker_to_alpha_px": 0.48
+          },
+          "SW": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.426,
+            "walk_marker_to_alpha_px": 0.474
+          },
+          "W": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.479,
+            "walk_marker_to_alpha_px": 0.47
+          },
+          "NW": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.351,
+            "walk_marker_to_alpha_px": 0.477
+          },
+          "N": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.49,
+            "walk_marker_to_alpha_px": 0.48
+          },
+          "NE": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.426,
+            "walk_marker_to_alpha_px": 0.474
+          },
+          "E": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 1,
+            "rest_sole_to_alpha_px": 0.479,
+            "walk_marker_to_alpha_px": 0.47
+          },
+          "SE": {
+            "stack_base_y": [
+              0,
+              -8
+            ],
+            "stack_tread_y": [
+              -8,
+              -16
+            ],
+            "rounded_placement_error_px": 0,
+            "rest_sole_to_alpha_px": 0.351,
+            "walk_marker_to_alpha_px": 0.477
+          }
+        }
+      }
+    }
+  },
+  "beam_min_iou": 0.9813432835820896
+}

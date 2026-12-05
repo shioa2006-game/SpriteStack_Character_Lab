@@ -1,0 +1,189 @@
+{
+  "spec": "gw-render-lab/0.1",
+  "source_commit": "61a7f40fd3bdbf47cf5d1c1ff6537ad24bc1a983",
+  "exporter_commit": "4a8e75ca3aad8c2472efa0e667d6f6e1fe639009",
+  "exporter_version": "0.1.0",
+  "recipe": "REPRODUCE.md",
+  "projection": {
+    "id": "gw30",
+    "pitch_deg": 30,
+    "tile_model": 14,
+    "step_model": 8,
+    "diagonal_tile_px": [
+      32,
+      16
+    ],
+    "step_px": 8
+  },
+  "assets": {
+    "wooden_crate": {
+      "game_ids": [
+        "crate"
+      ],
+      "source_z_to_model": 1.0,
+      "sheets": {
+        "idle": [
+          "wooden_crate/idle.png",
+          "wooden_crate/metadata.json"
+        ]
+      }
+    },
+    "rico": {
+      "game_ids": [
+        "riko"
+      ],
+      "source_z_to_model": 1.0,
+      "sheets": {
+        "idle": [
+          "rico/idle.png",
+          "rico/metadata.json"
+        ],
+        "breathe": [
+          "rico/breathe.png",
+          "rico/breathe.json"
+        ],
+        "walk": [
+          "rico/walk.png",
+          "rico/walk.json"
+        ],
+        "attack": [
+          "rico/attack.png",
+          "rico/attack.json"
+        ]
+      }
+    },
+    "gard": {
+      "game_ids": [
+        "gard"
+      ],
+      "source_z_to_model": 1.0,
+      "sheets": {
+        "idle": [
+          "gard/idle.png",
+          "gard/metadata.json"
+        ],
+        "breathe": [
+          "gard/breathe.png",
+          "gard/breathe.json"
+        ],
+        "walk": [
+          "gard/walk.png",
+          "gard/walk.json"
+        ],
+        "attack": [
+          "gard/attack.png",
+          "gard/attack.json"
+        ]
+      }
+    },
+    "tobi": {
+      "game_ids": [
+        "tobi"
+      ],
+      "source_z_to_model": 1.0,
+      "sheets": {
+        "idle": [
+          "tobi/idle.png",
+          "tobi/metadata.json"
+        ],
+        "breathe": [
+          "tobi/breathe.png",
+          "tobi/breathe.json"
+        ],
+        "walk": [
+          "tobi/walk.png",
+          "tobi/walk.json"
+        ],
+        "attack": [
+          "tobi/attack.png",
+          "tobi/attack.json"
+        ]
+      }
+    },
+    "wolf": {
+      "game_ids": [
+        "wolf"
+      ],
+      "source_z_to_model": 1.0,
+      "sheets": {
+        "idle": [
+          "wolf/idle.png",
+          "wolf/metadata.json"
+        ],
+        "breathe": [
+          "wolf/breathe.png",
+          "wolf/breathe.json"
+        ],
+        "walk": [
+          "wolf/walk.png",
+          "wolf/walk.json"
+        ],
+        "attack": [
+          "wolf/attack.png",
+          "wolf/attack.json"
+        ]
+      }
+    },
+    "boulder": {
+      "game_ids": [
+        "boulder"
+      ],
+      "source_z_to_model": 0.5714285714285714,
+      "sheets": {
+        "idle": [
+          "boulder/idle.png",
+          "boulder/metadata.json"
+        ],
+        "roll": [
+          "boulder/roll.png",
+          "boulder/roll.json"
+        ]
+      }
+    },
+    "stone_pillar": {
+      "game_ids": [
+        "pillar",
+        "beam"
+      ],
+      "source_z_to_model": 0.5714285714285714,
+      "sheets": {
+        "idle": [
+          "stone_pillar/idle.png",
+          "stone_pillar/metadata.json"
+        ],
+        "topple": [
+          "stone_pillar/topple.png",
+          "stone_pillar/topple.json"
+        ],
+        "fallen": [
+          "stone_pillar/fallen.png",
+          "stone_pillar/fallen.json"
+        ],
+        "beam": [
+          "stone_pillar/beam.png",
+          "stone_pillar/beam.json"
+        ]
+      }
+    },
+    "treasure_chest": {
+      "game_ids": [
+        "chest"
+      ],
+      "source_z_to_model": 0.5714285714285714,
+      "sheets": {
+        "idle": [
+          "treasure_chest/idle.png",
+          "treasure_chest/metadata.json"
+        ],
+        "opening": [
+          "treasure_chest/opening.png",
+          "treasure_chest/opening.json"
+        ],
+        "open": [
+          "treasure_chest/open.png",
+          "treasure_chest/open.json"
+        ]
+      }
+    }
+  }
+}

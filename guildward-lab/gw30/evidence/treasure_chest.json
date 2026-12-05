@@ -1,0 +1,11 @@
+{
+  "idle": {
+    "atlas_key": "treasure_chest/idle"
+  },
+  "opening": {
+    "atlas_key": "treasure_chest/opening"
+  },
+  "open": {
+    "atlas_key": "treasure_chest/open"
+  }
+}

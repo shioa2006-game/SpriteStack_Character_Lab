@@ -1,0 +1,1951 @@
+{
+  "idle": {
+    "attachments": {
+      "hammer": {
+        "hand": "hand_R",
+        "marker": "hammer_head"
+      },
+      "shield": {
+        "hand": "hand_L",
+        "marker": "shield_center"
+      }
+    },
+    "frames": [
+      {
+        "S": {
+          "visible_px": {
+            "hammer": 111,
+            "shield": 253
+          },
+          "marker_to_visible_part_px": {}
+        },
+        "SW": {
+          "visible_px": {
+            "hammer": 51,
+            "shield": 284
+          },
+          "marker_to_visible_part_px": {}
+        },
+        "W": {
+          "visible_px": {
+            "hammer": 66,
+            "shield": 190
+          },
+          "marker_to_visible_part_px": {}
+        },
+        "NW": {
+          "visible_px": {
+            "hammer": 121,
+            "shield": 111
+          },
+          "marker_to_visible_part_px": {}
+        },
+        "N": {
+          "visible_px": {
+            "hammer": 131,
+            "shield": 172
+          },
+          "marker_to_visible_part_px": {}
+        },
+        "NE": {
+          "visible_px": {
+            "hammer": 143,
+            "shield": 68
+          },
+          "marker_to_visible_part_px": {}
+        },
+        "E": {
+          "visible_px": {
+            "hammer": 128,
+            "shield": 109
+          },
+          "marker_to_visible_part_px": {}
+        },
+        "SE": {
+          "visible_px": {
+            "hammer": 122,
+            "shield": 116
+          },
+          "marker_to_visible_part_px": {}
+        }
+      }
+    ]
+  },
+  "breathe": {
+    "frames": [
+      {
+        "points": {
+          "hand_R": [
+            -8.0,
+            2.76,
+            15.0
+          ],
+          "toe_R": [
+            -2.74,
+            2.07,
+            0.0
+          ],
+          "hand_L": [
+            8.0,
+            2.76,
+            15.0
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            0.0
+          ],
+          "hammer_head": [
+            -13.5,
+            -4.4,
+            9.2
+          ],
+          "shield_center": [
+            9.35,
+            4.95,
+            15.55
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 111,
+              "shield": 253
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 51,
+              "shield": 284
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 66,
+              "shield": 190
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 121,
+              "shield": 111
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 131,
+              "shield": 172
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 143,
+              "shield": 68
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 128,
+              "shield": 109
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 116
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -8.0,
+            2.776366971060895,
+            15.358617555418391
+          ],
+          "toe_R": [
+            -2.74,
+            2.07,
+            0.0
+          ],
+          "hand_L": [
+            8.0,
+            2.776366971060895,
+            15.358617555418391
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            0.0
+          ],
+          "hammer_head": [
+            -13.5,
+            -4.479803405508945,
+            9.679393007454971
+          ],
+          "shield_center": [
+            9.35,
+            4.975274480251984,
+            15.871848269642552
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 108,
+              "shield": 254
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 53,
+              "shield": 283
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 64,
+              "shield": 189
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 125,
+              "shield": 111
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 130,
+              "shield": 176
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 150,
+              "shield": 73
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 126,
+              "shield": 104
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 122
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -8.0,
+            2.76,
+            15.81
+          ],
+          "toe_R": [
+            -2.74,
+            2.07,
+            0.0
+          ],
+          "hand_L": [
+            8.0,
+            2.76,
+            15.81
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            0.0
+          ],
+          "hammer_head": [
+            -13.5,
+            -4.4,
+            10.01
+          ],
+          "shield_center": [
+            9.35,
+            4.95,
+            16.36
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 111,
+              "shield": 253
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 55,
+              "shield": 285
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 66,
+              "shield": 189
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 111
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 133,
+              "shield": 172
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 143,
+              "shield": 68
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 129,
+              "shield": 109
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 120
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -8.0,
+            2.7486579424735766,
+            15.43576646980629
+          ],
+          "toe_R": [
+            -2.74,
+            2.07,
+            0.0
+          ],
+          "hand_L": [
+            8.0,
+            2.7486579424735766,
+            15.43576646980629
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            0.0
+          ],
+          "hammer_head": [
+            -13.5,
+            -4.346110106343554,
+            9.556151998305326
+          ],
+          "shield_center": [
+            9.35,
+            4.932377888114774,
+            16.010194184152326
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 108,
+              "shield": 254
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 53,
+              "shield": 283
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 64,
+              "shield": 189
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 125,
+              "shield": 111
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 130,
+              "shield": 176
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 150,
+              "shield": 72
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 126,
+              "shield": 106
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 122
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      }
+    ]
+  },
+  "walk": {
+    "frames": [
+      {
+        "points": {
+          "hand_R": [
+            -8.001,
+            3.8655,
+            14.57899
+          ],
+          "toe_R": [
+            -3.1,
+            -1.3280000000000012,
+            4.440892098500626e-16
+          ],
+          "hand_L": [
+            8.238999999999999,
+            2.0505,
+            14.50771
+          ],
+          "toe_L": [
+            3.1,
+            4.827999999999999,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -13.570716907535076,
+            -3.383633622370019,
+            8.959033123391208
+          ],
+          "shield_center": [
+            9.610339896254247,
+            4.21806533988889,
+            15.092677850615528
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 116,
+              "shield": 249
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 59,
+              "shield": 282
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 47,
+              "shield": 201
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 114
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 163
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 149,
+              "shield": 72
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 133,
+              "shield": 86
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 130,
+              "shield": 129
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -7.952,
+            3.5774,
+            13.966132
+          ],
+          "toe_R": [
+            -3.1,
+            -0.4112739112695829,
+            2.45717409967469
+          ],
+          "hand_L": [
+            8.287999999999998,
+            2.2354,
+            13.913428
+          ],
+          "toe_L": [
+            3.1,
+            2.776,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -13.472970543254647,
+            -3.6727757272810253,
+            8.29961312294157
+          ],
+          "shield_center": [
+            9.644415602859333,
+            4.414730948256466,
+            14.489408321097278
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 2.5
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 104,
+              "shield": 255
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 55,
+              "shield": 284
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 55,
+              "shield": 189
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 125,
+              "shield": 111
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 139,
+              "shield": 187
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 151,
+              "shield": 83
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 133,
+              "shield": 91
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 121
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -7.994,
+            2.4785999999999997,
+            14.277652
+          ],
+          "toe_R": [
+            -3.1,
+            4.8305075178420935,
+            2.4619336628404955
+          ],
+          "hand_L": [
+            8.245999999999999,
+            2.9406,
+            14.259508
+          ],
+          "toe_L": [
+            3.1,
+            0.7239999999999998,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -13.449105027782407,
+            -4.678485613235392,
+            8.431836859176428
+          ],
+          "shield_center": [
+            9.582274658348961,
+            5.141236963889003,
+            14.80049505217385
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 2.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 111,
+              "shield": 269
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 48,
+              "shield": 291
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 70,
+              "shield": 191
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 124,
+              "shield": 107
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 127,
+              "shield": 181
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 145,
+              "shield": 79
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 133,
+              "shield": 113
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 125,
+              "shield": 117
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -8.238999999999999,
+            1.6544999999999996,
+            14.57899
+          ],
+          "toe_R": [
+            -3.1,
+            4.827999999999999,
+            4.440892098500626e-16
+          ],
+          "hand_L": [
+            8.001,
+            3.4694999999999996,
+            14.50771
+          ],
+          "toe_L": [
+            3.1,
+            -1.3280000000000014,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -13.66875769252183,
+            -5.411178090672508,
+            8.599899390259207
+          ],
+          "shield_center": [
+            9.329531141941537,
+            5.6811579627691255,
+            15.02217482932406
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 107,
+              "shield": 247
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 39,
+              "shield": 278
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 75,
+              "shield": 184
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 124,
+              "shield": 124
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 126,
+              "shield": 184
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 143,
+              "shield": 66
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 133,
+              "shield": 133
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 121,
+              "shield": 117
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -8.287999999999998,
+            1.9425999999999997,
+            13.966132
+          ],
+          "toe_R": [
+            -3.1,
+            2.776,
+            4.440892098500626e-16
+          ],
+          "hand_L": [
+            7.952,
+            3.2846,
+            13.913428
+          ],
+          "toe_L": [
+            3.1,
+            -0.4112739112695829,
+            2.4571740996746905
+          ],
+          "hammer_head": [
+            -13.766982170407921,
+            -5.124700026395785,
+            8.034047651875959
+          ],
+          "shield_center": [
+            9.295572790494205,
+            5.484939956507863,
+            14.437275527853851
+          ]
+        },
+        "sole_z": {
+          "L": 2.5,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 120,
+              "shield": 255
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 54,
+              "shield": 289
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 73,
+              "shield": 190
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 124,
+              "shield": 116
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 124,
+              "shield": 177
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 145,
+              "shield": 67
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 129,
+              "shield": 120
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 124,
+              "shield": 129
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -8.245999999999999,
+            3.0414,
+            14.277652
+          ],
+          "toe_R": [
+            -3.1,
+            0.7239999999999995,
+            4.440892098500626e-16
+          ],
+          "hand_L": [
+            7.994,
+            2.5793999999999997,
+            14.259508
+          ],
+          "toe_L": [
+            3.1,
+            4.8305075178420935,
+            2.4619336628404955
+          ],
+          "hammer_head": [
+            -13.790679767389445,
+            -4.120942357043699,
+            8.523264262142927
+          ],
+          "shield_center": [
+            9.357672518647764,
+            4.758640573910774,
+            14.818442506812657
+          ]
+        },
+        "sole_z": {
+          "L": 2.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 113,
+              "shield": 254
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 58,
+              "shield": 281
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 58,
+              "shield": 190
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 123,
+              "shield": 115
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 133,
+              "shield": 178
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 151,
+              "shield": 69
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 130,
+              "shield": 96
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 118
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      }
+    ]
+  },
+  "attack": {
+    "frames": [
+      {
+        "points": {
+          "hand_R": [
+            -8.0,
+            2.76,
+            15.0
+          ],
+          "toe_R": [
+            -2.74,
+            2.07,
+            0.0
+          ],
+          "hand_L": [
+            8.0,
+            2.76,
+            15.0
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            0.0
+          ],
+          "hammer_head": [
+            -13.5,
+            -4.4,
+            9.2
+          ],
+          "shield_center": [
+            9.35,
+            4.95,
+            15.55
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 111,
+              "shield": 253
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 51,
+              "shield": 284
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 66,
+              "shield": 190
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 121,
+              "shield": 111
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 131,
+              "shield": 172
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 143,
+              "shield": 68
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 128,
+              "shield": 109
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 116
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -8.5,
+            2.0,
+            16.0
+          ],
+          "toe_R": [
+            -2.74,
+            2.07,
+            4.440892098500626e-16
+          ],
+          "hand_L": [
+            8.0,
+            3.5599999999999996,
+            15.25
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -17.986543428434732,
+            -2.687468517579513,
+            14.21429770758876
+          ],
+          "shield_center": [
+            9.299192234275395,
+            5.780517853654526,
+            15.8
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 126,
+              "shield": 253
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 108,
+              "shield": 278
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 33,
+              "shield": 184
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 123,
+              "shield": 113
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 141,
+              "shield": 176
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 136,
+              "shield": 60
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 121,
+              "shield": 135
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 110,
+              "shield": 121
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -9.3,
+            -2.6,
+            19.3
+          ],
+          "toe_R": [
+            -2.9400000000000004,
+            2.32,
+            0.5499999999999994
+          ],
+          "hand_L": [
+            8.15,
+            4.359999999999999,
+            15.85
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -16.77668219861117,
+            -9.329013978750051,
+            23.038341099305583
+          ],
+          "shield_center": [
+            9.345535427273106,
+            6.638002423645531,
+            16.4
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.5
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 131,
+              "shield": 251
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 127,
+              "shield": 281
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 121,
+              "shield": 185
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 137,
+              "shield": 134
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 120,
+              "shield": 181
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 110,
+              "shield": 70
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 117,
+              "shield": 169
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 110,
+              "shield": 142
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -9.2,
+            -3.3,
+            24.5
+          ],
+          "toe_R": [
+            -3.14,
+            3.07,
+            1.1
+          ],
+          "hand_L": [
+            8.549999999999999,
+            4.16,
+            17.0
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -14.336144702620725,
+            -8.331325422975404,
+            32.4662652530444
+          ],
+          "shield_center": [
+            9.666115186090007,
+            6.477948854349307,
+            17.55
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 1.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 139,
+              "shield": 265
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 154,
+              "shield": 285
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 136,
+              "shield": 174
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 133,
+              "shield": 135
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 114,
+              "shield": 197
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 109,
+              "shield": 83
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 114,
+              "shield": 159
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 116,
+              "shield": 145
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -9.3,
+            3.6,
+            22.9
+          ],
+          "toe_R": [
+            -3.3000000000000003,
+            4.82,
+            0.7500000000000004
+          ],
+          "hand_L": [
+            7.65,
+            4.859999999999999,
+            16.5
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -16.923168410562173,
+            4.968260996767571,
+            30.327702553881085
+          ],
+          "shield_center": [
+            9.033475436441583,
+            7.029008002927322,
+            17.05
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 1.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 114,
+              "shield": 248
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 137,
+              "shield": 280
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 130,
+              "shield": 191
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 142,
+              "shield": 113
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 129,
+              "shield": 177
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 118,
+              "shield": 69
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 99,
+              "shield": 88
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 116,
+              "shield": 123
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -7.1,
+            12.55,
+            20.15
+          ],
+          "toe_R": [
+            -3.4400000000000004,
+            6.42,
+            4.440892098500626e-16
+          ],
+          "hand_L": [
+            7.75,
+            4.109999999999999,
+            15.0
+          ],
+          "toe_L": [
+            2.74,
+            1.4300000000000002,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -8.501075136899319,
+            22.89640101094881,
+            17.671174757793512
+          ],
+          "shield_center": [
+            9.342765593139912,
+            6.1303212034994985,
+            15.55
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 113,
+              "shield": 239
+            },
+            "marker_to_visible_part_px": {
+              "hammer_impact": 0.332
+            }
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 145,
+              "shield": 287
+            },
+            "marker_to_visible_part_px": {
+              "hammer_impact": 0.383
+            }
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 147,
+              "shield": 215
+            },
+            "marker_to_visible_part_px": {
+              "hammer_impact": 0.494
+            }
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 118,
+              "shield": 101
+            },
+            "marker_to_visible_part_px": {
+              "hammer_impact": 0.113
+            }
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 106,
+              "shield": 157
+            },
+            "marker_to_visible_part_px": {
+              "hammer_impact": 0.326
+            }
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 121,
+              "shield": 73
+            },
+            "marker_to_visible_part_px": {
+              "hammer_impact": 0.397
+            }
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 129,
+              "shield": 41
+            },
+            "marker_to_visible_part_px": {
+              "hammer_impact": 0.494
+            }
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 119,
+              "shield": 104
+            },
+            "marker_to_visible_part_px": {
+              "hammer_impact": 0.23
+            }
+          }
+        },
+        "nearest_event_voxel": {
+          "hammer_impact": [
+            -8.75,
+            22.75,
+            17.75
+          ]
+        }
+      },
+      {
+        "points": {
+          "hand_R": [
+            -7.05,
+            16.75,
+            17.7
+          ],
+          "toe_R": [
+            -3.4400000000000004,
+            6.42,
+            4.440892098500626e-16
+          ],
+          "hand_L": [
+            7.75,
+            4.51,
+            14.35
+          ],
+          "toe_L": [
+            2.74,
+            1.4300000000000002,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -8.421512109624661,
+            26.878089424920585,
+            14.429471123202728
+          ],
+          "shield_center": [
+            9.396486094074678,
+            6.486786164970482,
+            14.9
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 115,
+              "shield": 233
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 140,
+              "shield": 292
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 140,
+              "shield": 212
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 112,
+              "shield": 110
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 96,
+              "shield": 142
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 130,
+              "shield": 75
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 129,
+              "shield": 28
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 111,
+              "shield": 116
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -8.5,
+            7.5,
+            19.0
+          ],
+          "toe_R": [
+            -3.12,
+            4.27,
+            0.9000000000000008
+          ],
+          "hand_L": [
+            7.819999999999999,
+            4.16,
+            14.850000000000001
+          ],
+          "toe_L": [
+            2.74,
+            1.4299999999999997,
+            4.440892098500626e-16
+          ],
+          "hammer_head": [
+            -18.86398119229929,
+            9.043571666938192,
+            16.684642499592712
+          ],
+          "shield_center": [
+            9.28571916452675,
+            6.274300671791741,
+            15.400000000000002
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 1.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 104,
+              "shield": 250
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 129,
+              "shield": 287
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 106,
+              "shield": 212
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 103,
+              "shield": 120
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 129,
+              "shield": 182
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 144,
+              "shield": 79
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 134,
+              "shield": 90
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 116,
+              "shield": 127
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      },
+      {
+        "points": {
+          "hand_R": [
+            -8.0,
+            2.76,
+            15.0
+          ],
+          "toe_R": [
+            -2.74,
+            2.07,
+            0.0
+          ],
+          "hand_L": [
+            8.0,
+            2.76,
+            15.0
+          ],
+          "toe_L": [
+            2.74,
+            1.43,
+            0.0
+          ],
+          "hammer_head": [
+            -13.5,
+            -4.4,
+            9.2
+          ],
+          "shield_center": [
+            9.35,
+            4.95,
+            15.55
+          ]
+        },
+        "sole_z": {
+          "L": 0.0,
+          "R": 0.0
+        },
+        "views": {
+          "S": {
+            "visible_px": {
+              "hammer": 111,
+              "shield": 253
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SW": {
+            "visible_px": {
+              "hammer": 51,
+              "shield": 284
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "W": {
+            "visible_px": {
+              "hammer": 66,
+              "shield": 190
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NW": {
+            "visible_px": {
+              "hammer": 121,
+              "shield": 111
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "N": {
+            "visible_px": {
+              "hammer": 131,
+              "shield": 172
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "NE": {
+            "visible_px": {
+              "hammer": 143,
+              "shield": 68
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "E": {
+            "visible_px": {
+              "hammer": 128,
+              "shield": 109
+            },
+            "marker_to_visible_part_px": {}
+          },
+          "SE": {
+            "visible_px": {
+              "hammer": 122,
+              "shield": 116
+            },
+            "marker_to_visible_part_px": {}
+          }
+        },
+        "nearest_event_voxel": {}
+      }
+    ]
+  }
+}
