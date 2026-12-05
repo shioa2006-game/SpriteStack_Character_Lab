@@ -58,9 +58,12 @@ def creature(asset, modes):
                 m,p,g = skin.materials,skin.parts,skin.grid
                 joints = {n:coords(v) for n,v in joints.items()}
                 if base in ("bat","slime"):
-                    mask = (m == list(spec["palette"]).index("mouth")+1) if base=="bat" else (p==skin.owners["gel"])
+                    mask = (m == list(spec["palette"]).index("tooth")+1) if base=="bat" else (p==skin.owners["gel"])
                     voxels = np.argwhere(mask)[:,::-1]
-                    tip = voxels[voxels[:,1]==voxels[:,1].max()].mean(axis=0)
+                    front = voxels[voxels[:,1]==voxels[:,1].max()]
+                    center = front.mean(axis=0)
+                    # A bite contacts an actual fang; the midpoint can lie in the open mouth.
+                    tip = front[np.linalg.norm(front-center,axis=1).argmin()] if base=="bat" else center
                     joints["mouth_front" if base=="bat" else "front_surface"] = coords(g.origin+(tip+.5)*g.spacing)
                 box = bounds(p,g,1)
                 floor = np.where(p>0)[0].min()
@@ -68,10 +71,13 @@ def creature(asset, modes):
                 cache[token] = render(model,m,p,g,{}, {})[0],joints,touching,box
             imgs,points,contact,box = cache[token]
             frames.append(imgs)
-            tracks.append(points)
+            tracks.append({n:v for n,v in points.items() if not n.endswith("_normal")})
             contacts.append(contact)
             boxes.append(box)
         layout.update(points_xyz_by_frame=tracks,ground_parts_by_frame=contacts,bounds_xyz_by_frame=boxes)
+        if base=="turtle":
+            layout["directions_by_frame"]=[{"jaw_normal":cache[json.dumps(k,sort_keys=True)][1]["jaw_normal"]}
+                                           for k in keys]
         meta["placement"] = dict(occupied_tiles=[[0,0]],origin="ground below body")
         if base in ("bat","wisp"):
             meta["altitude"] = source_meta(asset,"idle")["altitude"]

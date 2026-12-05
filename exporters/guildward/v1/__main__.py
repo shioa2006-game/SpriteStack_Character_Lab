@@ -57,13 +57,31 @@ def manifest(batch):
             continue
         sheets = {m:[f"{name}/{m}.png",f"{name}/"+("metadata.json" if m=="idle" else m+".json")] for m in clips(spec)}
         assets[name] = dict(game_ids=spec["game_ids"],bake_scale=scale(spec),source_z_to_model=gain(spec),
-                            source=spec.get("source",f"objects/{name}/build_model.py"),work=spec["work"],sheets=sheets)
+                            source=spec.get("source") or f"objects/{name}/build_model.py",work=spec["work"],sheets=sheets)
         if spec.get("atlas"):
             assets[name]["atlas"]=spec["atlas"]
     return dict(spec=ORDER["spec"],batch=batch,source_commit=source,exporter_commit=exporter,exporter_version=VERSION,
                 order_commit=ORDER_COMMIT,game_commit=ORDER["game_commit"],runtime_scale=1,recipe="REPRODUCE.md",
                 projection=PROJECTION,dependencies=dict(python=platform.python_version(),numpy=np.__version__,pillow=PIL.__version__),
                 assets=assets)
+
+
+def write_receipt(work,b,spec):
+    write(work/"manifest.json",spec)
+    recipe=f"""# 第{b}便の再生成
+
+SpriteStack のコミット `{spec["exporter_commit"]}` をチェックアウトし、リポジトリのルートから次を実行する。
+原型・アトラスを含む入力ツリーの版は `{spec["source_commit"]}`。発注は GUILDWARD `{ORDER_COMMIT}` の JSON を同梱した。
+Python {platform.python_version()}、NumPy {np.__version__}、Pillow {PIL.__version__}。
+
+```powershell
+.\\.venv\\Scripts\\python.exe -m exporters.guildward.v1 --batch {b} --out .phase1/rebuild-gw09
+.\\.venv\\Scripts\\python.exe -m research.gw09.verify .phase1/rebuild-gw09 --batch {b}
+```
+
+各便の manifest の sheets から PNG と JSON を相対参照する。全便を再生成するときは --batch を省く。
+"""
+    (work/"REPRODUCE.md").write_bytes(recipe.encode("utf8"))
 
 
 def build(root, batches, jobs):
@@ -80,21 +98,7 @@ def build(root, batches, jobs):
                 list(pool.map(export_asset,repeat(work),spec["assets"]))
             if b==5:
                 sync_coats(work)
-            write(work/"manifest.json",spec)
-            recipe=f"""# 第{b}便の再生成
-
-SpriteStack のコミット `{spec["exporter_commit"]}` をチェックアウトし、リポジトリのルートから次を実行する。
-原型・アトラスを含む入力ツリーの版は `{spec["source_commit"]}`。発注は GUILDWARD `{ORDER_COMMIT}` の JSON を同梱した。
-Python {platform.python_version()}、NumPy {np.__version__}、Pillow {PIL.__version__}。
-
-```powershell
-.\\.venv\\Scripts\\python.exe -m exporters.guildward.v1 --batch {b} --out .phase1/rebuild-gw09
-.\\.venv\\Scripts\\python.exe -m research.gw09.verify .phase1/rebuild-gw09 --batch {b}
-```
-
-各便の manifest の sheets から PNG と JSON を相対参照する。全便を再生成するときは --batch を省く。
-"""
-            (work/"REPRODUCE.md").write_bytes(recipe.encode("utf8"))
+            write_receipt(work,b,spec)
             work.rename(target)
 
 
