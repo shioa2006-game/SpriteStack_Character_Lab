@@ -1,0 +1,119 @@
+{
+  "object": "hanging_icicle",
+  "state": "idle",
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      15,
+      34
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [
+      14.0,
+      10.0,
+      14.5
+    ],
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "icicle",
+    "origin": "centre of tile below overhead ice",
+    "mount_steps": 3
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "walk_blocking": false,
+    "points_xyz": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "mount": [
+        0,
+        0,
+        24
+      ],
+      "tip": [
+        -1.5,
+        0,
+        12
+      ],
+      "impact": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "neutral": {
+    "cell": [
+      30,
+      36
+    ],
+    "anchor": [
+      15,
+      34
+    ],
+    "angles_deg": [
+      0
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -7.0,
+          -7.0,
+          12.0
+        ],
+        [
+          7.0,
+          3.0,
+          26.5
+        ]
+      ]
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "rgba_sha256": "bfd8c752109de754f75f6cafbd7db26fa7d8d382eecf940d61fdddeacfd7f4a5"
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "hanging_icicle",
+  "clip": "idle",
+  "bake_scale": 1,
+  "source_z_to_model": 1
+}

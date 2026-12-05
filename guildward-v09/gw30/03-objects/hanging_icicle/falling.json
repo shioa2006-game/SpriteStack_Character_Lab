@@ -1,0 +1,129 @@
+{
+  "object": "hanging_icicle",
+  "state": "falling",
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      13,
+      31
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [
+      14.0,
+      10.0,
+      14.5
+    ],
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "icicle",
+    "origin": "centre of tile below overhead ice",
+    "mount_steps": 3
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "walk_blocking": false,
+    "points_xyz": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "mount": [
+        0,
+        0,
+        24
+      ],
+      "tip": [
+        -1.5,
+        0,
+        12
+      ],
+      "impact": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "module": {
+    "parts": [
+      "teeth"
+    ],
+    "offset_xyz": [
+      0,
+      0,
+      0
+    ]
+  },
+  "neutral": {
+    "cell": [
+      26,
+      33
+    ],
+    "anchor": [
+      13,
+      31
+    ],
+    "angles_deg": [
+      0
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -6.5,
+          -3.0,
+          12.0
+        ],
+        [
+          6.5,
+          2.5,
+          24.0
+        ]
+      ]
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "rgba_sha256": "f7616b850814c579dc006979382e072da5ef83851259d81198006782fa3f8ea7"
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "hanging_icicle",
+  "clip": "falling",
+  "bake_scale": 1,
+  "source_z_to_model": 1
+}

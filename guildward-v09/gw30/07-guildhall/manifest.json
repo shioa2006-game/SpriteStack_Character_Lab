@@ -1,0 +1,226 @@
+{
+  "spec": "gw-render/1.0",
+  "batch": 7,
+  "source_commit": "cf0dad6c2e709d76fcf1e9c161233468c9516c72",
+  "exporter_commit": "9397f9399cf611284dd73fe2860d4996dc54cb89",
+  "exporter_version": "1.0.0",
+  "order_commit": "9aa28bfbe85e1eb8c3e3181b9178b8e95f4576c2",
+  "game_commit": "a8ee1d7a8ebaa4669df0f4e13484cc65d4cdb0a4",
+  "runtime_scale": 1,
+  "recipe": "REPRODUCE.md",
+  "projection": {
+    "id": "gw30",
+    "pitch_deg": 30,
+    "tile_model": 14,
+    "step_model": 8,
+    "diagonal_tile_px": [
+      32,
+      16
+    ],
+    "step_px": 8
+  },
+  "dependencies": {
+    "python": "3.12.1",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "assets": {
+    "quest_board": {
+      "game_ids": [
+        "deco.board"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/quest_board/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "notes2",
+          "notes4",
+          "notes5",
+          "notes6"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "quest_board/idle.png",
+          "quest_board/metadata.json"
+        ],
+        "notes2": [
+          "quest_board/notes2.png",
+          "quest_board/notes2.json"
+        ],
+        "notes4": [
+          "quest_board/notes4.png",
+          "quest_board/notes4.json"
+        ],
+        "notes5": [
+          "quest_board/notes5.png",
+          "quest_board/notes5.json"
+        ],
+        "notes6": [
+          "quest_board/notes6.png",
+          "quest_board/notes6.json"
+        ]
+      },
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    "reception_counter": {
+      "game_ids": [
+        "deco.counter"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/reception_counter/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "reception_counter/idle.png",
+          "reception_counter/metadata.json"
+        ]
+      },
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    "display_shelf": {
+      "game_ids": [
+        "deco.shelf"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/display_shelf/build_model.py",
+      "work": {
+        "C": [
+          "empty"
+        ]
+      },
+      "sheets": {
+        "empty": [
+          "display_shelf/empty.png",
+          "display_shelf/empty.json"
+        ]
+      }
+    },
+    "guild_table": {
+      "game_ids": [
+        "deco.table"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/guild_table/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "guild_table/idle.png",
+          "guild_table/metadata.json"
+        ]
+      },
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    "guild_desk": {
+      "game_ids": [
+        "deco.desk"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/guild_desk/build_model.py",
+      "work": {
+        "D": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "guild_desk/idle.png",
+          "guild_desk/metadata.json"
+        ]
+      }
+    },
+    "guild_hearth": {
+      "game_ids": [
+        "deco.hearth"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/guild_hearth/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "guild_hearth/idle.png",
+          "guild_hearth/metadata.json"
+        ]
+      },
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    "smith_anvil": {
+      "game_ids": [
+        "deco.anvil"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/smith_anvil/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "smith_anvil/idle.png",
+          "smith_anvil/metadata.json"
+        ]
+      },
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    "cider_barrel": {
+      "game_ids": [
+        "deco.barrel"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/cider_barrel/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "cider_barrel/idle.png",
+          "cider_barrel/metadata.json"
+        ]
+      },
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    "guild_banner": {
+      "game_ids": [
+        "deco.banner"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/guild_banner/build_model.py",
+      "work": {
+        "D": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "guild_banner/idle.png",
+          "guild_banner/metadata.json"
+        ]
+      }
+    }
+  }
+}

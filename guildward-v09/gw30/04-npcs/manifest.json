@@ -1,0 +1,438 @@
+{
+  "spec": "gw-render/1.0",
+  "batch": 4,
+  "source_commit": "cf0dad6c2e709d76fcf1e9c161233468c9516c72",
+  "exporter_commit": "9397f9399cf611284dd73fe2860d4996dc54cb89",
+  "exporter_version": "1.0.0",
+  "order_commit": "9aa28bfbe85e1eb8c3e3181b9178b8e95f4576c2",
+  "game_commit": "a8ee1d7a8ebaa4669df0f4e13484cc65d4cdb0a4",
+  "runtime_scale": 1,
+  "recipe": "REPRODUCE.md",
+  "projection": {
+    "id": "gw30",
+    "pitch_deg": 30,
+    "tile_model": 14,
+    "step_model": 8,
+    "diagonal_tile_px": [
+      32,
+      16
+    ],
+    "step_px": 8
+  },
+  "dependencies": {
+    "python": "3.12.1",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "assets": {
+    "mimoza": {
+      "game_ids": [
+        "mimoza"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/mimoza/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "mimoza/idle.png",
+          "mimoza/metadata.json"
+        ],
+        "breathe": [
+          "mimoza/breathe.png",
+          "mimoza/breathe.json"
+        ]
+      }
+    },
+    "dora": {
+      "game_ids": [
+        "dora"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/dora/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "dora/idle.png",
+          "dora/metadata.json"
+        ],
+        "breathe": [
+          "dora/breathe.png",
+          "dora/breathe.json"
+        ]
+      }
+    },
+    "tonbo": {
+      "game_ids": [
+        "tonbo"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/tonbo/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "tonbo/idle.png",
+          "tonbo/metadata.json"
+        ],
+        "breathe": [
+          "tonbo/breathe.png",
+          "tonbo/breathe.json"
+        ]
+      }
+    },
+    "hans": {
+      "game_ids": [
+        "hans"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/hans/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "hans/idle.png",
+          "hans/metadata.json"
+        ],
+        "breathe": [
+          "hans/breathe.png",
+          "hans/breathe.json"
+        ]
+      }
+    },
+    "kid": {
+      "game_ids": [
+        "kid"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/kid/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "kid/idle.png",
+          "kid/metadata.json"
+        ],
+        "breathe": [
+          "kid/breathe.png",
+          "kid/breathe.json"
+        ]
+      }
+    },
+    "miner": {
+      "game_ids": [
+        "miner"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/miner/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe",
+          "walk"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "miner/idle.png",
+          "miner/metadata.json"
+        ],
+        "breathe": [
+          "miner/breathe.png",
+          "miner/breathe.json"
+        ],
+        "walk": [
+          "miner/walk.png",
+          "miner/walk.json"
+        ]
+      }
+    },
+    "dan": {
+      "game_ids": [
+        "miner"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/dan/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe",
+          "walk"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "dan/idle.png",
+          "dan/metadata.json"
+        ],
+        "breathe": [
+          "dan/breathe.png",
+          "dan/breathe.json"
+        ],
+        "walk": [
+          "dan/walk.png",
+          "dan/walk.json"
+        ]
+      }
+    },
+    "elder": {
+      "game_ids": [
+        "elder"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/elder/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "elder/idle.png",
+          "elder/metadata.json"
+        ],
+        "breathe": [
+          "elder/breathe.png",
+          "elder/breathe.json"
+        ]
+      }
+    },
+    "turu": {
+      "game_ids": [
+        "turu"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/turu/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "turu/idle.png",
+          "turu/metadata.json"
+        ],
+        "breathe": [
+          "turu/breathe.png",
+          "turu/breathe.json"
+        ]
+      }
+    },
+    "hiba": {
+      "game_ids": [
+        "hiba"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/hiba/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "hiba/idle.png",
+          "hiba/metadata.json"
+        ],
+        "breathe": [
+          "hiba/breathe.png",
+          "hiba/breathe.json"
+        ]
+      }
+    },
+    "fisher": {
+      "game_ids": [
+        "fisher"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/fisher/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe",
+          "walk"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "fisher/idle.png",
+          "fisher/metadata.json"
+        ],
+        "breathe": [
+          "fisher/breathe.png",
+          "fisher/breathe.json"
+        ],
+        "walk": [
+          "fisher/walk.png",
+          "fisher/walk.json"
+        ]
+      }
+    },
+    "mitsu": {
+      "game_ids": [
+        "mitsu"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/mitsu/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe",
+          "walk"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "mitsu/idle.png",
+          "mitsu/metadata.json"
+        ],
+        "breathe": [
+          "mitsu/breathe.png",
+          "mitsu/breathe.json"
+        ],
+        "walk": [
+          "mitsu/walk.png",
+          "mitsu/walk.json"
+        ]
+      }
+    },
+    "otane": {
+      "game_ids": [
+        "otane"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/otane/build_model.py",
+      "work": {
+        "B": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "otane/idle.png",
+          "otane/metadata.json"
+        ]
+      }
+    },
+    "hanzo": {
+      "game_ids": [
+        "hanzo"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/hanzo/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "hanzo/idle.png",
+          "hanzo/metadata.json"
+        ],
+        "breathe": [
+          "hanzo/breathe.png",
+          "hanzo/breathe.json"
+        ]
+      }
+    },
+    "rou": {
+      "game_ids": [
+        "rou"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/rou/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe",
+          "walk"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "rou/idle.png",
+          "rou/metadata.json"
+        ],
+        "breathe": [
+          "rou/breathe.png",
+          "rou/breathe.json"
+        ],
+        "walk": [
+          "rou/walk.png",
+          "rou/walk.json"
+        ]
+      }
+    },
+    "kinu": {
+      "game_ids": [
+        "kinu"
+      ],
+      "bake_scale": 0.85,
+      "source_z_to_model": 1,
+      "source": "characters/kinu/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "breathe",
+          "walk"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "kinu/idle.png",
+          "kinu/metadata.json"
+        ],
+        "breathe": [
+          "kinu/breathe.png",
+          "kinu/breathe.json"
+        ],
+        "walk": [
+          "kinu/walk.png",
+          "kinu/walk.json"
+        ]
+      }
+    }
+  }
+}

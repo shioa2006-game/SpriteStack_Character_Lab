@@ -1,0 +1,154 @@
+{
+  "object": "snowball",
+  "state": "mound",
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      17,
+      14
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [
+      19.0,
+      19.0,
+      19.0
+    ],
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "snowball (design)"
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "walk_blocking": false,
+    "points_xyz": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "spray": [
+        0,
+        -3,
+        1
+      ],
+      "top": [
+        0,
+        0,
+        8
+      ]
+    },
+    "support_center_xyz": [
+      0,
+      0,
+      8
+    ],
+    "support_half_extents_xy": [
+      3,
+      3
+    ],
+    "game_support_steps": 1
+  },
+  "rotation": {
+    "pivot_xyz": [
+      0,
+      0,
+      9.5
+    ],
+    "axis_xyz": [
+      -1,
+      0,
+      0
+    ],
+    "parts": [
+      "core",
+      "core_mound",
+      "middle",
+      "middle_mound",
+      "outer",
+      "outer_mound"
+    ]
+  },
+  "module": {
+    "parts": [
+      "core_mound",
+      "middle_mound",
+      "outer_mound"
+    ],
+    "offset_xyz": [
+      0,
+      0,
+      -9.5
+    ]
+  },
+  "neutral": {
+    "cell": [
+      34,
+      24
+    ],
+    "anchor": [
+      17,
+      14
+    ],
+    "angles_deg": [
+      0
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -9.5,
+          -9.5,
+          0.0
+        ],
+        [
+          9.5,
+          9.5,
+          8.0
+        ]
+      ]
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "rgba_sha256": "2ab8f8be106501360adc5a7783f88d49b4b8ff9d854e03d1d793ad896f3c41c9"
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "snowball",
+  "clip": "mound",
+  "bake_scale": 1,
+  "source_z_to_model": 1
+}

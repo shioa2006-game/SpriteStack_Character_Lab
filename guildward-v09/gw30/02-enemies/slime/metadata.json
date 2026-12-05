@@ -1,0 +1,104 @@
+{
+  "neutral": {
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "points_xyz_by_frame": [
+      {
+        "face": [
+          0.0,
+          3.526,
+          4.5
+        ],
+        "front": [
+          0.0,
+          6.45,
+          0.0
+        ],
+        "mass": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "rear": [
+          0.0,
+          -6.88,
+          0.0
+        ],
+        "front_surface": [
+          2.75,
+          5.75,
+          0.4583333
+        ]
+      }
+    ],
+    "ground_parts_by_frame": [
+      [
+        "gel"
+      ]
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -8.0,
+          -7.0,
+          0.0
+        ],
+        [
+          8.5,
+          6.0,
+          7.5
+        ]
+      ]
+    ],
+    "cell": [
+      32,
+      21
+    ],
+    "anchor": [
+      16,
+      12
+    ],
+    "rgba_sha256": "cbc7bac86cfbf548e8a7e3304ce14c5af3c7b9871842f83b83faf6390adb5bec"
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "origin": "ground below body"
+  },
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      16,
+      12
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "slime",
+  "clip": "idle",
+  "bake_scale": 1,
+  "source_z_to_model": 1
+}

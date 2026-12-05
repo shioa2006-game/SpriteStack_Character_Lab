@@ -1,0 +1,157 @@
+{
+  "object": "wind_chime",
+  "state": "idle",
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      16,
+      36
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [
+      17.0,
+      8.0,
+      28.0
+    ],
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "chime",
+    "approach_tiles": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ]
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "walk_blocking": true,
+    "points_xyz": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rail": [
+        0,
+        1.25,
+        25
+      ],
+      "ring_fx": [
+        0,
+        1.25,
+        17
+      ]
+    }
+  },
+  "rotation": {
+    "pivot_xyz": [
+      0,
+      1.25,
+      25
+    ],
+    "axis_xyz": [
+      1,
+      0,
+      0
+    ],
+    "parts": [
+      "pipes",
+      "resonance"
+    ]
+  },
+  "module": {
+    "parts": [
+      "stand",
+      "pipes"
+    ],
+    "offset_xyz": [
+      0,
+      0,
+      0
+    ]
+  },
+  "neutral": {
+    "cell": [
+      32,
+      44
+    ],
+    "anchor": [
+      16,
+      36
+    ],
+    "angles_deg": [
+      0
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -8.5,
+          -4.0,
+          0.0
+        ],
+        [
+          8.5,
+          4.0,
+          28.0
+        ]
+      ]
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "rgba_sha256": "ed571a6f3f162d3a3bfd54dba52fa250f198ed6db405d117b910ec20f448bc65"
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "wind_chime",
+  "clip": "idle",
+  "bake_scale": 1,
+  "source_z_to_model": 1
+}

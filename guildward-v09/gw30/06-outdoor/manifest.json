@@ -1,0 +1,249 @@
+{
+  "spec": "gw-render/1.0",
+  "batch": 6,
+  "source_commit": "cf0dad6c2e709d76fcf1e9c161233468c9516c72",
+  "exporter_commit": "9397f9399cf611284dd73fe2860d4996dc54cb89",
+  "exporter_version": "1.0.0",
+  "order_commit": "9aa28bfbe85e1eb8c3e3181b9178b8e95f4576c2",
+  "game_commit": "a8ee1d7a8ebaa4669df0f4e13484cc65d4cdb0a4",
+  "runtime_scale": 1,
+  "recipe": "REPRODUCE.md",
+  "projection": {
+    "id": "gw30",
+    "pitch_deg": 30,
+    "tile_model": 14,
+    "step_model": 8,
+    "diagonal_tile_px": [
+      32,
+      16
+    ],
+    "step_px": 8
+  },
+  "dependencies": {
+    "python": "3.12.1",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "assets": {
+    "roadside_tree": {
+      "game_ids": [
+        "deco.tree"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/roadside_tree/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "roadside_tree/idle.png",
+          "roadside_tree/metadata.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    "snowy_conifer": {
+      "game_ids": [
+        "deco.snowtree"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/snowy_conifer/build_model.py",
+      "work": {
+        "D": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "snowy_conifer/idle.png",
+          "snowy_conifer/metadata.json"
+        ]
+      }
+    },
+    "covered_wagon": {
+      "game_ids": [
+        "wagon"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/covered_wagon/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "covered_wagon/idle.png",
+          "covered_wagon/metadata.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    "village_house": {
+      "game_ids": [
+        "deco.house"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/village_house/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "village_house/idle.png",
+          "village_house/metadata.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    "rice_granary": {
+      "game_ids": [
+        "deco.granary"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/rice_granary/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "sacks2",
+          "sacks1",
+          "sacks0"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "rice_granary/idle.png",
+          "rice_granary/metadata.json"
+        ],
+        "sacks2": [
+          "rice_granary/sacks2.png",
+          "rice_granary/sacks2.json"
+        ],
+        "sacks1": [
+          "rice_granary/sacks1.png",
+          "rice_granary/sacks1.json"
+        ],
+        "sacks0": [
+          "rice_granary/sacks0.png",
+          "rice_granary/sacks0.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    "village_windmill": {
+      "game_ids": [
+        "deco.windmill"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/village_windmill/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "turn",
+          "full_turn"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "village_windmill/idle.png",
+          "village_windmill/metadata.json"
+        ],
+        "turn": [
+          "village_windmill/turn.png",
+          "village_windmill/turn.json"
+        ],
+        "full_turn": [
+          "village_windmill/full_turn.png",
+          "village_windmill/full_turn.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    "field_pumpkin": {
+      "game_ids": [
+        "deco.pumpkin"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/field_pumpkin/build_model.py",
+      "work": {
+        "D": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "field_pumpkin/idle.png",
+          "field_pumpkin/metadata.json"
+        ]
+      }
+    },
+    "field_fence": {
+      "game_ids": [
+        "deco.fence"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/field_fence/build_model.py",
+      "work": {
+        "D": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "field_fence/idle.png",
+          "field_fence/metadata.json"
+        ]
+      }
+    },
+    "road_rock": {
+      "game_ids": [
+        "deco.rock"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/road_rock/build_model.py",
+      "work": {
+        "D": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "road_rock/idle.png",
+          "road_rock/metadata.json"
+        ]
+      }
+    },
+    "quarry_cart": {
+      "game_ids": [
+        "deco.cart"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/quarry_cart/build_model.py",
+      "work": {
+        "D": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "quarry_cart/idle.png",
+          "quarry_cart/metadata.json"
+        ]
+      }
+    }
+  }
+}

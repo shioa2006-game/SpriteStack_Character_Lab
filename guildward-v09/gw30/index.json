@@ -1,0 +1,93 @@
+{
+  "spec": "gw-render/1.0",
+  "projection": "gw30",
+  "packager_commit": "a4553788e4886187da00a29d03110ccce2aed63a",
+  "batches": [
+    {
+      "manifest": "01-adventurers/manifest.json",
+      "sha256": "8d74890815bd5957bc8033960cf934a959ab92bbc2d9666900068148d9b9e20e",
+      "assets": 5,
+      "sheets": 20,
+      "motions": 15,
+      "cells": 808,
+      "png": 514589,
+      "json": 249265,
+      "rgba": 8736256
+    },
+    {
+      "manifest": "02-enemies/manifest.json",
+      "sha256": "090a63a30da33ea8dd60e56d52798e7f76fa7b336ef7292bf67f7b7463b45ccd",
+      "assets": 10,
+      "sheets": 40,
+      "motions": 30,
+      "cells": 1536,
+      "png": 837184,
+      "json": 393129,
+      "rgba": 15624576
+    },
+    {
+      "manifest": "03-objects/manifest.json",
+      "sha256": "77028ea0c10d0e90f7a0bbcb8996ce0356d1ce965715d9d3aae79b40e8335ff3",
+      "assets": 19,
+      "sheets": 48,
+      "motions": 10,
+      "cells": 960,
+      "png": 333778,
+      "json": 107366,
+      "rgba": 8996352
+    },
+    {
+      "manifest": "04-npcs/manifest.json",
+      "sha256": "c515220f6e9eb3fa396542009ac63f75570bb37d583862ef43784e56c76bb8d7",
+      "assets": 16,
+      "sheets": 37,
+      "motions": 21,
+      "cells": 896,
+      "png": 255854,
+      "json": 253126,
+      "rgba": 2741760
+    },
+    {
+      "manifest": "05-bosses/manifest.json",
+      "sha256": "6798b6dfb02a18f8788a130ffc84ac10703368eb3729e5947235d99825fad72e",
+      "assets": 3,
+      "sheets": 30,
+      "motions": 26,
+      "cells": 1368,
+      "png": 1556884,
+      "json": 274006,
+      "rgba": 22990464
+    },
+    {
+      "manifest": "06-outdoor/manifest.json",
+      "sha256": "9501a66356146ca9bc957748bdc784809cab0d327a0c1016fabeb301423fca69",
+      "assets": 10,
+      "sheets": 15,
+      "motions": 2,
+      "cells": 296,
+      "png": 149715,
+      "json": 30624,
+      "rgba": 5179520
+    },
+    {
+      "manifest": "07-guildhall/manifest.json",
+      "sha256": "eb4df0c6edf69dca68b35340081487862ec646e47e91a9f0d9f32099937a15c4",
+      "assets": 9,
+      "sheets": 13,
+      "motions": 0,
+      "cells": 104,
+      "png": 45585,
+      "json": 25115,
+      "rgba": 888960
+    }
+  ],
+  "totals": {
+    "assets": 72,
+    "sheets": 203,
+    "motions": 104,
+    "cells": 5968,
+    "png": 3693589,
+    "json": 1332631,
+    "rgba": 65157888
+  }
+}

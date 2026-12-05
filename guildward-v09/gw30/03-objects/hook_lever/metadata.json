@@ -1,0 +1,128 @@
+{
+  "object": "hook_lever",
+  "state": "idle",
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      13,
+      25
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [
+      12.0,
+      9.0,
+      20.0
+    ],
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "lever",
+    "operation": "Rico's hook from a cardinal line; +Y is the authored viewing front"
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "walk_blocking": true,
+    "points_xyz": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "pivot": [
+        0,
+        0,
+        7
+      ],
+      "handle": [
+        4.4741,
+        0,
+        17.049
+      ]
+    }
+  },
+  "rotation": {
+    "pivot_xyz": [
+      0,
+      0,
+      7
+    ],
+    "axis_xyz": [
+      0,
+      1,
+      0
+    ],
+    "parts": [
+      "arm"
+    ]
+  },
+  "neutral": {
+    "cell": [
+      26,
+      32
+    ],
+    "anchor": [
+      13,
+      25
+    ],
+    "angles_deg": [
+      24
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -6.0,
+          -4.5,
+          0.0
+        ],
+        [
+          6.5,
+          4.5,
+          19.0
+        ]
+      ]
+    ],
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "rgba_sha256": "dfb5b58e0b37c6d69c780bbac3f792a0f478a80ed7ba97f7c2982061d77b832a"
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "hook_lever",
+  "clip": "idle",
+  "bake_scale": 1,
+  "source_z_to_model": 1
+}

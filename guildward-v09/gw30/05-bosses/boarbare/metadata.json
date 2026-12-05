@@ -1,0 +1,122 @@
+{
+  "neutral": {
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "points_xyz_by_frame": [
+      {
+        "fore_L_sole": [
+          5.45,
+          7.55,
+          0.0
+        ],
+        "fore_R_sole": [
+          -5.45,
+          6.45,
+          0.0
+        ],
+        "hind_L_sole": [
+          4.8,
+          -9.02,
+          0.0
+        ],
+        "hind_R_sole": [
+          -4.8,
+          -8.18,
+          0.0
+        ],
+        "nose": [
+          0.0,
+          20.1,
+          11.65
+        ],
+        "shoulder": [
+          0.0,
+          4.0,
+          21.0
+        ],
+        "tusk_L": [
+          7.82,
+          17.25,
+          17.85
+        ],
+        "tusk_R": [
+          -7.82,
+          17.25,
+          17.85
+        ]
+      }
+    ],
+    "ground_parts_by_frame": [
+      [
+        "fore_R",
+        "fore_L",
+        "hind_R",
+        "hind_L"
+      ]
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -9.0,
+          -17.5,
+          0.0
+        ],
+        [
+          9.0,
+          20.5,
+          24.0
+        ]
+      ]
+    ],
+    "cell": [
+      70,
+      45
+    ],
+    "anchor": [
+      35,
+      34
+    ],
+    "rgba_sha256": "8ff1f4411e2366ec8e9dbf99531866d42bc7b9d3dc812ea5fa27b1445957a114"
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "origin": "ground below body"
+  },
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      35,
+      34
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "boarbare",
+  "clip": "idle",
+  "bake_scale": 1,
+  "source_z_to_model": 1
+}

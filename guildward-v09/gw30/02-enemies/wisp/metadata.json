@@ -1,0 +1,102 @@
+{
+  "neutral": {
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "points_xyz_by_frame": [
+      {
+        "center": [
+          0.0,
+          0.0,
+          19.25
+        ],
+        "tail_tip": [
+          3.75,
+          -6.05,
+          5.25
+        ],
+        "crest_tip": [
+          4.45,
+          -2.65,
+          32.0
+        ],
+        "outlet": [
+          0.0,
+          4.96,
+          18.75
+        ]
+      }
+    ],
+    "ground_parts_by_frame": [
+      []
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -5.5,
+          -6.5,
+          4.5
+        ],
+        [
+          6.5,
+          5.0,
+          32.5
+        ]
+      ]
+    ],
+    "cell": [
+      30,
+      42
+    ],
+    "anchor": [
+      15,
+      39
+    ],
+    "rgba_sha256": "f45768e3a9ab3b132d074540ff1e7cc8181b3936d163739ac7944fb52705afa1"
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "origin": "ground below body"
+  },
+  "altitude": {
+    "body_center_z": 19.25,
+    "included_in_pixels": true,
+    "anchor": "floor directly below neutral core"
+  },
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      15,
+      39
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "wisp",
+  "clip": "idle",
+  "bake_scale": 1,
+  "source_z_to_model": 1
+}

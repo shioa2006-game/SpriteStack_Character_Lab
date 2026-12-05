@@ -1,0 +1,112 @@
+{
+  "object": "treasure_chest",
+  "state": "idle",
+  "geometry": {
+    "rest_dimensions_xyz": [
+      17,
+      11.5,
+      11
+    ],
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "cavity_floor_z": 3.5,
+    "body_half_width": 8,
+    "body_height": 10.716517624676404
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "points_xyz": {}
+  },
+  "rotation": {
+    "parts": [
+      "lid"
+    ],
+    "pivot_xyz": [
+      0,
+      -5,
+      6
+    ],
+    "axis_xyz": [
+      1,
+      0,
+      0
+    ]
+  },
+  "neutral": {
+    "directions": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "layout": "1 row, 8 columns",
+    "angles_deg": [
+      0
+    ],
+    "bounds_xyz_by_frame": [
+      [
+        [
+          -8.5,
+          -6.0,
+          0.0
+        ],
+        [
+          8.5,
+          5.5,
+          11.0
+        ]
+      ]
+    ],
+    "cell": [
+      34,
+      32
+    ],
+    "anchor": [
+      17,
+      23
+    ],
+    "rgba_sha256": "009b2931354544d478675e2bfc4d8b3d65800089a464b8685089662974a47e1b"
+  },
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      17,
+      23
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "treasure_chest",
+  "clip": "idle",
+  "bake_scale": 1,
+  "source_z_to_model": 1.3997084244475304
+}

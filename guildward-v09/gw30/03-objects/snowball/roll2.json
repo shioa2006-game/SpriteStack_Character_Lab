@@ -1,0 +1,255 @@
+{
+  "object": "snowball",
+  "state": "roll2",
+  "camera": {
+    "pitch_deg": 30,
+    "pixels_per_unit": 1.616244071283537,
+    "base_pivot": [
+      15,
+      20
+    ]
+  },
+  "camera_yaw_deg": {
+    "S": 0,
+    "SW": -45,
+    "W": -90,
+    "NW": -135,
+    "N": -180,
+    "NE": -225,
+    "E": -270,
+    "SE": -315
+  },
+  "geometry": {
+    "rest_dimensions_xyz": [
+      19.0,
+      19.0,
+      19.0
+    ],
+    "anchor_model_xyz": [
+      0,
+      0,
+      0
+    ],
+    "front_xyz": [
+      0,
+      1,
+      0
+    ],
+    "floor_z": 0,
+    "tile_pitch_model": 14,
+    "game_kind": "snowball (design)"
+  },
+  "placement": {
+    "occupied_tiles": [
+      [
+        0,
+        0
+      ]
+    ],
+    "walk_blocking": true,
+    "points_xyz": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "spray": [
+        0,
+        -3,
+        1
+      ],
+      "center": [
+        0,
+        0,
+        7.5
+      ]
+    },
+    "radius_model": 7.5,
+    "travel_xyz": [
+      0,
+      1,
+      0
+    ]
+  },
+  "rotation": {
+    "pivot_xyz": [
+      0,
+      0,
+      9.5
+    ],
+    "axis_xyz": [
+      -1,
+      0,
+      0
+    ],
+    "parts": [
+      "core",
+      "core_mound",
+      "middle",
+      "middle_mound",
+      "outer",
+      "outer_mound"
+    ]
+  },
+  "module": {
+    "parts": [
+      "core",
+      "core_mound",
+      "middle",
+      "middle_mound"
+    ],
+    "offset_xyz": [
+      0,
+      0,
+      -2
+    ]
+  },
+  "animations": {
+    "roll2": {
+      "cell": [
+        30,
+        25
+      ],
+      "anchor": [
+        15,
+        20
+      ],
+      "angles_deg": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "bounds_xyz_by_frame": [
+        [
+          [
+            -7.5,
+            -7.5,
+            0.0
+          ],
+          [
+            7.5,
+            7.5,
+            15.0
+          ]
+        ],
+        [
+          [
+            -7.5,
+            -7.5,
+            0.0
+          ],
+          [
+            7.5,
+            7.5,
+            15.0
+          ]
+        ],
+        [
+          [
+            -7.5,
+            -7.5,
+            0.0
+          ],
+          [
+            7.5,
+            7.5,
+            15.0
+          ]
+        ],
+        [
+          [
+            -7.5,
+            -7.5,
+            0.0
+          ],
+          [
+            7.5,
+            7.5,
+            15.0
+          ]
+        ],
+        [
+          [
+            -7.5,
+            -7.5,
+            0.0
+          ],
+          [
+            7.5,
+            7.5,
+            15.0
+          ]
+        ],
+        [
+          [
+            -7.5,
+            -7.5,
+            0.0
+          ],
+          [
+            7.5,
+            7.5,
+            15.0
+          ]
+        ],
+        [
+          [
+            -7.5,
+            -7.5,
+            0.0
+          ],
+          [
+            7.5,
+            7.5,
+            15.0
+          ]
+        ],
+        [
+          [
+            -7.5,
+            -7.5,
+            0.0
+          ],
+          [
+            7.5,
+            7.5,
+            15.0
+          ]
+        ]
+      ],
+      "rows": [
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "columns": 8,
+      "durations_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "loop": true,
+      "rgba_sha256": "01d8cb57b2deb9ec22d22bc5ee0f769fa59e18b5f9c81907111cfb4752bfcd13"
+    }
+  },
+  "spec": "gw-render/1.0",
+  "asset_id": "snowball",
+  "clip": "roll2",
+  "bake_scale": 1,
+  "source_z_to_model": 1
+}

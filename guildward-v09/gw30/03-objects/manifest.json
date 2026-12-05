@@ -1,0 +1,554 @@
+{
+  "spec": "gw-render/1.0",
+  "batch": 3,
+  "source_commit": "cf0dad6c2e709d76fcf1e9c161233468c9516c72",
+  "exporter_commit": "9397f9399cf611284dd73fe2860d4996dc54cb89",
+  "exporter_version": "1.0.0",
+  "order_commit": "9aa28bfbe85e1eb8c3e3181b9178b8e95f4576c2",
+  "game_commit": "a8ee1d7a8ebaa4669df0f4e13484cc65d4cdb0a4",
+  "runtime_scale": 1,
+  "recipe": "REPRODUCE.md",
+  "projection": {
+    "id": "gw30",
+    "pitch_deg": 30,
+    "tile_model": 14,
+    "step_model": 8,
+    "diagonal_tile_px": [
+      32,
+      16
+    ],
+    "step_px": 8
+  },
+  "dependencies": {
+    "python": "3.12.1",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "assets": {
+    "wooden_crate": {
+      "game_ids": [
+        "crate"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/wooden_crate/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "wooden_crate/idle.png",
+          "wooden_crate/metadata.json"
+        ]
+      },
+      "atlas": "guildward-lab/gw30/manifest.json"
+    },
+    "stone_block": {
+      "game_ids": [
+        "block"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/stone_block/build_model.py",
+      "work": {
+        "D": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "stone_block/idle.png",
+          "stone_block/metadata.json"
+        ]
+      }
+    },
+    "cracked_rock": {
+      "game_ids": [
+        "crack"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/cracked_rock/build_model.py",
+      "work": {
+        "D": [
+          "idle",
+          "high"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "cracked_rock/idle.png",
+          "cracked_rock/metadata.json"
+        ],
+        "high": [
+          "cracked_rock/high.png",
+          "cracked_rock/high.json"
+        ]
+      }
+    },
+    "rock_rubble": {
+      "game_ids": [
+        "rubble"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/rock_rubble/build_model.py",
+      "work": {
+        "D": [
+          "idle",
+          "high"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "rock_rubble/idle.png",
+          "rock_rubble/metadata.json"
+        ],
+        "high": [
+          "rock_rubble/high.png",
+          "rock_rubble/high.json"
+        ]
+      }
+    },
+    "boulder": {
+      "game_ids": [
+        "boulder"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1.3997084244475304,
+      "source": "objects/boulder/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "roll"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "boulder/idle.png",
+          "boulder/metadata.json"
+        ],
+        "roll": [
+          "boulder/roll.png",
+          "boulder/roll.json"
+        ]
+      }
+    },
+    "stone_pillar": {
+      "game_ids": [
+        "pillar",
+        "beam"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 0.5714285714285714,
+      "source": "objects/stone_pillar/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "topple",
+          "fallen",
+          "beam"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "stone_pillar/idle.png",
+          "stone_pillar/metadata.json"
+        ],
+        "topple": [
+          "stone_pillar/topple.png",
+          "stone_pillar/topple.json"
+        ],
+        "fallen": [
+          "stone_pillar/fallen.png",
+          "stone_pillar/fallen.json"
+        ],
+        "beam": [
+          "stone_pillar/beam.png",
+          "stone_pillar/beam.json"
+        ]
+      },
+      "atlas": "guildward-lab/gw30/manifest.json"
+    },
+    "treasure_chest": {
+      "game_ids": [
+        "chest"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1.3997084244475304,
+      "source": "objects/treasure_chest/build_model.py",
+      "work": {
+        "B": [
+          "idle",
+          "opening",
+          "open"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "treasure_chest/idle.png",
+          "treasure_chest/metadata.json"
+        ],
+        "opening": [
+          "treasure_chest/opening.png",
+          "treasure_chest/opening.json"
+        ],
+        "open": [
+          "treasure_chest/open.png",
+          "treasure_chest/open.json"
+        ]
+      }
+    },
+    "iron_ring": {
+      "game_ids": [
+        "anchor"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/iron_ring/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ],
+        "C": [
+          "freestanding"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "iron_ring/idle.png",
+          "iron_ring/metadata.json"
+        ],
+        "freestanding": [
+          "iron_ring/freestanding.png",
+          "iron_ring/freestanding.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    "archery_target": {
+      "game_ids": [
+        "target"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/archery_target/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "hit"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "archery_target/idle.png",
+          "archery_target/metadata.json"
+        ],
+        "hit": [
+          "archery_target/hit.png",
+          "archery_target/hit.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    "ruin_gate": {
+      "game_ids": [
+        "door"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/ruin_gate/build_model.py",
+      "work": {
+        "C": [
+          "idle",
+          "lifting",
+          "open",
+          "idle3",
+          "lifting3",
+          "open3"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "ruin_gate/idle.png",
+          "ruin_gate/metadata.json"
+        ],
+        "lifting": [
+          "ruin_gate/lifting.png",
+          "ruin_gate/lifting.json"
+        ],
+        "open": [
+          "ruin_gate/open.png",
+          "ruin_gate/open.json"
+        ],
+        "idle3": [
+          "ruin_gate/idle3.png",
+          "ruin_gate/idle3.json"
+        ],
+        "lifting3": [
+          "ruin_gate/lifting3.png",
+          "ruin_gate/lifting3.json"
+        ],
+        "open3": [
+          "ruin_gate/open3.png",
+          "ruin_gate/open3.json"
+        ]
+      }
+    },
+    "drawbridge": {
+      "game_ids": [
+        "bridge"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/drawbridge/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "lowered"
+        ],
+        "C": [
+          "lowering"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "drawbridge/idle.png",
+          "drawbridge/metadata.json"
+        ],
+        "lowered": [
+          "drawbridge/lowered.png",
+          "drawbridge/lowered.json"
+        ],
+        "lowering": [
+          "drawbridge/lowering.png",
+          "drawbridge/lowering.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    "hook_lever": {
+      "game_ids": [
+        "lever"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/hook_lever/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "pulled"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "hook_lever/idle.png",
+          "hook_lever/metadata.json"
+        ],
+        "pulled": [
+          "hook_lever/pulled.png",
+          "hook_lever/pulled.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    "frost_crystal": {
+      "game_ids": [
+        "crystal"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/frost_crystal/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "lit"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "frost_crystal/idle.png",
+          "frost_crystal/metadata.json"
+        ],
+        "lit": [
+          "frost_crystal/lit.png",
+          "frost_crystal/lit.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    "stone_statue": {
+      "game_ids": [
+        "statue"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/stone_statue/build_model.py",
+      "work": {
+        "A": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "stone_statue/idle.png",
+          "stone_statue/metadata.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    "sleeping_windstone": {
+      "game_ids": [
+        "statue.windstone"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/sleeping_windstone/build_model.py",
+      "work": {
+        "D": [
+          "idle"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "sleeping_windstone/idle.png",
+          "sleeping_windstone/metadata.json"
+        ]
+      }
+    },
+    "wind_chime": {
+      "game_ids": [
+        "chime"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/wind_chime/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "ringing",
+          "rung"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "wind_chime/idle.png",
+          "wind_chime/metadata.json"
+        ],
+        "ringing": [
+          "wind_chime/ringing.png",
+          "wind_chime/ringing.json"
+        ],
+        "rung": [
+          "wind_chime/rung.png",
+          "wind_chime/rung.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    "hanging_icicle": {
+      "game_ids": [
+        "icicle"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/hanging_icicle/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "falling"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "hanging_icicle/idle.png",
+          "hanging_icicle/metadata.json"
+        ],
+        "falling": [
+          "hanging_icicle/falling.png",
+          "hanging_icicle/falling.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    "ice_pillar": {
+      "game_ids": [
+        "icepillar",
+        "iceblock"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/ice_pillar/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "broken"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "ice_pillar/idle.png",
+          "ice_pillar/metadata.json"
+        ],
+        "broken": [
+          "ice_pillar/broken.png",
+          "ice_pillar/broken.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    "snowball": {
+      "game_ids": [
+        "snowball",
+        "rubble.snow"
+      ],
+      "bake_scale": 1,
+      "source_z_to_model": 1,
+      "source": "objects/snowball/build_model.py",
+      "work": {
+        "A": [
+          "idle",
+          "roll1",
+          "size2",
+          "roll2",
+          "size3",
+          "roll3",
+          "mound"
+        ]
+      },
+      "sheets": {
+        "idle": [
+          "snowball/idle.png",
+          "snowball/metadata.json"
+        ],
+        "roll1": [
+          "snowball/roll1.png",
+          "snowball/roll1.json"
+        ],
+        "size2": [
+          "snowball/size2.png",
+          "snowball/size2.json"
+        ],
+        "roll2": [
+          "snowball/roll2.png",
+          "snowball/roll2.json"
+        ],
+        "size3": [
+          "snowball/size3.png",
+          "snowball/size3.json"
+        ],
+        "roll3": [
+          "snowball/roll3.png",
+          "snowball/roll3.json"
+        ],
+        "mound": [
+          "snowball/mound.png",
+          "snowball/mound.json"
+        ]
+      },
+      "atlas": "docs/studies/chapter2/game.json"
+    }
+  }
+}
