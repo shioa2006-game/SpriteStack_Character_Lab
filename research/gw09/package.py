@@ -2,11 +2,10 @@
 import argparse
 import json
 from pathlib import Path
-import shutil
 import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
-from exporters.guildward.__main__ import write
+from exporters.guildward.__main__ import revision, write
 from exporters.guildward.profile import ROOT
 from exporters.guildward.v1.order import ASSETS, BATCHES, ORDER, clips
 from exporters.guildward.v1.objects import layout
@@ -59,7 +58,7 @@ def preview(root):
     data=dict(batches=[f"第{i}便 {n}" for i,n in enumerate(ORDER["batches"],1)],assets=items,groups=groups)
     note(root/"preview-data.js","window.GuildwardPreview="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     for filename in ("preview.js","preview.html"):
-        shutil.copyfile(HERE/filename,root/filename)
+        note(root/filename,(HERE/filename).read_text(encoding="utf8"))
 
 
 def batch_report(folder,rows):
@@ -71,10 +70,10 @@ def batch_report(folder,rows):
         lines.append("| "+" | ".join(map(str,[n,*[r[k] for k in SIZES],r["min_margin_px"],r["max_projection_error_px"]]))+" |")
     heads=[(n,r) for n,r in rows.items() if "head_z" in r]
     if heads:
-        lines+=["","| ID | 頭頂Z | 胴半幅 | 胴高 | 影半径XY | HP高さ | 歩幅/コマ | 支持足の最大滑り |",
-                "|---|---:|---:|---:|---|---:|---:|---:|"]
+        lines+=["","| ID | 頭頂Z | 胴半幅 | 胴高 | 影半径XY | HP高さ | 被弾FX高さ | 歩幅/コマ | 支持足の最大滑り |",
+                "|---|---:|---:|---:|---|---:|---:|---:|---:|"]
         for n,r in heads:
-            lines.append(f'| {n} | {r["head_z"]:g} | {r["body_half_width"]:g} | {r["body_height"]:g} | {r["shadow_radii_xy"]} | {r["hp_xyz"][2]:g} | {r.get("stride","—")} | {r.get("stance_drift_model","—")} |')
+            lines.append(f'| {n} | {r["head_z"]:g} | {r["body_half_width"]:g} | {r["body_height"]:g} | {r["shadow_radii_xy"]} | {r["hp_xyz"][2]:g} | {r["hit_fx_xyz"][2]:g} | {r.get("stride","—")} | {r.get("stance_drift_model","—")} |')
     events=[(n,e) for n,r in rows.items() for e in r["events"]]
     if events:
         lines+=["","| ID | イベント | コマ (0始まり) | 発動ms | 引継ぎms |","|---|---|---:|---:|---:|"]
@@ -94,7 +93,9 @@ def package(root,other,game,archive):
         rows=report[BATCHES[ASSETS[name]["batch"]-1]]
         rows[name].setdefault("action_point_measurements",{})[key]=result
     write(root/"acceptance.json",report)
-    index=dict(spec=ORDER["spec"],projection="gw30",batches=[])
+    package_inputs=("package.py","verify.py","attack_points.py","preview.html","preview.js","HANDOFF.md","REVIEW.md")
+    packager=revision(["research/gw09/"+name for name in package_inputs])
+    index=dict(spec=ORDER["spec"],projection="gw30",packager_commit=packager,batches=[])
     table=[]
     for folder,rows in report.items():
         base=root/folder
@@ -139,8 +140,10 @@ PNGは {t["png"]:,} bytes、シートJSONは {t["json"]:,} bytes、非圧縮RGBA
 
 [確認用プレビュー](preview.html) は直開きとHTTPに対応する。各便manifestがシートへの正本、[統合インデックス](index.json)がその一覧。[取り込み手順](HANDOFF.md)に本編で検収する項目を記した。
 """
+    report_text+=f'\n検収・文書・ZIPの再構築には梱包版 `{packager}` を使用する。[美術・回帰検収の記録](REVIEW.md) を同梱した。\n'
     note(root/"VALIDATION.md",report_text)
-    shutil.copyfile(HERE/"HANDOFF.md",root/"HANDOFF.md")
+    for filename in ("HANDOFF.md","REVIEW.md"):
+        note(root/filename,(HERE/filename).read_text(encoding="utf8"))
     seal(root)
     if archive:
         archive=archive.resolve()

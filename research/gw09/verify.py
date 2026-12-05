@@ -207,7 +207,7 @@ def asset_checks(root, row, entry, game, other):
         if name in HEAD:
             check(np.isclose(head,HEAD[name]*s),name+" specified height")
         log.update(head_z=head,body_half_width=geometry["body_half_width"],body_height=geometry["body_height"],
-                   shadow_radii_xy=geometry["shadow_radii_xy"],hp_xyz=geometry["hp_xyz"])
+                   shadow_radii_xy=geometry["shadow_radii_xy"],hp_xyz=geometry["hp_xyz"],hit_fx_xyz=geometry["hit_fx_xyz"])
     for mode,start,end in [("topple","idle","fallen"),("opening","idle","open"),("lowering","idle","lowered"),
                            ("lifting","idle","open"),("lifting3","idle3","open3"),("roll","idle",None)]:
         if mode in sheets:

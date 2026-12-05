@@ -13,3 +13,14 @@ ZIPを展開し、guildward-v09/gw30/preview.html を開く。HTTPでも同じ�
 全14依頼と広間で、85%歩幅の世界移動と経路終端、弓の隣接・斜め射撃、コウモリの落下、梁の短縮、ボスの張り出し、密集時の遮蔽・候補選択を確認する。取得順17品・ランク7星・担当灯を実際のゲーム画素で確認する。HP、AI、ダメージ確定、選択判定、Undo・再開、端末別の速度とメモリは本編担当。人間評価①～⑤はRendering Labの結果として引き継ぐ。
 
 現時点で確定した追加発注はない。実戦で特定の交差が再現した際は、そのマップ・角度・姿勢を添えて当該部材の前景マスクだけを候補とする。
+
+## 全便を再生成する
+
+各便のREPRODUCE.mdにあるSpriteStackの版と依存ライブラリを使う。次のコマンドはリポジトリ直下で実行する。納品一式を展開した場所に合わせて比較先を指定する。
+
+```powershell
+.\.venv\Scripts\python.exe -m exporters.guildward.v1 --out .phase1/gw09-new
+.\.venv\Scripts\python.exe -m research.gw09.verify guildward-v09/gw30 --compare .phase1/gw09-new --game ../GUILDWARD --hashes
+```
+
+門の担当灯は、4灯配置に `lamp4_1` ～ `lamp4_4`、6灯配置に `lamp6_1` ～ `lamp6_6` を使う。3段版は無灯。制作時の原寸観察と既存基準の警告は同梱の [REVIEW.md](REVIEW.md) を参照。
