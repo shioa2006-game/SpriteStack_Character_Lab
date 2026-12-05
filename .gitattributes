@@ -6,3 +6,4 @@
 /guildward-lab/gw30/*.md text eol=lf
 /guildward-lab/gw30/**/*.html text eol=lf
 /guildward-lab/gw30/SHA256SUMS text eol=lf
+/guildward-v09/** -text

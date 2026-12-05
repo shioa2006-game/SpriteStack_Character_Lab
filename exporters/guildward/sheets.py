@@ -12,7 +12,7 @@ from spritestack.render import Renderer, normals
 from .profile import DIRECTIONS, GRID_Z, camera, project
 
 
-def render(model, volume, parts, grid, tracked, markers, fine=None):
+def render(model, volume, parts, grid, tracked, markers, fine=None, *, shade_frame=None):
     # Bound every ray and pixel using the occupied source volume, including overhanging equipment.
     indices = np.argwhere(volume)[:, ::-1]
     limits = np.stack((indices.min(0), indices.max(0) + 1), axis=1)
@@ -32,7 +32,9 @@ def render(model, volume, parts, grid, tracked, markers, fine=None):
         eye = np.array([-np.sin(theta)*np.cos(pitch), np.cos(theta)*np.cos(pitch), np.sin(pitch)])
         depth = (corners * [1, 1, GRID_Z]) @ eye
         rays = (np.ceil(depth.max()) + .5, np.floor(depth.min()) - .5, -.18)
-        frame, _, owners = renderer.render(volume, parts, scaled, yaw, size, rays, surface, fine)
+        frame, materials, owners = renderer.render(volume, parts, scaled, yaw, size, rays, surface, fine)
+        if shade_frame is not None:
+            frame = shade_frame(frame, materials, owners)
         require_margin(frame, direction)
         box = frame.getbbox()
         frames.append((frame.crop(box), (low + box[:2]).tolist()))

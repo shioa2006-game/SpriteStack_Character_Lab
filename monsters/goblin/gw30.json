@@ -1,0 +1,12 @@
+{
+  "events": [
+    {
+      "name": "strike",
+      "marker": "club_contact",
+      "guide": "club_end",
+      "part": "club",
+      "frame": 4,
+      "direction_source": "marker_travel"
+    }
+  ]
+}

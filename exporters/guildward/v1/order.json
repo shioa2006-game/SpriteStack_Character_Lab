@@ -1,0 +1,1452 @@
+{
+  "spec": "gw-render/1.0",
+  "projection": "gw30",
+  "game_commit": "a8ee1d7a8ebaa4669df0f4e13484cc65d4cdb0a4",
+  "spritestack_commit": "aa5ba4294e48360092df8afe242fb8ef4e313beb",
+  "directions": ["S", "SW", "W", "NW", "N", "NE", "E", "SE"],
+  "runtime_scale": 1,
+  "bake_scale_default": 1,
+  "bake_scale_by_size": {"hero85": 0.85, "npc85": 0.85},
+  "source_z_to_model_default": 1,
+  "source_z_to_model_by_asset": {
+    "stone_pillar": 0.5714285714285714,
+    "boulder": 1.3997084244475304,
+    "treasure_chest": 1.3997084244475304
+  },
+  "batches": ["冒険者", "通常敵", "物体・仕掛け", "NPC・護衛", "ボス", "建物・屋外", "広間"],
+  "sizes": {
+    "hero85": "冒険者の足元相対XYZ・装備・歩幅・作用点を0.85倍して撮影。",
+    "npc85": "人型の既存身長比を保つ0.85試校。広間・護衛で検収。",
+    "actor100": "通常敵の現行モデル1倍。",
+    "boss100": "各ボスの固有原型1倍を起点に張出し・入力を実地検収。",
+    "support": "踏面・支持はsim。8単位/段。支持のない状態も各行に指定。",
+    "original": "大岩・宝箱の原型XYZ等方撮影。",
+    "scenery": "1マスの根元を基準に元の造形／用途別の張出しを許す。",
+    "fixture": "取付点・作用点をゲーム配置に合わせる。",
+    "obstacle": "実データの障害高・外観差を合わせる。",
+    "furniture": "実配置と操作面に合わせる。展示用の天板と歩行用の支持を区別。"
+  },
+  "assets": [
+    {
+      "batch": 1,
+      "asset_id": "rico",
+      "game_ids": ["riko"],
+      "usage": "全依頼・広間。射る／縄／引き鉤",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "hero85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "arrow_release f5 360ms、handoff 400ms、590ms終端。鉤縄は腰の鉤・握りの取付点とゲームの縄線を使い、矢の焼き込みは射撃に限定。",
+      "acceptance": "左手の弓と右手の弦。隣接／斜めで逆走弾0。",
+      "source": "characters/rico/build_model.py",
+      "study": "research/adventurers/README.md"
+    },
+    {
+      "batch": 1,
+      "asset_id": "gard",
+      "game_ids": ["gard"],
+      "usage": "初期編成・広間 p_gard",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "hero85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "hammer_impact f5 540ms、960ms終端。押し・転動・転倒の開始を打点に合わせる。",
+      "acceptance": "左盾・右槌。敵、箱、岩、柱で同じ重打撃。",
+      "source": "characters/gard/build_model.py",
+      "study": "research/adventurers/README.md"
+    },
+    {
+      "batch": 1,
+      "asset_id": "sena",
+      "game_ids": ["sena"],
+      "usage": "初期編成・広間 p_sena/p_sena2（m11前後）",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "hero85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "ice_release f5 580ms、crystal_tip。杖先の焼き込み発光と対象側の氷を分担。",
+      "acceptance": "水・床・滝・結晶・敵で作用先はsim、杖を下ろして待機。",
+      "source": "characters/sena/build_model.py",
+      "study": "research/adventurers/README.md"
+    },
+    {
+      "batch": 1,
+      "asset_id": "tobi",
+      "game_ids": ["tobi"],
+      "usage": "m3 tb（負傷ゲスト）、加入後の編成・広間 p_tobi",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "hero85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "bomb_release f5 470ms、handoff 530ms、920ms終端。設置は待機と地面の玉で表示。",
+      "acceptance": "離手と引継ぎの異なる点、f8の次弾、負傷中の固定位置を照合。",
+      "source": "characters/tobi/build_model.py",
+      "study": "research/adventurers/tobi/README.md"
+    },
+    {
+      "batch": 1,
+      "asset_id": "nagi",
+      "game_ids": ["nagi"],
+      "usage": "m8 出会い前→ゲスト、加入後の編成・広間 p_nagi",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "hero85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "waft f5 500ms、fan_face。風の開始と運搬／風鳴り石を同一時計へ。",
+      "acceptance": "左手の扇、味方・敵・軽量物・石の作動。距離はsimの結果。",
+      "source": "characters/nagi/build_model.py",
+      "study": "research/adventurers/nagi/README.md"
+    },
+    {
+      "batch": 2,
+      "asset_id": "goblin",
+      "game_ids": ["goblin"],
+      "usage": "m1・m2・m5・m6",
+      "work": {
+        "B": ["idle", "breathe", "walk"],
+        "C": ["attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "strike f4 265ms、得物の打点を測る",
+      "acceptance": "小鬼の武器と対象の被弾が同期。",
+      "source": "monsters/goblin/build_model.py",
+      "study": "research/guildward_monsters/README.md"
+    },
+    {
+      "batch": 2,
+      "asset_id": "raider",
+      "game_ids": ["raider"],
+      "usage": "m5",
+      "work": {
+        "B": ["idle", "breathe", "walk"],
+        "C": ["attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "strike f4 265ms、得物の打点を測る",
+      "acceptance": "米倉の俵減少と近接ダメージを区別。",
+      "source": "monsters/raider/build_model.py",
+      "study": "research/guildward_monsters/README.md"
+    },
+    {
+      "batch": 2,
+      "asset_id": "archer",
+      "game_ids": ["archer"],
+      "usage": "m2・m4・m5・m7・m10・m11・m13",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "arrow_release f5 465ms、arrow_tip、焼込0コマ。同時刻・同一点で矢を渡す。",
+      "acceptance": "射線、遠距離命中。骨の射手を雪小鬼と区別。",
+      "source": "monsters/archer/build_model.py",
+      "study": "research/guildward_monsters/README.md"
+    },
+    {
+      "batch": 2,
+      "asset_id": "bat",
+      "game_ids": ["bat"],
+      "usage": "m3・m6・m11",
+      "work": {
+        "B": ["idle", "breathe", "walk"],
+        "C": ["attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "bite f4 305ms、口先を測る",
+      "acceptance": "飛行の影は地表。凍結・落下時の高度を二重加算しない。",
+      "source": "monsters/bat/build_model.py",
+      "study": "research/quarry_monsters/README.md"
+    },
+    {
+      "batch": 2,
+      "asset_id": "slime",
+      "game_ids": ["slime"],
+      "usage": "m9",
+      "work": {
+        "B": ["idle", "breathe", "walk"],
+        "C": ["attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "ram f4 365ms、突き出す体表を測る",
+      "acceptance": "半透明の胴と実体。凍結でiceblockに移る。",
+      "source": "monsters/slime/build_model.py",
+      "study": "research/lake_monsters/README.md"
+    },
+    {
+      "batch": 2,
+      "asset_id": "wisp",
+      "game_ids": ["wisp"],
+      "usage": "m9",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "water_release f4 440ms、outlet、焼込0コマ",
+      "acceptance": "水上の発射点とゲーム側の水弾を接続。",
+      "source": "monsters/wisp/build_model.py",
+      "study": "research/lake_monsters/README.md"
+    },
+    {
+      "batch": 2,
+      "asset_id": "golem",
+      "game_ids": ["golem"],
+      "usage": "m3・m4",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "fist_impact f4 445ms、knuckle",
+      "acceptance": "大きな拳で隣マスの初期選択を奪わない。",
+      "source": "monsters/golem/build_model.py",
+      "study": "research/quarry_monsters/README.md"
+    },
+    {
+      "batch": 2,
+      "asset_id": "snowgob",
+      "game_ids": ["snowgob"],
+      "usage": "m7・m8・m10・m14",
+      "work": {
+        "B": ["idle", "breathe", "walk"],
+        "C": ["attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "strike f4 265ms、得物の打点を測る",
+      "acceptance": "近接攻撃。雪上、増援、lite個体のHPを確認。",
+      "source": "monsters/snowgob/build_model.py",
+      "study": "research/guildward_monsters/README.md"
+    },
+    {
+      "batch": 2,
+      "asset_id": "wolf",
+      "game_ids": ["wolf"],
+      "usage": "m8・m10・m12・m13・m14",
+      "work": {
+        "A": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "bite_impact f4 330ms、jaw_front、675ms終端（第1便）",
+      "acceptance": "4足の支持、段差、群れの噛み付き。",
+      "source": "monsters/wolf/build_model.py",
+      "study": "research/lake_monsters/README.md",
+      "atlas": "guildward-lab/gw30/manifest.json"
+    },
+    {
+      "batch": 2,
+      "asset_id": "icegolem",
+      "game_ids": ["icegolem"],
+      "usage": "m10・m11・m12・m13",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack"]
+      },
+      "motions": ["breathe", "walk", "attack"],
+      "size": "actor100",
+      "anchor": "根元／足裏・浮遊は地表参照",
+      "support": "1マス・支持なし",
+      "event": "fist_impact f4 445ms、knuckle",
+      "acceptance": "撃破した条件で氷塊が残る。iceBodyを凍結表示に置換しない。",
+      "source": "monsters/icegolem/build_model.py",
+      "study": "research/quarry_monsters/README.md"
+    },
+    {
+      "batch": 3,
+      "asset_id": "wooden_crate",
+      "game_ids": ["crate"],
+      "usage": "m1・m2・m3・m7・m8・m9・m10・m11・m12・m13・m14",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "support",
+      "anchor": "底面中央",
+      "support": "1・天板+1、積みピッチ8",
+      "event": "押し・沈下は経路",
+      "acceptance": "14×14×8、支持半幅6.5。2箱と2段地形の高さが一致。",
+      "source": "objects/wooden_crate/build_model.py",
+      "study": "research/objects01/README.md",
+      "atlas": "guildward-lab/gw30/manifest.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "stone_block",
+      "game_ids": ["block"],
+      "usage": "m4・m11",
+      "work": {
+        "D": ["idle"]
+      },
+      "motions": [],
+      "size": "support",
+      "anchor": "底面中央",
+      "support": "1・平坦な天板+1",
+      "event": "押引・水没はsim",
+      "acceptance": "石材の継ぎ目と平天板。木箱、装飾岩、転動大岩と識別。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 3,
+      "asset_id": "cracked_rock",
+      "game_ids": ["crack"],
+      "usage": "m3・m4・m7・m11・m12",
+      "work": {
+        "D": ["idle", "high"]
+      },
+      "motions": [],
+      "size": "obstacle",
+      "anchor": "底面中央",
+      "support": "1・h=2/3、踏面なし",
+      "event": "shatterで粉塵・消失",
+      "acceptance": "idle=2段、high=3段。封印の発光はonに応じゲーム合成。m12 ckA。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 3,
+      "asset_id": "rock_rubble",
+      "game_ids": ["rubble"],
+      "usage": "m3・m7・m12の破砕後",
+      "work": {
+        "D": ["idle", "high"]
+      },
+      "motions": [],
+      "size": "support",
+      "anchor": "底面中央",
+      "support": "1・rh=1/2",
+      "event": "shatter後にsimが生成",
+      "acceptance": "支持中心Z=8/16。rubble:falseでは生成なし。雪の山は別外観。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 3,
+      "asset_id": "boulder",
+      "game_ids": ["boulder"],
+      "usage": "m5・m6・m10・m12・m13",
+      "work": {
+        "B": ["idle", "roll"]
+      },
+      "motions": ["roll"],
+      "size": "original",
+      "anchor": "接地補正後の底面",
+      "support": "1障害・支持なし",
+      "event": "転動距離と半径8.5、接触／落下はsim",
+      "acceptance": "17×16.5×16。原型PNG104セルと照合、拾う胴高22。",
+      "source": "objects/boulder/build_model.py",
+      "study": "research/objects01/README.md",
+      "reference_art": "GUILDWARD/assets/spritestack/boulder-original/"
+    },
+    {
+      "batch": 3,
+      "asset_id": "stone_pillar",
+      "game_ids": ["pillar", "beam"],
+      "usage": "m6／転倒後",
+      "work": {
+        "A": ["idle", "topple", "fallen", "beam"]
+      },
+      "motions": ["topple"],
+      "size": "support",
+      "anchor": "底面と前縁(0,7,0)",
+      "support": "直立1障害3段、梁ごと1・支持+1",
+      "event": "押す打点→600ms、ev.beams",
+      "acceptance": "長さ42、直立24、踏面8。0～2本は衝突前の姿勢→粉塵と実梁、3本はfallenから各beam。",
+      "source": "objects/stone_pillar/build_model.py",
+      "study": "research/objects01/README.md",
+      "atlas": "guildward-lab/gw30/manifest.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "treasure_chest",
+      "game_ids": ["chest"],
+      "usage": "m1・m2・m3・m4・m7・m8・m9・m11・m12・m13",
+      "work": {
+        "B": ["idle", "opening", "open"]
+      },
+      "motions": ["opening"],
+      "size": "original",
+      "anchor": "底面中央、蓋軸(0,-5,6)",
+      "support": "1・通過・支持なし",
+      "event": "collect→opening→open",
+      "acceptance": "17×11.5×11。8コマ500msで104°、胴高15を固定。報酬1回。",
+      "source": "objects/treasure_chest/build_model.py",
+      "study": "research/objects01/README.md",
+      "reference_art": "GUILDWARD/assets/spritestack/chest-original/"
+    },
+    {
+      "batch": 3,
+      "asset_id": "iron_ring",
+      "game_ids": ["anchor"],
+      "usage": "m1・m2・m3・m7・m8・m11",
+      "work": {
+        "A": ["idle"],
+        "C": ["freestanding"]
+      },
+      "motions": [],
+      "size": "fixture",
+      "anchor": "設置原点・mount/hook/aperture",
+      "support": "1・通過",
+      "event": "鉤縄の終点hook",
+      "acceptance": "壁付は既存。背面に壁がない配置には台座付き、同じ接続点と作用範囲。 設置表で選び、m1の輪を含め鉤の接続点に誤差1px以内。",
+      "source": "objects/iron_ring/build_model.py",
+      "study": "research/chapter1/README.md",
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "archery_target",
+      "game_ids": ["target"],
+      "usage": "m2・m4・m11",
+      "work": {
+        "A": ["idle", "hit"]
+      },
+      "motions": [],
+      "size": "fixture",
+      "anchor": "取付座・盤中心",
+      "support": "1・通過",
+      "event": "命中でhit保持",
+      "acceptance": "使用後も奥の床を選択可能。中心と倒れた向きを照合。",
+      "source": "objects/archery_target/build_model.py",
+      "study": "research/chapter1/README.md",
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "ruin_gate",
+      "game_ids": ["door"],
+      "usage": "m2・m4・m11",
+      "work": {
+        "C": ["idle", "lifting", "open", "idle3", "lifting3", "open3"]
+      },
+      "motions": ["lifting", "lifting3"],
+      "size": "obstacle",
+      "anchor": "門脚・格子ガイド",
+      "support": "1・閉h=4/3、開は通過",
+      "event": "昇降終了はopen、灯はflags/runeBy",
+      "acceptance": "既存jambs/grilleを使い無灯の下地と灯接続点。4段は4/6灯、3段はm2無灯。担当色合成。",
+      "source": "objects/ruin_gate/build_model.py",
+      "study": "research/chapter1/README.md"
+    },
+    {
+      "batch": 3,
+      "asset_id": "drawbridge",
+      "game_ids": ["bridge"],
+      "usage": "m7・m8",
+      "work": {
+        "A": ["idle", "lowered"],
+        "C": ["lowering"]
+      },
+      "motions": ["lowering"],
+      "size": "support",
+      "anchor": "hinge、near_lip/far_lip",
+      "support": "downのcellsのみzに支持",
+      "event": "lowerで一回降ろす",
+      "acceptance": "既存軸(+X)、90°→0°の中割、板端は対岸の実床へ。m7/m8とも1区画。",
+      "source": "objects/drawbridge/build_model.py",
+      "study": "research/chapter1/README.md",
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "hook_lever",
+      "game_ids": ["lever"],
+      "usage": "m4・m7・m11",
+      "work": {
+        "A": ["idle", "pulled"]
+      },
+      "motions": [],
+      "size": "fixture",
+      "anchor": "底面・取っ手",
+      "support": "1障害、支持なし",
+      "event": "引き鉤が取っ手に着きpulled",
+      "acceptance": "m4の封印、m7の橋、m11の担当灯と一致。",
+      "source": "objects/hook_lever/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "frost_crystal",
+      "game_ids": ["crystal"],
+      "usage": "m4・m11",
+      "work": {
+        "A": ["idle", "lit"]
+      },
+      "motions": [],
+      "size": "fixture",
+      "anchor": "台座・結晶中心",
+      "support": "1障害2段",
+      "event": "凍結作用でlit",
+      "acceptance": "作動済みの結晶と床の候補を区別。",
+      "source": "objects/frost_crystal/build_model.py",
+      "study": "research/chapter1/README.md",
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "stone_statue",
+      "game_ids": ["statue"],
+      "usage": "m4",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "fixture",
+      "anchor": "台座中央",
+      "support": "1障害2段",
+      "event": "なし",
+      "acceptance": "m4の梟像をm14の風の石と区別。",
+      "source": "objects/stone_statue/build_model.py",
+      "study": "research/chapter1/README.md",
+      "atlas": "docs/studies/chapter1/game.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "sleeping_windstone",
+      "game_ids": ["statue.windstone"],
+      "usage": "m14",
+      "work": {
+        "D": ["idle"]
+      },
+      "motions": [],
+      "size": "fixture",
+      "anchor": "石の底面",
+      "support": "1障害2段",
+      "event": "衝突の粉雪はゲーム",
+      "acceptance": "m14 ws。眠る祠の石。作動するchimeとは異なるシルエット。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 3,
+      "asset_id": "wind_chime",
+      "game_ids": ["chime"],
+      "usage": "m8・m11・m14",
+      "work": {
+        "A": ["idle", "ringing", "rung"]
+      },
+      "motions": ["ringing"],
+      "size": "fixture",
+      "anchor": "底面・ring_fx",
+      "support": "1障害2段",
+      "event": "風でringing、rungに保持",
+      "acceptance": "m8風車、m11の灯、m14霜解除がsimと同期。",
+      "source": "objects/wind_chime/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "hanging_icicle",
+      "game_ids": ["icicle"],
+      "usage": "m7・m11・m13・m14",
+      "work": {
+        "A": ["idle", "falling"]
+      },
+      "motions": [],
+      "size": "fixture",
+      "anchor": "棚の取付点・先端・着地点",
+      "support": "直下の通行は地形に従う",
+      "event": "落下時に歯を世界補間",
+      "acceptance": "fallingは歯だけの静止部材。落下時は原点から移動し、着地後に水面・氷塊・消失をsimに合わせる。",
+      "source": "objects/hanging_icicle/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "ice_pillar",
+      "game_ids": ["icepillar", "iceblock"],
+      "usage": "m14／各依頼の氷塊生成",
+      "work": {
+        "A": ["idle", "broken"]
+      },
+      "motions": [],
+      "size": "support",
+      "anchor": "底面・破砕点",
+      "support": "直立1障害3段、brokenは1・支持+1",
+      "event": "破砕、氷塊の生成はsim",
+      "acceptance": "brokenの支持中心(0,0,8)・半幅4を検査。凍結生成、氷人形跡、つらら跡も同じ氷塊。衝突消失時は破片のみ。",
+      "source": "objects/ice_pillar/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 3,
+      "asset_id": "snowball",
+      "game_ids": ["snowball", "rubble.snow"],
+      "usage": "m9・m10・m12・m14／停止・衝突後の雪山",
+      "work": {
+        "A": ["idle", "roll1", "size2", "roll2", "size3", "roll3", "mound"]
+      },
+      "motions": ["roll1", "roll2", "roll3"],
+      "size": "support",
+      "anchor": "底面、転動中心・頂",
+      "support": "各サイズとも1障害、山だけ支持+1",
+      "event": "深雪で増大、移動距離で転動",
+      "acceptance": "半径5/7.5/9.5、終端の水・山・谷と1マス占有を照合。",
+      "source": "objects/snowball/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 4,
+      "asset_id": "mimoza",
+      "game_ids": ["mimoza"],
+      "usage": "受付・常駐",
+      "work": {
+        "B": ["idle", "breathe"]
+      },
+      "motions": ["breathe"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "花と顔が受付越しに読める",
+      "source": "characters/mimoza/build_model.py",
+      "study": "research/guildhall/staff/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "dora",
+      "game_ids": ["dora"],
+      "usage": "依頼報告・常駐",
+      "work": {
+        "B": ["idle", "breathe"]
+      },
+      "motions": ["breathe"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "帳面と机の選択",
+      "source": "characters/dora/build_model.py",
+      "study": "research/guildhall/staff/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "tonbo",
+      "game_ids": ["tonbo"],
+      "usage": "鍛冶・店・常駐",
+      "work": {
+        "B": ["idle", "breathe"]
+      },
+      "motions": ["breathe"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "手の槌と金床の位置",
+      "source": "characters/tonbo/build_model.py",
+      "study": "research/guildhall/staff/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "hans",
+      "game_ids": ["hans"],
+      "usage": "m1後・広間",
+      "work": {
+        "B": ["idle", "breathe"]
+      },
+      "motions": ["breathe"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "帽子と顔",
+      "source": "characters/hans/build_model.py",
+      "study": "research/guildhall/residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "kid",
+      "game_ids": ["kid"],
+      "usage": "m2後・広間",
+      "work": {
+        "B": ["idle", "breathe"]
+      },
+      "motions": ["breathe"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "ペックの身長差",
+      "source": "characters/kid/build_model.py",
+      "study": "research/guildhall/residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "miner",
+      "game_ids": ["miner"],
+      "usage": "m3 m1／広間 bolo（m3後）",
+      "work": {
+        "B": ["idle", "breathe", "walk"]
+      },
+      "motions": ["breathe", "walk"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "下段まで退避、ダンとIDを分離",
+      "source": "characters/miner/build_model.py",
+      "study": "research/guildhall/residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "dan",
+      "game_ids": ["miner"],
+      "usage": "m3 m2／広間 dan（m3後）",
+      "work": {
+        "B": ["idle", "breathe", "walk"]
+      },
+      "motions": ["breathe", "walk"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "同じkでも個体をダンに解決",
+      "source": "characters/dan/build_model.py",
+      "study": "research/guildhall/chapter2_residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "elder",
+      "game_ids": ["elder"],
+      "usage": "m5後・広間",
+      "work": {
+        "B": ["idle", "breathe"]
+      },
+      "motions": ["breathe"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "杖と衣の輪郭",
+      "source": "characters/elder/build_model.py",
+      "study": "research/guildhall/residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "turu",
+      "game_ids": ["turu"],
+      "usage": "m7後・広間",
+      "work": {
+        "B": ["idle", "breathe"]
+      },
+      "motions": ["breathe"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "手ぬぐいを残す",
+      "source": "characters/turu/build_model.py",
+      "study": "research/guildhall/residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "hiba",
+      "game_ids": ["hiba"],
+      "usage": "m8後・広間",
+      "work": {
+        "B": ["idle", "breathe"]
+      },
+      "motions": ["breathe"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "里長の杖と輪郭",
+      "source": "characters/hiba/build_model.py",
+      "study": "research/guildhall/chapter2_residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "fisher",
+      "game_ids": ["fisher"],
+      "usage": "m9 fa／広間 gohei（m9後）",
+      "work": {
+        "B": ["idle", "breathe", "walk"]
+      },
+      "motions": ["breathe", "walk"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "救助移動と父子の体格差",
+      "source": "characters/fisher/build_model.py",
+      "study": "research/guildhall/chapter2_residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "mitsu",
+      "game_ids": ["mitsu"],
+      "usage": "m9 fb／広間 mitsu（m9後）",
+      "work": {
+        "B": ["idle", "breathe", "walk"]
+      },
+      "motions": ["breathe", "walk"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "救助歩行、父と別の頭頂位置",
+      "source": "characters/mitsu/build_model.py",
+      "study": "research/guildhall/chapter2_residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "otane",
+      "game_ids": ["otane"],
+      "usage": "m9帰還の会話顔のみ。PEOPLE.whenは常にfalse",
+      "work": {
+        "B": ["idle"]
+      },
+      "motions": [],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "盤面実体なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "静止から顔枠を切り出す",
+      "source": "characters/otane/build_model.py",
+      "study": "research/guildhall/chapter2_residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "hanzo",
+      "game_ids": ["hanzo"],
+      "usage": "m10後・広間",
+      "work": {
+        "B": ["idle", "breathe"]
+      },
+      "motions": ["breathe"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "番頭の顔",
+      "source": "characters/hanzo/build_model.py",
+      "study": "research/guildhall/chapter2_residents/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "rou",
+      "game_ids": ["rou"],
+      "usage": "m12護衛／広間（m12後）",
+      "work": {
+        "B": ["idle", "breathe", "walk"]
+      },
+      "motions": ["breathe", "walk"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "先導・到着・護衛HP",
+      "source": "characters/rou/build_model.py",
+      "study": "research/guildhall/grey_wolves/README.md"
+    },
+    {
+      "batch": 4,
+      "asset_id": "kinu",
+      "game_ids": ["kinu"],
+      "usage": "m12護衛／広間（m12後）",
+      "work": {
+        "B": ["idle", "breathe", "walk"]
+      },
+      "motions": ["breathe", "walk"],
+      "size": "npc85",
+      "anchor": "足裏",
+      "support": "1マス・支持なし",
+      "event": "なし。顔は静止から切出し。",
+      "acceptance": "被害・到着と失敗条件",
+      "source": "characters/kinu/build_model.py",
+      "study": "research/guildhall/grey_wolves/README.md"
+    },
+    {
+      "batch": 5,
+      "asset_id": "turtle",
+      "game_ids": ["turtle"],
+      "usage": "m6",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack", "flip", "overturned", "struggle", "right"]
+      },
+      "motions": ["breathe", "walk", "attack", "flip", "struggle", "right"],
+      "size": "boss100",
+      "anchor": "4足／転覆時は接地した甲羅",
+      "support": "1マス・視覚の張出しのみ",
+      "event": "slam_impact f6 670ms。転覆開始・復帰はsim。",
+      "acceptance": "腹を上にflip→struggle、停止比較overturned、right→breathe。甲羅との接地。",
+      "source": "monsters/turtle/build_model.py",
+      "study": "research/turtle/README.md"
+    },
+    {
+      "batch": 5,
+      "asset_id": "boar",
+      "game_ids": ["boar"],
+      "usage": "m14 霜鎧あり",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack", "aim", "launch", "sprint", "brake", "collide", "dizzy", "recover"]
+      },
+      "motions": ["breathe", "walk", "attack", "aim", "launch", "sprint", "brake", "collide", "dizzy", "recover"],
+      "size": "boss100",
+      "anchor": "4足／転覆時は接地した甲羅",
+      "support": "1マス・視覚の張出しのみ",
+      "event": "tusk_impact f5 495ms／charge_start f2 190ms。接触・停止はsimの経路終端。",
+      "acceptance": "aimの末尾保持、加速→疾走→停止または衝突→目回し→復帰。両外観でセル・時刻・位相・イベントを一致。",
+      "source": "monsters/boar/build_model.py",
+      "study": "research/boar/README.md"
+    },
+    {
+      "batch": 5,
+      "asset_id": "boarbare",
+      "game_ids": ["boar"],
+      "usage": "m14 furOff後",
+      "work": {
+        "B": ["idle", "breathe", "walk", "attack", "aim", "launch", "sprint", "brake", "collide", "dizzy", "recover"]
+      },
+      "motions": ["breathe", "walk", "attack", "aim", "launch", "sprint", "brake", "collide", "dizzy", "recover"],
+      "size": "boss100",
+      "anchor": "4足／転覆時は接地した甲羅",
+      "support": "1マス・視覚の張出しのみ",
+      "event": "tusk_impact f5 495ms／charge_start f2 190ms。接触・停止はsimの経路終端。",
+      "acceptance": "aimの末尾保持、加速→疾走→停止または衝突→目回し→復帰。両外観でセル・時刻・位相・イベントを一致。",
+      "source": "monsters/boar/build_model.py",
+      "study": "research/boar/README.md"
+    },
+    {
+      "batch": 6,
+      "asset_id": "roadside_tree",
+      "game_ids": ["deco.tree"],
+      "usage": "m1・m2・m4・m5",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "scenery",
+      "anchor": "幹元",
+      "support": "1障害・支持なし",
+      "event": "なし",
+      "acceptance": "樹冠が隣マスへ張り出しても幹と床の候補を維持。",
+      "source": "objects/roadside_tree/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 6,
+      "asset_id": "snowy_conifer",
+      "game_ids": ["deco.snowtree"],
+      "usage": "m7・m9",
+      "work": {
+        "D": ["idle"]
+      },
+      "motions": [],
+      "size": "scenery",
+      "anchor": "幹元",
+      "support": "1障害・支持なし",
+      "event": "なし",
+      "acceptance": "雪の積もる針葉樹。雪地形でも層と幹を読む。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 6,
+      "asset_id": "covered_wagon",
+      "game_ids": ["wagon"],
+      "usage": "m1・m2・m3・m4・m5・m6・m7・m8・m9・m11・m12・m13",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "scenery",
+      "anchor": "車軸下・接地点",
+      "support": "1障害・支持なし",
+      "event": "到着演出はsim",
+      "acceptance": "轅の隣を通れる。護衛・救助の退避先。",
+      "source": "objects/covered_wagon/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 6,
+      "asset_id": "village_house",
+      "game_ids": ["deco.house"],
+      "usage": "m5・m8・m9・m10",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "scenery",
+      "anchor": "土台・入口",
+      "support": "1障害・支持なし",
+      "event": "なし",
+      "acceptance": "庇の奥の隣マスが選べる。",
+      "source": "objects/village_house/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 6,
+      "asset_id": "rice_granary",
+      "game_ids": ["deco.granary"],
+      "usage": "m5",
+      "work": {
+        "A": ["idle", "sacks2", "sacks1", "sacks0"]
+      },
+      "motions": [],
+      "size": "scenery",
+      "anchor": "土台・俵位置",
+      "support": "1障害・防衛マスは別",
+      "event": "st.raid.sacksで切替",
+      "acceptance": "同じ土台上で3/2/1/0俵、盗みと枚数が一致。",
+      "source": "objects/rice_granary/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 6,
+      "asset_id": "village_windmill",
+      "game_ids": ["deco.windmill"],
+      "usage": "m8",
+      "work": {
+        "A": ["idle", "turn", "full_turn"]
+      },
+      "motions": ["turn", "full_turn"],
+      "size": "scenery",
+      "anchor": "土台・羽根軸",
+      "support": "1障害・支持なし",
+      "event": "runeCountで停止／回転／全作動",
+      "acceptance": "軸を固定し羽根と遠景の選択を分離。",
+      "source": "objects/village_windmill/build_model.py",
+      "study": "research/chapter2/README.md",
+      "atlas": "docs/studies/chapter2/game.json"
+    },
+    {
+      "batch": 6,
+      "asset_id": "field_pumpkin",
+      "game_ids": ["deco.pumpkin"],
+      "usage": "m1",
+      "work": {
+        "D": ["idle"]
+      },
+      "motions": [],
+      "size": "scenery",
+      "anchor": "畝の実の底",
+      "support": "1障害・支持なし",
+      "event": "なし",
+      "acceptance": "畑で識別できる大きさ。棚の収集品は別表示。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 6,
+      "asset_id": "field_fence",
+      "game_ids": ["deco.fence"],
+      "usage": "m1・m5",
+      "work": {
+        "D": ["idle"]
+      },
+      "motions": [],
+      "size": "scenery",
+      "anchor": "杭元中央",
+      "support": "1障害・支持なし",
+      "event": "なし",
+      "acceptance": "隣接地形の高さと向き、柵の隙間を確認。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 6,
+      "asset_id": "road_rock",
+      "game_ids": ["deco.rock"],
+      "usage": "m2・m3・m4・m5・m7",
+      "work": {
+        "D": ["idle"]
+      },
+      "motions": [],
+      "size": "scenery",
+      "anchor": "岩底",
+      "support": "1障害・支持なし",
+      "event": "なし",
+      "acceptance": "動かせない低い小岩。押せる大岩と識別。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 6,
+      "asset_id": "quarry_cart",
+      "game_ids": ["deco.cart"],
+      "usage": "m3",
+      "work": {
+        "D": ["idle"]
+      },
+      "motions": [],
+      "size": "scenery",
+      "anchor": "車輪の接地点",
+      "support": "1障害・支持なし",
+      "event": "なし",
+      "acceptance": "鉱山用の小車、荷馬車や木箱と識別。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 7,
+      "asset_id": "quest_board",
+      "game_ids": ["deco.board"],
+      "usage": "広間",
+      "work": {
+        "A": ["idle", "notes2", "notes4", "notes5", "notes6"]
+      },
+      "motions": [],
+      "size": "furniture",
+      "anchor": "脚元・掲示面",
+      "support": "1障害・支持なし",
+      "event": "新着光はfreshCount",
+      "acceptance": "idleは3枚。開いている依頼数+2を2～6枚に制限。",
+      "source": "objects/quest_board/build_model.py",
+      "study": "research/guildhall/README.md",
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    {
+      "batch": 7,
+      "asset_id": "reception_counter",
+      "game_ids": ["deco.counter"],
+      "usage": "広間",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "furniture",
+      "anchor": "counter1・客側・職員側",
+      "support": "counter1/2の2マス障害・支持なし",
+      "event": "なし",
+      "acceptance": "1台を一度描き、両IDで受付を開く。ミモザの顔を確認。",
+      "source": "objects/reception_counter/build_model.py",
+      "study": "research/guildhall/README.md",
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    {
+      "batch": 7,
+      "asset_id": "display_shelf",
+      "game_ids": ["deco.shelf"],
+      "usage": "広間",
+      "work": {
+        "C": ["empty"]
+      },
+      "motions": [],
+      "size": "furniture",
+      "anchor": "底面・各段の展示座標",
+      "support": "1障害、展示用取付点に歩行支持なし",
+      "event": "取得順をゲームから受け取る",
+      "acceptance": "2列6点、3列9点、4列17点。17個目の置き場所まで用意。見本3品を焼き込まない。",
+      "source": "objects/display_shelf/build_model.py",
+      "study": "research/guildhall/README.md"
+    },
+    {
+      "batch": 7,
+      "asset_id": "guild_table",
+      "game_ids": ["deco.table"],
+      "usage": "広間",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "furniture",
+      "anchor": "脚元",
+      "support": "各1障害・支持なし",
+      "event": "なし",
+      "acceptance": "table1とtable2に同じ1台を別々に置く。",
+      "source": "objects/guild_table/build_model.py",
+      "study": "research/guildhall/README.md",
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    {
+      "batch": 7,
+      "asset_id": "guild_desk",
+      "game_ids": ["deco.desk"],
+      "usage": "広間",
+      "work": {
+        "D": ["idle"]
+      },
+      "motions": [],
+      "size": "furniture",
+      "anchor": "脚元・書類",
+      "support": "1障害・支持なし",
+      "event": "なし",
+      "acceptance": "ドーラの長方形の執務机、帳面と筆記具。丸卓と区別。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    },
+    {
+      "batch": 7,
+      "asset_id": "guild_hearth",
+      "game_ids": ["deco.hearth"],
+      "usage": "広間",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "furniture",
+      "anchor": "炉底・fire",
+      "support": "1障害・支持なし",
+      "event": "同一時計の炎を炉奥に合成",
+      "acceptance": "薪のみの台と発光を採用。炉口の前縁より奥に炎は一つ。",
+      "source": "objects/guild_hearth/build_model.py",
+      "study": "research/guildhall/README.md",
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    {
+      "batch": 7,
+      "asset_id": "smith_anvil",
+      "game_ids": ["deco.anvil"],
+      "usage": "広間",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "furniture",
+      "anchor": "切株底面・打面",
+      "support": "1障害・支持なし",
+      "event": "火花を打面に合成",
+      "acceptance": "店への操作と隣の鍛冶屋。",
+      "source": "objects/smith_anvil/build_model.py",
+      "study": "research/guildhall/README.md",
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    {
+      "batch": 7,
+      "asset_id": "cider_barrel",
+      "game_ids": ["deco.barrel"],
+      "usage": "広間",
+      "work": {
+        "A": ["idle"]
+      },
+      "motions": [],
+      "size": "furniture",
+      "anchor": "樽底面",
+      "support": "1障害・支持なし",
+      "event": "なし",
+      "acceptance": "広間の会話対象、樽上は非支持。",
+      "source": "objects/cider_barrel/build_model.py",
+      "study": "research/guildhall/README.md",
+      "atlas": "docs/studies/guildhall/game.json"
+    },
+    {
+      "batch": 7,
+      "asset_id": "guild_banner",
+      "game_ids": ["deco.banner"],
+      "usage": "広間",
+      "work": {
+        "D": ["idle"]
+      },
+      "motions": [],
+      "size": "furniture",
+      "anchor": "吊棒・紋章面",
+      "support": "1障害・支持なし",
+      "event": "ランク星1～7はゲーム合成",
+      "acceptance": "青い吊旗。星7個まで全視点、進行旗とは別形状。",
+      "source": null,
+      "design_reference": "GUILDWARD/js/render.js"
+    }
+  ],
+  "game_draw": [
+    {
+      "game_id": "plate",
+      "usage": "m4・m8・m11",
+      "acceptance": "床に沿う未作動／作動の印。載る物体と同じ支持面。"
+    },
+    {
+      "game_id": "fall",
+      "usage": "m3・m12",
+      "acceptance": "流れ／凍結。両端(x,y,z),(bx,by,bz)、凍結後の氷リンクに可変長で接続。"
+    },
+    {
+      "game_id": "torch",
+      "usage": "m2・m3・m4・m6・m11",
+      "acceptance": "松明の棒と炎。取付高fz、灯りは仮想時計。"
+    },
+    {
+      "game_id": "den",
+      "usage": "m12",
+      "acceptance": "hide・波のねぐら。通行可、発生した個体・波に対応して印を消去。"
+    },
+    {
+      "game_id": "st.setBomb",
+      "usage": "設置発破解禁後",
+      "acceptance": "地上の玉・導火線を投擲と同意匠で合成。爆発・消去を既存イベントで処理。"
+    },
+    {
+      "game_id": "deco.flagdeco",
+      "usage": "広間",
+      "acceptance": "flag_m5（緑）、flag_end・flag_end2（赤）。竿＋揺れる三角旗を世界に置く。"
+    },
+    {
+      "game_id": "terrain",
+      "usage": "14依頼・広間",
+      "acceptance": "全床材・崖・谷・水・氷・雪・壁・敷物・背景、沈下後の飛び石、滝や橋への接続。"
+    },
+    {
+      "game_id": "links",
+      "usage": "縄・凍結・高低差",
+      "acceptance": "両端・段数で描く。移動可能セル・護衛経路・地形作用をsimと照合。"
+    },
+    {
+      "game_id": "combatFX",
+      "usage": "全戦闘",
+      "acceptance": "矢・水弾・氷術・風・縄・爆風・霜の脱落・粉塵・被弾・凍結・KO・退場。HPや被害はsim。"
+    },
+    {
+      "game_id": "HUD",
+      "usage": "全画面",
+      "acceptance": "足元、影、予告・HP・押す方向・移動可能域・灯・取得結果・編成顔。simと同世代の候補。"
+    },
+    {
+      "game_id": "guildFX",
+      "usage": "広間",
+      "acceptance": "星1～7、新着光、炉の炎と火花、収集品の光、章終了演出。"
+    },
+    {
+      "game_id": "trophy.pumpkin",
+      "usage": "広間／ハンスの畑",
+      "acceptance": "大かぼちゃ。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.flag",
+      "usage": "広間／見張り塔",
+      "acceptance": "見張り塔の古い旗。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.stone",
+      "usage": "広間／石切り場",
+      "acceptance": "石切り場の記念石。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.tablet",
+      "usage": "広間／風見の遺跡",
+      "acceptance": "風見の石板（写し）。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.banner",
+      "usage": "広間／川辺の村",
+      "acceptance": "川辺の村の感謝の旗。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.shell",
+      "usage": "広間／風見の谷",
+      "acceptance": "大亀の甲羅のかけら。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.oldbook",
+      "usage": "広間／腕だめし帳（印16）",
+      "acceptance": "ドーラの古い依頼帳。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.vane_s",
+      "usage": "広間／腕だめし帳（印24）",
+      "acceptance": "風見鶏の小さな像。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.vane_g",
+      "usage": "広間／腕だめし帳（印30）",
+      "acceptance": "金の風見鶏。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.teacup",
+      "usage": "広間／峠の茶屋",
+      "acceptance": "茶屋の湯のみ。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.windmill",
+      "usage": "広間／風守りの里",
+      "acceptance": "里の小さな風車。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.fish",
+      "usage": "広間／氷の湖の漁師小屋",
+      "acceptance": "鏡の湖の干し魚。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.pass",
+      "usage": "広間／雪の坂の関所",
+      "acceptance": "関所の通行手形。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.tablet2",
+      "usage": "広間／風穴の氷室",
+      "acceptance": "石板の二枚目（写し）。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.wolfscarf",
+      "usage": "広間／灰色の狼の足あと",
+      "acceptance": "灰色の狼の首巻き。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.boartusk",
+      "usage": "広間／頂の風の祠",
+      "acceptance": "大猪の牙。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    },
+    {
+      "game_id": "trophy.iceflower",
+      "usage": "広間／氷瀑の上の巣",
+      "acceptance": "氷瀑の氷の花。drawTrophyの意匠を空棚の取得順ソケットに重ねる。"
+    }
+  ],
+  "excluded": [
+    {
+      "scope": "exit / lantern / chest.item=page*",
+      "reason": "描画分岐のみ。対象14面・広間の配置と生成経路に該当なし。"
+    },
+    {
+      "scope": "display_shelf/idle、guild_hearth/lit、otane/breathe",
+      "reason": "収集品見本3品、焼込炎、会話顔のみの人物の呼吸。正式構成はempty／薪のidle／顔用idle。"
+    },
+    {
+      "scope": "押す専用、短柱0～2本専用、全員の短縮攻撃・歩行刷新",
+      "reason": "③④および接地評価の訂正により追加発注なし。"
+    },
+    {
+      "scope": "比較用24°・64px・GIF・試作箱・旧縦補正版・一般ギャラリー作例・第三章",
+      "reason": "比較／研究用又は対象章に実体なし。"
+    },
+    {
+      "scope": "離弦後の矢を含まない近距離専用版",
+      "reason": "今回の確定数量の外。実ミッションで焼き込み矢先が問題になる場合のみ再検討。"
+    }
+  ]
+}
